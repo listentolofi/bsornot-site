@@ -1,0 +1,2393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BS or Not? — Real jobs. Real deals. No BS.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(5px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-card-in {
+      animation: fadeSlideIn 0.22s ease-out forwards;
+    }
+    /* Custom range slider styling for the USD->PHP Cashout Calculator */
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #10b981;
+      cursor: pointer;
+      border: 2px solid #090d16;
+      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.45);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #10b981;
+      cursor: pointer;
+      border: 2px solid #090d16;
+      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.45);
+    }
+  </style>
+</head>
+<body class="bg-[#faf9f6] text-slate-800 dark:bg-[#0b101b] dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-emerald-500/20 selection:text-emerald-900 dark:selection:text-emerald-200">
+
+  <!-- Top Multi-Vertical Umbrella Navigation Strip -->
+  <div class="border-b border-slate-200/70 dark:border-slate-800/80 bg-white/80 dark:bg-[#080c14] text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3 overflow-x-auto no-scrollbar">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <span class="text-[11px] font-medium text-slate-400 dark:text-slate-500 mr-1 hidden sm:inline">
+          Explore:
+        </span>
+        <!-- Phase 1 Active Vertical -->
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30 font-semibold text-xs">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          Jobs & Raket
+        </span>
+        <!-- Phase 2-4 Future Verticals -->
+        <button type="button" onclick="showToast('Phase 2 Vertical: Credit Cards & Loans Pitch-vs-Catch tracker launching Q1 2027.')" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 dark:bg-slate-900/70 text-slate-600 dark:text-slate-400 border border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-600 font-medium text-xs transition-colors cursor-pointer">
+          <span>Cards & Loans</span>
+          <span class="px-1.5 py-0.2 rounded-full text-[10px] font-medium bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Soon</span>
+        </button>
+        <button type="button" onclick="showToast('Phase 3 Vertical: Comprehensive Car & Travel Insurance claims tracker coming soon.')" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 dark:bg-slate-900/70 text-slate-600 dark:text-slate-400 border border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-600 font-medium text-xs transition-colors cursor-pointer">
+          <span>Insurance</span>
+          <span class="px-1.5 py-0.2 rounded-full text-[10px] font-medium bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Soon</span>
+        </button>
+        <button type="button" onclick="showToast('Phase 4 Vertical: Auto Dealership Low-DP vs. Bank P.O. calculator coming soon.')" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 dark:bg-slate-900/70 text-slate-600 dark:text-slate-400 border border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-600 font-medium text-xs transition-colors cursor-pointer">
+          <span>Auto Deals</span>
+          <span class="px-1.5 py-0.2 rounded-full text-[10px] font-medium bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Soon</span>
+        </button>
+      </div>
+
+      <!-- Live Feed Counter Pill -->
+      <div id="liveCounterBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-xs font-medium text-slate-600 dark:text-slate-300 shrink-0">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span>30 Verified Listings · 16 Added Today</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Editorial Brand Header -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-[#faf9f6]/95 dark:bg-[#0b101b]/95 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+        
+        <!-- Brand Logo + Catchphrase + PH Badge -->
+        <div class="flex items-start sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3.5">
+            <a href="#" id="brandReset" class="inline-flex items-center gap-3 group focus:outline-none">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white font-display font-extrabold text-lg shadow-sm shadow-emerald-600/20 group-hover:scale-105 transition-transform">
+                ✓
+              </span>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-display text-2xl sm:text-[26px] font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">
+                    BS or Not<span class="text-emerald-600 dark:text-emerald-400">?</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-500/30">
+                    <span>🇵🇭</span>
+                    <span>PH Payout Tested</span>
+                  </span>
+                </div>
+                <p class="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 mt-1">
+                  Real jobs. Real deals. <span class="font-semibold text-emerald-700 dark:text-emerald-400">No BS.</span>
+                </p>
+              </div>
+            </a>
+          </div>
+
+          <!-- Mobile-only Theme Toggle -->
+          <button
+            type="button"
+            onclick="toggleTheme()"
+            aria-label="Toggle color theme"
+            class="xl:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-emerald-500 transition-colors shrink-0 shadow-xs"
+          >
+            <svg class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg class="w-5 h-5 block dark:hidden text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Action Toolbar -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- Today's Top Payouts Leaderboard Toggle -->
+          <button
+            id="topPayoutsBtn"
+            type="button"
+            onclick="toggleTopPayouts()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-amber-400 shadow-2xs"
+          >
+            <span>🔥</span>
+            <span>Top Payouts</span>
+          </button>
+
+          <!-- Master Lens Switch: THE PITCH vs THE CATCH -->
+          <div class="inline-flex items-center p-1 rounded-xl bg-slate-200/70 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700" role="group" aria-label="Master Lens Toggle">
+            <button
+              id="masterPitchBtn"
+              type="button"
+              onclick="setMasterLens('pitch')"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all"
+            >
+              The Pitch
+            </button>
+            <button
+              id="masterCatchBtn"
+              type="button"
+              onclick="setMasterLens('catch')"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all"
+            >
+              The Catch
+            </button>
+          </div>
+
+          <!-- Dedicated CPA Resource Modal Trigger: Cashout Wallets -->
+          <button
+            type="button"
+            onclick="openWalletsModal()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border border-sky-200 dark:border-cyan-500/40 bg-sky-50 dark:bg-cyan-500/10 hover:bg-sky-100 dark:hover:bg-cyan-500/20 text-sky-800 dark:text-cyan-300 transition-all cursor-pointer"
+          >
+            <span>💸</span>
+            <span>Cashout Wallets</span>
+          </button>
+
+          <!-- + Submit Tip Button -->
+          <button
+            type="button"
+            onclick="openSubmitModal()"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm shadow-emerald-600/20 transition-all cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>Submit Tip</span>
+          </button>
+
+          <!-- Desktop Theme Toggle -->
+          <button
+            type="button"
+            onclick="toggleTheme()"
+            aria-label="Toggle color theme"
+            class="hidden xl:inline-flex p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-emerald-500 transition-colors cursor-pointer shadow-2xs"
+          >
+            <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg class="w-4 h-4 block dark:hidden text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7">
+    <div id="topPayoutsBanner" class="hidden mb-5 rounded-2xl border border-amber-500/40 bg-gradient-to-r from-amber-500/15 via-emerald-500/10 to-transparent p-4 flex items-center justify-between gap-4">
+      <div class="flex items-start sm:items-center gap-3">
+        <span class="text-2xl">🔥</span>
+        <div>
+          <h2 class="text-sm sm:text-base font-extrabold text-slate-950 dark:text-white">
+            Today's Top Payouts Leaderboard — Ranked by BS or Not? Score & Net PHP Yield
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+            Showing pure work & gig opportunities with active Philippine cashout rails, ordered #1 to highest catch.
+          </p>
+        </div>
+      </div>
+      <button
+        type="button"
+        onclick="toggleTopPayouts(false)"
+        class="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-slate-800 transition-colors shrink-0 cursor-pointer"
+        aria-label="Dismiss Top Payouts banner"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Single Horizontal High-Volume Filter & Density Bar -->
+    <section aria-label="Opportunity Filters" class="mb-5 bg-white dark:bg-[#0f1624] border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 shadow-sm space-y-3">
+      
+      <!-- Row 1: 4 Pure Work Category Pills + Feed Density Toggle -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div id="categoryPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Feed Density Switcher: Editorial Cards vs Rapid Scan Rows -->
+        <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0">
+          <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+            View:
+          </span>
+          <div class="inline-flex items-center p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800" role="group" aria-label="Feed Density Toggle">
+            <button
+              id="viewCardsBtn"
+              type="button"
+              onclick="setFeedView('cards')"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+              </svg>
+              <span>Cards</span>
+            </button>
+            <button
+              id="viewRowsBtn"
+              type="button"
+              onclick="setFeedView('rows')"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+              <span>Compact List</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Search Input + Work Type + Wallet + Skill + Sort Controls -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 pt-2 border-t border-slate-100 dark:border-slate-800/80">
+        <!-- Search Input -->
+        <div class="relative sm:col-span-2 lg:col-span-4">
+          <label for="searchInput" class="sr-only">Search roles, platforms, or keywords</label>
+          <svg class="w-4 h-4 text-slate-400 pointer-events-none absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            oninput="handleFilterChange()"
+            placeholder="Search full-time VA, Tagalog AI, TikTok, BPO..."
+            class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 pl-9 pr-3 py-2 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none"
+          />
+        </div>
+
+        <!-- Work Type Filter -->
+        <div class="relative lg:col-span-2">
+          <label for="workTypeFilter" class="sr-only">Work Type</label>
+          <select
+            id="workTypeFilter"
+            onchange="handleFilterChange()"
+            class="w-full appearance-none rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 pr-8 text-xs font-bold text-slate-800 dark:text-slate-200 focus:border-emerald-500 focus:outline-none cursor-pointer"
+          >
+            <option value="ALL">💼 All Work Types</option>
+            <option value="Full-Time Roles">🏢 Full-Time Roles</option>
+            <option value="Part-Time & Freelance">⏱️ Part-Time & Freelance</option>
+            <option value="Quick Gigs & Bounties">⚡ Quick Gigs & Bounties</option>
+          </select>
+          <svg class="w-4 h-4 text-slate-400 pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
+
+        <!-- Wallet Filter -->
+        <div class="relative lg:col-span-2">
+          <label for="walletFilter" class="sr-only">Philippine Wallet</label>
+          <select
+            id="walletFilter"
+            onchange="handleFilterChange()"
+            class="w-full appearance-none rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 pr-8 text-xs font-bold text-slate-800 dark:text-slate-200 focus:border-emerald-500 focus:outline-none cursor-pointer"
+          >
+            <option value="ALL">💳 All Wallets</option>
+            <option value="GCash">💙 GCash</option>
+            <option value="Maya">💚 Maya</option>
+            <option value="Wise">⚡ Wise</option>
+            <option value="PayPal">🅿️ PayPal</option>
+            <option value="Local Bank">🏦 Local Bank</option>
+          </select>
+          <svg class="w-4 h-4 text-slate-400 pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
+
+        <!-- Skill Filter -->
+        <div class="relative lg:col-span-2">
+          <label for="skillFilter" class="sr-only">Skill Level</label>
+          <select
+            id="skillFilter"
+            onchange="handleFilterChange()"
+            class="w-full appearance-none rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 pr-8 text-xs font-bold text-slate-800 dark:text-slate-200 focus:border-emerald-500 focus:outline-none cursor-pointer"
+          >
+            <option value="ALL">🎯 All Levels</option>
+            <option value="No Experience">🌱 No Experience</option>
+            <option value="Skilled / Portfolio">🛠️ Skilled / Portfolio</option>
+          </select>
+          <svg class="w-4 h-4 text-slate-400 pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
+
+        <!-- Sort Dropdown -->
+        <div class="relative sm:col-span-2 lg:col-span-2">
+          <label for="sortFilter" class="sr-only">Sort Listings</label>
+          <select
+            id="sortFilter"
+            onchange="handleFilterChange()"
+            class="w-full appearance-none rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 pr-8 text-xs font-bold text-slate-800 dark:text-slate-200 focus:border-emerald-500 focus:outline-none cursor-pointer"
+          >
+            <option value="NEWEST">🕒 Sort: Newest</option>
+            <option value="SCORE">🏆 Sort: Legit Score</option>
+            <option value="RATE">💰 Sort: Highest Pay</option>
+          </select>
+          <svg class="w-4 h-4 text-slate-400 pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Status Strip: Result Count + Active Master Lens Indicator -->
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 px-1">
+      <p id="resultsSummary" class="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400">
+        Showing <span class="font-bold text-slate-900 dark:text-white">12</span> of 30 payout-tested opportunities
+      </p>
+      <div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+        <span class="hidden sm:inline">Full-Time + Freelance + Gigs (Zero Bank Promos)</span>
+        <div class="flex items-center gap-1.5">
+          <span>Active lens:</span>
+          <span id="activeLensBadge" class="font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30">
+            THE CATCH
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feed Container (Switches between 2-Column Editorial Cards & Rapid Scan Rows) -->
+    <section id="feedContainer" aria-label="Payout-Tested Opportunities">
+      <!-- Rendered dynamically by JS -->
+    </section>
+
+    <!-- Load More Pagination Bar -->
+    <div id="loadMoreWrapper" class="mt-6 flex flex-col items-center justify-center gap-2">
+      <button
+        id="loadMoreBtn"
+        type="button"
+        onclick="loadMoreListings()"
+        class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0f1624] hover:border-emerald-500 dark:hover:border-emerald-500 text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white shadow-sm transition-all cursor-pointer"
+      >
+        <span id="loadMoreLabel">Load More Listings (14 remaining)</span>
+        <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-white/60 dark:bg-slate-900/50 p-10 text-center my-6">
+      <div class="text-3xl mb-2">🔍</div>
+      <h3 class="text-base font-bold text-slate-900 dark:text-white">No work listings match those filters</h3>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-md mx-auto">
+        Try clearing your search term or switching back to "All Wallets" and "All Levels".
+      </p>
+      <button
+        type="button"
+        onclick="resetAllFilters()"
+        class="mt-4 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors cursor-pointer"
+      >
+        Reset All Filters
+      </button>
+    </div>
+
+    <!-- Dedicated Non-Job Resource Callout: Cashout Wallets & Fee Savers -->
+    <aside aria-label="Cashout Wallets Resource Hub Callout" class="mt-9 rounded-2xl border border-cyan-500/35 bg-gradient-to-br from-cyan-500/10 via-white to-slate-50 dark:from-cyan-950/35 dark:via-[#0f1624] dark:to-[#0f1624] p-5 sm:p-6 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div class="space-y-1.5 max-w-2xl">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-cyan-500 text-slate-950">
+              Payout Fee Checker
+            </span>
+            <span class="text-xs font-mono font-semibold text-cyan-800 dark:text-cyan-300">
+              Dollar ($ USD) → Peso (₱ PHP) Comparison
+            </span>
+          </div>
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-950 dark:text-white">
+            Paid in Dollars? Check How Much Peso You Actually Get
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            Some apps quietly give you a lower dollar-to-peso rate and eat ₱1,000+ of your sahod. Compare <strong class="text-slate-900 dark:text-white">Wise, PayPal, GCash, and GoTyme/SeaBank</strong> in plain English before you withdraw.
+          </p>
+        </div>
+        <div class="shrink-0">
+          <button
+            type="button"
+            onclick="openWalletsModal()"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-cyan-500 dark:hover:bg-cyan-400 text-white dark:text-slate-950 font-extrabold text-xs sm:text-sm shadow-md transition-all cursor-pointer"
+          >
+            <span>💸 Check Cashout Fees & Save Pesos</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- Minimalist Editorial Footer -->
+  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white/60 dark:bg-[#080c14] mt-14 py-9 text-xs text-slate-500 dark:text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+        <span class="font-display font-bold text-sm text-slate-900 dark:text-white">BS or Not?</span>
+        <span class="text-emerald-700 dark:text-emerald-400 font-semibold">— Real jobs. Real deals. No BS.</span>
+        <span>·</span>
+        <button type="button" onclick="openWalletsModal()" class="font-semibold text-sky-700 dark:text-cyan-400 hover:underline cursor-pointer">
+          Cashout Wallets & Fee Savers
+        </button>
+      </div>
+      <p class="text-center sm:text-right">
+        Always verify official domain URLs. Never pay upfront "VIP task" deposits.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 1: CASHOUT WALLETS & FEE SAVERS (SUPER SIMPLE PLAIN ENGLISH)      -->
+  <!-- ======================================================================= -->
+  <div id="walletsModal" class="hidden fixed inset-0 z-50 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="walletsModalTitle">
+    <div class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm transition-opacity" onclick="closeWalletsModal()"></div>
+
+    <div class="relative min-h-screen flex items-center justify-center p-3 sm:p-5">
+      <div class="relative w-full max-w-4xl rounded-2xl bg-white dark:bg-[#0f1624] border border-slate-200 dark:border-slate-700 p-5 sm:p-7 shadow-2xl">
+        
+        <!-- Modal Header -->
+        <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="px-2 py-0.5 rounded text-[10px] font-mono font-extrabold uppercase tracking-wider bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30">
+                No Banking Jargon · Real Peso Math
+              </span>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400">
+                Today's Google Rate: $1 USD = ₱58.20
+              </span>
+            </div>
+            <h2 id="walletsModalTitle" class="text-xl sm:text-2xl font-black text-slate-950 dark:text-white">
+              Cashout Wallets & Fee Savers: Where to Send Your Dollar Pay
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">
+              Same dollar payout from your client, very different peso amount in your pocket. Slide the bar below to see how much each app keeps.
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="closeWalletsModal()"
+            class="p-2 rounded-xl text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+            aria-label="Close Cashout Wallets modal"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Interactive USD to PHP Take-Home Simulator -->
+        <div class="mt-5 rounded-2xl bg-slate-50 dark:bg-[#141d2e] border border-slate-200 dark:border-slate-800 p-4 sm:p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+            <label id="usdPromptLabel" for="usdAmountInput" class="text-sm sm:text-base font-extrabold text-slate-950 dark:text-white">
+              If your client sends $500 USD:
+            </label>
+            <div class="flex items-center gap-2">
+              <span class="font-mono font-bold text-slate-500">$</span>
+              <input
+                id="usdAmountInput"
+                type="number"
+                min="50"
+                max="2000"
+                step="10"
+                value="500"
+                oninput="syncUsdCalculator(this.value)"
+                class="w-28 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 font-mono text-base font-extrabold text-emerald-600 dark:text-emerald-400 focus:border-emerald-500 focus:outline-none"
+              />
+              <span class="text-xs font-mono text-slate-500 dark:text-slate-400">USD</span>
+            </div>
+          </div>
+
+          <input
+            id="usdSlider"
+            type="range"
+            min="50"
+            max="2000"
+            step="10"
+            value="500"
+            oninput="syncUsdCalculator(this.value)"
+            class="w-full h-2 rounded-lg bg-slate-200 dark:bg-slate-800 appearance-none cursor-pointer"
+          />
+          <div class="flex justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-1.5">
+            <span>$50</span>
+            <span>$500</span>
+            <span>$1,000</span>
+            <span>$1,500</span>
+            <span>$2,000</span>
+          </div>
+
+          <!-- Big Green Savings Callout Pill -->
+          <div id="savingsCalloutPill" class="mt-4 rounded-xl bg-emerald-500 text-slate-950 px-4 py-2.5 font-extrabold text-xs sm:text-sm flex items-center justify-center text-center shadow-sm">
+            You save ₱1,200 on this single payout by using Wise instead of PayPal.
+          </div>
+
+          <!-- Live 3-Route Side-by-Side Comparison Boxes -->
+          <div id="calculatorResultsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3.5 mt-4">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+
+        <!-- Dead-Simple Wallet Breakdown Cards -->
+        <div class="mt-5 space-y-3">
+          <h3 class="text-xs font-mono font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            How Each Wallet Really Works (The Good vs. The Catch)
+          </h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <!-- 1) Wise Card -->
+            <div class="rounded-xl border border-emerald-500/45 bg-emerald-500/[0.05] p-4 flex flex-col justify-between gap-3">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-extrabold text-sm text-slate-950 dark:text-white">1. Wise (Best for Dollar Clients — Biggest Peso Take-Home)</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500 text-slate-950 shrink-0">#1 Pick</span>
+                </div>
+                <ul class="space-y-1.5 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                  <li><strong class="text-slate-950 dark:text-white">Good for:</strong> Getting paid in USD, EUR, or AUD by foreign clients and sending it straight to GCash, Maya, or BPI/BDO.</li>
+                  <li><strong class="text-emerald-700 dark:text-emerald-400">Why it wins:</strong> Gives you the real Google exchange rate with only a tiny upfront fee (around ₱150–₱350).</li>
+                  <li><strong class="text-amber-700 dark:text-amber-400">The Catch:</strong> Takes 1–2 business days for your very first transfer while they verify your ID, and transfers over ₱50,000 go through PesoNet (same-day cutoff instead of instant).</li>
+                </ul>
+              </div>
+              <button
+                type="button"
+                onclick="handlePartnerClick('Wise Free Account (Save on Dollar-to-Peso Fees)')"
+                class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs transition-colors cursor-pointer"
+              >
+                Open Free Wise Account (Save on Fees) ↗
+              </button>
+            </div>
+
+            <!-- 2) PayPal Card -->
+            <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-4 flex flex-col justify-between gap-3">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-extrabold text-sm text-slate-950 dark:text-white">2. PayPal (Only Use When Required)</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/30 shrink-0">High Hidden Cut</span>
+                </div>
+                <ul class="space-y-1.5 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                  <li><strong class="text-slate-950 dark:text-white">Good for:</strong> Micro-task websites (like UserTesting or Clickworker) that ONLY pay via PayPal.</li>
+                  <li><strong class="text-amber-700 dark:text-amber-400">Why it's expensive:</strong> PayPal quietly lowers the USD-to-PHP exchange rate by about 4%, so for every ₱10,000 you earn, PayPal keeps around ₱400–₱450. Plus a ₱50 fee if you withdraw less than ₱7,000.</li>
+                </ul>
+              </div>
+              <div class="text-xs text-slate-700 dark:text-slate-200 bg-amber-500/10 border border-amber-500/30 px-3 py-2.5 rounded-lg">
+                <strong class="text-amber-700 dark:text-amber-400">Pro Tip:</strong> If you have at least $500 in PayPal, link a UnionBank or Wise USD account to dodge PayPal's bad peso conversion.
+              </div>
+            </div>
+
+            <!-- 3) GCash & Maya Card -->
+            <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-4 flex flex-col justify-between gap-3">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-extrabold text-sm text-slate-950 dark:text-white">3. GCash & Maya (Best for Local Raket & Spending)</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-500/30 shrink-0">Everyday Wallet</span>
+                </div>
+                <ul class="space-y-1.5 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                  <li><strong class="text-slate-950 dark:text-white">Good for:</strong> TikTok Shop, Shopee Affiliate, local PH clients, and spending your money right away.</li>
+                  <li><strong class="text-amber-700 dark:text-amber-400">The Catch:</strong> If a foreign client sends dollars straight to GCash, the partner remittance app still takes a ~2% cut on the dollar rate. Also watch your ₱100,000 monthly wallet limit unless you upgrade your account.</li>
+                </ul>
+              </div>
+              <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/80 px-3 py-2 rounded-lg">
+                Best Combo: Receive dollars in Wise → Send to GCash/Maya for daily QR payments.
+              </div>
+            </div>
+
+            <!-- 4) GoTyme / SeaBank / Maya Savings Card -->
+            <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-4 flex flex-col justify-between gap-3">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-extrabold text-sm text-slate-950 dark:text-white">4. GoTyme / SeaBank / Maya Savings (Best Parking Spot)</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30 shrink-0">3.5%–4.5% Interest</span>
+                </div>
+                <ul class="space-y-1.5 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                  <li><strong class="text-slate-950 dark:text-white">Good for:</strong> Moving your money out of GCash/Wise so it earns daily interest (3.5%–4.5% a year) while you wait to pay bills, plus free InstaPay transfers.</li>
+                  <li><strong class="text-amber-700 dark:text-amber-400">The Catch:</strong> Foreign clients can't send dollars directly here—receive via Wise first, then transfer to GoTyme/SeaBank for free.</li>
+                </ul>
+              </div>
+              <button
+                type="button"
+                onclick="handlePartnerClick('Involve Asia — PH Digital Banks Comparison')"
+                class="w-full py-2 px-3 rounded-xl border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-bold text-xs transition-colors cursor-pointer"
+              >
+                Compare PH Digital Banks (Involve Asia) ↗
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Honest Transparency Note & Close Footer -->
+        <div class="mt-5 pt-3.5 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-500 dark:text-slate-400">
+          <span>
+            <strong class="text-slate-700 dark:text-slate-200">Transparency Note:</strong> Some links here are partner links. If you sign up through them, Legit Ba? may earn a small commission at zero extra cost to you — and we still show every wallet's real fees.
+          </span>
+          <button
+            type="button"
+            onclick="closeWalletsModal()"
+            class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-slate-800 text-white font-bold text-xs shrink-0 cursor-pointer"
+          >
+            Back to Job Feed
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 2: SUBMIT TIP MODAL (PERSISTS TO LOCALSTORAGE)                    -->
+  <!-- ======================================================================= -->
+  <div id="submitModal" class="hidden fixed inset-0 z-50 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm transition-opacity" onclick="closeSubmitModal()"></div>
+
+    <div class="relative min-h-screen flex items-center justify-center p-4">
+      <div class="relative w-full max-w-lg rounded-2xl bg-white dark:bg-[#0f1624] border border-slate-200 dark:border-slate-700 p-5 sm:p-6 shadow-2xl">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+          <div>
+            <h2 id="modalTitle" class="text-lg font-extrabold text-slate-950 dark:text-white">
+              Submit a Work or Gig Tip
+            </h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+              Saved directly to your browser's local feed so you can test new entries immediately.
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="closeSubmitModal()"
+            class="p-2 rounded-xl text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+            aria-label="Close modal"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <form id="submitTipForm" onsubmit="handleTipSubmit(event)" class="mt-4 space-y-3.5">
+          <div>
+            <label for="tipTitle" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+              Job / Gig Headline *
+            </label>
+            <input
+              id="tipTitle"
+              type="text"
+              required
+              placeholder="e.g., Remote Part-Time Shopify Customer Support (PH WFH)"
+              class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3.5 py-2 text-sm text-slate-900 dark:text-white focus:border-emerald-500 focus:outline-none"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="tipWorkType" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                Work Type *
+              </label>
+              <select
+                id="tipWorkType"
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-900 dark:text-white focus:border-emerald-500 focus:outline-none"
+              >
+                <option value="Full-Time Roles">Full-Time Role</option>
+                <option value="Part-Time & Freelance">Part-Time & Freelance</option>
+                <option value="Quick Gigs & Bounties">Quick Gig & Bounty</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="tipCategory" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                Category *
+              </label>
+              <select
+                id="tipCategory"
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-900 dark:text-white focus:border-emerald-500 focus:outline-none"
+              >
+                <option value="Remote Jobs & VA">Remote Jobs & VA</option>
+                <option value="AI Training & Micro-Tasks">AI Training & Micro-Tasks</option>
+                <option value="Paid User Testing">Paid User Testing</option>
+                <option value="Affiliate & UGC Bounties">Affiliate & UGC Bounties</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="tipSkill" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                Skill Level *
+              </label>
+              <select
+                id="tipSkill"
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-900 dark:text-white focus:border-emerald-500 focus:outline-none"
+              >
+                <option value="No Experience">No Experience</option>
+                <option value="Skilled / Portfolio">Skilled / Portfolio</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="tipRate" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                Realistic PHP Rate *
+              </label>
+              <input
+                id="tipRate"
+                type="text"
+                required
+                placeholder="e.g., ₱420/hr or ₱25,000/mo"
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3.5 py-2 text-sm text-slate-900 dark:text-white focus:border-emerald-500 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="tipScore" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                BS or Not? Score (0–100) *
+              </label>
+              <input
+                id="tipScore"
+                type="number"
+                min="0"
+                max="100"
+                value="86"
+                required
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3.5 py-2 text-sm font-mono text-slate-900 dark:text-white focus:border-emerald-500 focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="tipWorkSetup" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+              Work Setup (Optional)
+            </label>
+            <select
+              id="tipWorkSetup"
+              class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-900 dark:text-white focus:border-emerald-500 focus:outline-none"
+            >
+              <option value="100% Remote">🏠 100% Remote</option>
+              <option value="Hybrid (Metro Manila)">🏢 Hybrid (Metro Manila)</option>
+              <option value="On-Site">📍 On-Site</option>
+              <option value="">Not Specified (Hide Badge)</option>
+            </select>
+          </div>
+
+          <div>
+            <span class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+              Verified Philippine Payout Routes *
+            </span>
+            <div class="flex flex-wrap gap-2">
+              <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold cursor-pointer">
+                <input type="checkbox" name="tipWallets" value="GCash" checked class="accent-emerald-500" /> GCash
+              </label>
+              <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold cursor-pointer">
+                <input type="checkbox" name="tipWallets" value="Maya" class="accent-emerald-500" /> Maya
+              </label>
+              <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold cursor-pointer">
+                <input type="checkbox" name="tipWallets" value="Wise" class="accent-emerald-500" /> Wise
+              </label>
+              <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold cursor-pointer">
+                <input type="checkbox" name="tipWallets" value="PayPal" class="accent-emerald-500" /> PayPal
+              </label>
+              <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold cursor-pointer">
+                <input type="checkbox" name="tipWallets" value="Local Bank" class="accent-emerald-500" /> Local Bank
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label for="tipPlain" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+              What's the gig? (2 sentences) *
+            </label>
+            <textarea
+              id="tipPlain"
+              rows="2"
+              required
+              placeholder="Explain what the worker actually does and how the payout lands in PHP."
+              class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3.5 py-2 text-xs sm:text-sm text-slate-900 dark:text-white focus:border-emerald-500 focus:outline-none"
+            ></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="tipPitch" class="block text-xs font-bold text-emerald-700 dark:text-emerald-400 mb-1">
+                The Pitch (Official Claim) *
+              </label>
+              <textarea
+                id="tipPitch"
+                rows="2"
+                required
+                placeholder="What does the employer or platform promise?"
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs text-slate-900 dark:text-white focus:border-emerald-500 focus:outline-none"
+              ></textarea>
+            </div>
+            <div>
+              <label for="tipCatch" class="block text-xs font-bold text-amber-700 dark:text-amber-400 mb-1">
+                The Catch (Fine Print, IDs, Fees) *
+              </label>
+              <textarea
+                id="tipCatch"
+                rows="2"
+                required
+                placeholder="Unpaid exam, monthly payout cycle, 4.4% PayPal FX spread..."
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs text-slate-900 dark:text-white focus:border-emerald-500 focus:outline-none"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-200 dark:border-slate-800">
+            <button
+              type="button"
+              onclick="closeSubmitModal()"
+              class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm cursor-pointer"
+            >
+              Save & Publish to Feed
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Non-Intrusive Toast Notification -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl border border-slate-700 bg-slate-900 text-white px-4 py-3 shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2.5">
+    <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+    <span id="toastMessage">Action completed.</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. PURE WORK & GIG DATASET (30 LISTINGS: FULL-TIME + FREELANCE + QUICK GIGS)
+    // =========================================================================
+    const BASE_OPPORTUNITIES = [
+      // --- 4 NEW HIGH-VALUE FULL-TIME ROLES (INCLUDING SPONSORED VERIFIED HIRING SLOT) ---
+      {
+        id: 'sponsored-ft-exec-assistant',
+        sponsored: true,
+        addedOrder: 32,
+        addedToday: true,
+        workType: 'Full-Time Roles',
+        workSetup: '100% Remote',
+        category: 'Remote Jobs & VA',
+        skill: 'Skilled / Portfolio',
+        score: 96,
+        rate: '₱68,000/mo ($1,180)',
+        hourlyEquiv: 425,
+        title: 'Full-Time Remote Executive Assistant (Direct US SaaS Client)',
+        wallets: ['Wise', 'Local Bank'],
+        plainEnglish: 'Manage inbox triage, calendar scheduling, and Notion SOP updates directly for the founder of a US B2B software company (40 hrs/week). Paid directly via Wise into your Philippine bank with zero agency cuts.',
+        pitch: 'Fixed ₱68,000/month salary paid every 15th & 30th via Wise directly to your PH bank, 15 days paid leave, and zero agency middleman cuts.',
+        catch: 'Independent contractor setup — you pay your own SSS, PhilHealth, Pag-IBIG, and BIR taxes, plus strict 9:00 PM – 6:00 AM Manila night shift.',
+        payoutRail: 'Semi-monthly Wise USD transfer (15th & 30th) → Direct PHP deposit to BPI, BDO, UnionBank, or SeaBank',
+        requirements: '2+ years remote EA/VA experience, fluent written/spoken English, quiet home office & backup internet.',
+        directCareers: true,
+        sourceLabel: 'Direct Company Careers (Ashby ATS — No Login/Paywall)',
+        sourceUrl: 'https://jobs.ashbyhq.com'
+      },
+      {
+        id: 'ft-bpo-healthcare-cx',
+        addedOrder: 31,
+        addedToday: true,
+        workType: 'Full-Time Roles',
+        workSetup: 'Hybrid (Metro Manila)',
+        category: 'Remote Jobs & VA',
+        skill: 'No Experience',
+        score: 85,
+        rate: '₱34,000/mo package',
+        hourlyEquiv: 210,
+        title: 'Full-Time WFH Customer Experience Specialist (PH BPO — Healthcare Account)',
+        wallets: ['Local Bank', 'GCash'],
+        plainEnglish: 'Handle US patient appointment scheduling and insurance verification calls from home with company-provided PC gear. Direct local PH employment with government benefits and HMO.',
+        pitch: 'Up to ₱34,000/month salary package + Day 1 HMO for you and 1 dependent, free company laptop delivered to Metro Manila/Luzon.',
+        catch: 'Base pay is only ₱22,500; the remaining ₱11,500 comes from night differential and strict attendance/CSAT KPI bonuses, plus a 6-month training bond.',
+        payoutRail: 'Direct PH BPO Payroll every 15th & 30th → BPI, BDO, UnionBank, or GCash',
+        requirements: 'At least 2 years completed in college or 6 months BPO experience, 25+ Mbps fiber internet.',
+        directCareers: true,
+        sourceLabel: 'Direct Employer Careers Portal (Bypasses Job Board Logins)',
+        sourceUrl: 'https://www.carelon.com/careers'
+      },
+      {
+        id: 'ft-au-xero-bookkeeper',
+        addedOrder: 30,
+        addedToday: true,
+        workType: 'Full-Time Roles',
+        workSetup: 'On-Site (Clark / Manila)',
+        category: 'Remote Jobs & VA',
+        skill: 'Skilled / Portfolio',
+        score: 94,
+        rate: '₱52,000/mo',
+        hourlyEquiv: 325,
+        title: 'Full-Time Junior Bookkeeper / Xero Specialist (Australian Accounting Firm)',
+        wallets: ['Wise', 'Local Bank'],
+        plainEnglish: 'Process daily bank reconciliations, BAS prep, and accounts payable for Australian small-business clients alongside a Manila-based accounting team. Daytime schedule with paid AU public holidays.',
+        pitch: 'Daytime shift (7:00 AM – 4:00 PM Manila time), paid Australian holidays off, and direct Wise salary transfers.',
+        catch: 'Requires actual Xero or QuickBooks experience (tested via a 45-minute practical exam) and 3-month probationary period before HMO kicks in.',
+        payoutRail: 'Monthly / Semi-monthly Wise AUD→PHP transfer → Direct Local Bank deposit',
+        requirements: 'BS Accountancy/Finance or 1+ year Xero/QBO experience, strong Excel skills.',
+        directCareers: true,
+        sourceLabel: 'Direct Firm Careers Page (Bypasses Paid Recruiter Gates)',
+        sourceUrl: 'https://www.toaglobal.com/careers'
+      },
+      {
+        id: 'ft-content-moderator-trust',
+        addedOrder: 29,
+        addedToday: true,
+        workType: 'Full-Time Roles',
+        workSetup: 'Hybrid (Metro Manila)',
+        category: 'Remote Jobs & VA',
+        skill: 'No Experience',
+        score: 83,
+        rate: '₱28,500/mo',
+        hourlyEquiv: 178,
+        title: 'Full-Time Content Moderator & Trust Safety Reviewer (Tech Outsourcing Hub)',
+        wallets: ['Local Bank', 'Maya'],
+        plainEnglish: 'Review flagged short-form videos, user comments, and marketplace listings against community safety guidelines from home. Non-voice ticket queue role with paid onboarding.',
+        pitch: 'No voice calls required — 100% chat/video queue review from home with paid 3-week training and 13th-month pay.',
+        catch: 'Shifting schedules including weekends/holidays, strict accuracy quotas, and exposure to sensitive/graphic flagged posts.',
+        payoutRail: 'Semi-monthly PH Payroll → BPI, Security Bank, or Maya',
+        requirements: 'Strong English & Tagalog comprehension, fast decision-making, high emotional resilience.',
+        directCareers: true,
+        sourceLabel: 'Direct Company Careers Portal (Workday Public Link)',
+        sourceUrl: 'https://www.taskus.com/careers'
+      },
+
+      // --- EXISTING 26 LISTINGS (TAGGED WITH WORK TYPE & DIRECT CAREERS BYPASS) ---
+      {
+        id: 'au-ecom-video-editor',
+        addedOrder: 26,
+        addedToday: true,
+        workType: 'Part-Time & Freelance',
+        category: 'Remote Jobs & VA',
+        skill: 'Skilled / Portfolio',
+        score: 95,
+        rate: '~₱10,400/wk ($180 USD)',
+        hourlyEquiv: 690,
+        title: 'Part-Time Australian E-Commerce Video Editor & Ad Retoucher',
+        wallets: ['Wise', 'Local Bank'],
+        plainEnglish: 'Edit 8–10 short-form Reels/TikTok ads and clean up product photos each week for a Sydney skincare brand (15 hrs/week flexible). Paid every Friday via Wise directly into your Philippine bank account.',
+        pitch: 'Steady recurring weekly retainer ($180 USD / ~₱10,400/wk) with daytime Sydney hours (2 hours ahead of Manila) and zero graveyard shift.',
+        catch: 'If transferring Wise payouts to GCash/Maya, single transfers cap at ₱49,999 due to e-wallet limits—use direct BPI/BDO/SeaBank transfer for larger retainers.',
+        payoutRail: 'Weekly Friday Wise transfer → Direct PHP deposit to BPI, BDO, UnionBank, or SeaBank',
+        requirements: 'CapCut Pro / Premiere Pro portfolio, 2–3 sample ad hooks, reliable fiber internet.',
+        directCareers: true,
+        sourceLabel: 'Direct Brand Careers Page (Bypasses Paid Job Board)',
+        sourceUrl: 'https://jobs.lever.co'
+      },
+      {
+        id: 'remotive-apac-support',
+        addedOrder: 25,
+        addedToday: true,
+        workType: 'Full-Time Roles',
+        category: 'Remote Jobs & VA',
+        skill: 'No Experience',
+        score: 92,
+        rate: '₱48,000–₱58,000/mo',
+        hourlyEquiv: 320,
+        title: 'APAC Customer Experience Specialist (Async Ticket & Chat Support)',
+        wallets: ['Wise', 'Local Bank', 'GCash'],
+        plainEnglish: 'Answer SaaS customer billing and onboarding tickets via Intercom and email during APAC daytime hours (9 AM–6 PM PHT). Full-time remote contractor role paid bi-weekly in USD via Wise.',
+        pitch: '100% non-voice chat and email support, daytime Manila schedule, plus paid annual leave and home-office internet stipend.',
+        catch: 'Requires a 45-minute live written typing & troubleshooting test (minimum 55 WPM) and you handle your own BIR 8% self-employed tax filing.',
+        payoutRail: 'Bi-weekly Wise USD transfer → InstaPay/PESONet to Local Bank or GCash',
+        requirements: '55+ WPM typing speed, clear written English, backup mobile data/power station.',
+        directCareers: true,
+        sourceLabel: 'Direct Company Greenhouse Careers Board (Zero Paywall)',
+        sourceUrl: 'https://boards.greenhouse.io'
+      },
+      {
+        id: 'xero-bookkeeper-ph',
+        addedOrder: 22,
+        addedToday: true,
+        workType: 'Part-Time & Freelance',
+        category: 'Remote Jobs & VA',
+        skill: 'Skilled / Portfolio',
+        score: 94,
+        rate: '₱520–₱750/hr',
+        hourlyEquiv: 635,
+        title: 'Fractional Xero / QuickBooks Bookkeeper for US & AU Agencies',
+        wallets: ['Wise', 'Local Bank'],
+        plainEnglish: 'Reconcile weekly bank feeds, categorize Stripe/Shopify payouts, and prepare monthly P&L reports for 3–5 small foreign service businesses. Clients pay monthly retainers via Wise.',
+        pitch: 'High hourly stability ($9–$13/hr) with long-term client retention once you clean up their monthly books.',
+        catch: 'Must hold free Xero Advisor or QuickBooks Online ProAdvisor certification and pass a sample bank-reconciliation practical test.',
+        payoutRail: 'Monthly Wise ACH/Wire → Direct PHP bank deposit (BPI, UnionBank, Metrobank)',
+        requirements: 'Accounting/finance background or Xero/QBO certification, strong Excel/Sheets skills.',
+        directCareers: true,
+        sourceLabel: 'Direct Agency Careers Page (No Credits/Membership Required)',
+        sourceUrl: 'https://www.cloudstaff.com/careers'
+      },
+      {
+        id: 'medical-transcription-ph',
+        addedOrder: 18,
+        addedToday: false,
+        workType: 'Part-Time & Freelance',
+        category: 'Remote Jobs & VA',
+        skill: 'Skilled / Portfolio',
+        score: 86,
+        rate: '₱320–₱460/hr',
+        hourlyEquiv: 390,
+        title: 'Remote Medical Scribe & Clinical Audio Transcriptionist (US Clinics)',
+        wallets: ['Wise', 'PayPal', 'Local Bank'],
+        plainEnglish: 'Transcribe and format anonymized doctor-patient consultation notes into EHR templates for US outpatient clinics. Paid per audio-minute completed every 15th and 30th.',
+        pitch: 'Flexible queue-based workload with higher pay rates for orthopedic, dermatology, and cardiology specialty terminology.',
+        catch: 'Piece-rate pay means slow typists earn closer to ₱220/hr during their first two weeks, and strict HIPAA privacy rules prohibit working in cafes or public Wi-Fi.',
+        payoutRail: 'Semi-monthly Wise or PayPal payout → Local Bank / GCash',
+        requirements: 'Medical/nursing/allied health background preferred, 65+ WPM, noise-canceling headset.',
+        directCareers: true,
+        sourceLabel: 'Direct Healthcare Vendor Careers Portal (Free Application)',
+        sourceUrl: 'https://www.augmedix.com/careers'
+      },
+      {
+        id: 'ph-startup-ops-va',
+        addedOrder: 15,
+        addedToday: false,
+        workType: 'Full-Time Roles',
+        category: 'Remote Jobs & VA',
+        skill: 'No Experience',
+        score: 88,
+        rate: '₱28,000–₱35,000/mo',
+        hourlyEquiv: 195,
+        title: 'Manila Tech Startup Junior Operations & Merchant Onboarding Coordinator',
+        wallets: ['Local Bank', 'GCash', 'Maya'],
+        plainEnglish: 'Verify merchant documents, update Notion databases, and coordinate rider/supplier schedules for a BGC-based B2B logistics startup. Hybrid optional or 100% WFH anywhere in the Philippines.',
+        pitch: 'Direct local employment with statutory SSS, PhilHealth, Pag-IBIG, 13th-month pay, and HMO coverage from day one.',
+        catch: 'Fast-paced startup Slack culture with occasional Saturday campaign launches during peak e-commerce sale weeks.',
+        payoutRail: 'Direct PHP payroll every 15th & 30th → BPI, UnionBank, Maya, or GCash',
+        requirements: 'Strong Google Sheets/Notion organization, valid PH IDs, NBI clearance.',
+        directCareers: true,
+        sourceLabel: 'Direct Startup Careers Page (No Job Portal Middleman)',
+        sourceUrl: 'https://www.lalamove.com/en-ph/careers'
+      },
+      {
+        id: 'seo-outreach-specialist',
+        addedOrder: 12,
+        addedToday: false,
+        workType: 'Part-Time & Freelance',
+        category: 'Remote Jobs & VA',
+        skill: 'No Experience',
+        score: 84,
+        rate: '₱300–₱420/hr',
+        hourlyEquiv: 360,
+        title: 'B2B SEO Link-Building & Digital PR Outreach Assistant',
+        wallets: ['Wise', 'PayPal'],
+        plainEnglish: 'Research niche blog editors using Ahrefs/Hunter.io, send personalized guest-post pitches, and track live backlinks in Airtable for a UK digital marketing agency (20 hrs/wk).',
+        pitch: 'Full SOP templates and paid Ahrefs seat provided—great entry point into high-paying digital marketing without prior coding or design skills.',
+        catch: 'Monthly bonuses depend on hitting verified live-link quotas, and repetitive cold email inbox management can feel tedious.',
+        payoutRail: 'Bi-weekly Wise GBP/USD transfer → PHP Local Bank or GCash',
+        requirements: 'Good written English, attention to spreadsheet detail, stable internet.',
+        directCareers: true,
+        sourceLabel: 'Direct Agency Careers Page (Public ATS Link)',
+        sourceUrl: 'https://apply.workable.com'
+      },
+      {
+        id: 'rarejob-saysay-esl',
+        addedOrder: 8,
+        addedToday: false,
+        workType: 'Part-Time & Freelance',
+        category: 'Remote Jobs & VA',
+        skill: 'No Experience',
+        score: 79,
+        rate: '₱150–₱300/hr',
+        hourlyEquiv: 210,
+        title: 'RareJob / SaySay — Online ESL Tutor for Japanese & Asian Learners',
+        wallets: ['Local Bank', 'GCash'],
+        plainEnglish: 'Conduct 25-minute structured conversational English lessons using ready-made lesson slides with Japanese professionals and students. Deposited monthly in PHP directly to your local bank.',
+        pitch: 'Zero lesson prep required—built-in curriculum slides guide every 25-minute session, with peak booking bonuses during evening hours.',
+        catch: 'Starting base rate sits around ₱150–₱180/hr before incentives, peak slots (7 PM–11 PM PHT) fill fast, and you must comply with BIR self-employed tax registration.',
+        payoutRail: 'Monthly PHP payroll deposit → BPI, BDO, Metrobank, or Security Bank',
+        requirements: 'Quiet teaching corner, noise-canceling headset, neutral English accent, NBI clearance & TIN.',
+        sourceUrl: 'https://www.rarejob.com.ph'
+      },
+      {
+        id: 'dataannotation-tech',
+        addedOrder: 24,
+        addedToday: true,
+        workType: 'Part-Time & Freelance',
+        category: 'AI Training & Micro-Tasks',
+        skill: 'Skilled / Portfolio',
+        score: 94,
+        rate: '₱1,160–₱2,600/hr',
+        hourlyEquiv: 1750,
+        title: 'DataAnnotation Tech — Bilingual & Specialist Prompt Evaluator',
+        wallets: ['PayPal', 'Wise', 'GCash'],
+        plainEnglish: 'Evaluate complex AI coding, math, creative writing, and bilingual Tagalog-English prompts for frontier AI labs. Approved contributors unlock steady $20–$45/hr projects with self-service cashouts every 3 days.',
+        pitch: 'One of the highest hourly rates available remotely in the Philippines ($20/hr generalist, $40+/hr STEM/coding) with zero interviews or client calls.',
+        catch: 'The 60–90 minute starter qualification test is strictly unpaid and grades ruthlessly—if you miss subtle rubric instructions, you get zero feedback and no project access.',
+        payoutRail: 'Self-service PayPal payout every 3 days → Link PayPal to GCash or Wise USD routing',
+        requirements: 'Sharp analytical writing or coding/STEM background, laptop, PayPal account in matching legal name.',
+        sourceUrl: 'https://www.dataannotation.tech'
+      },
+      {
+        id: 'outlier-ai-ph',
+        addedOrder: 23,
+        addedToday: true,
+        workType: 'Part-Time & Freelance',
+        category: 'AI Training & Micro-Tasks',
+        skill: 'No Experience',
+        score: 88,
+        rate: '₱435/hr (~$7.50) + Missions',
+        hourlyEquiv: 435,
+        title: 'Outlier AI — Tagalog & Generalist AI Response Trainer',
+        wallets: ['PayPal', 'GCash'],
+        plainEnglish: 'Train large language models by rating, rewriting, and fact-checking Tagalog and English AI responses from home. Payouts are sent every Tuesday night (Wednesday morning PH time) via PayPal or Airtm.',
+        pitch: 'Work whenever you want with zero schedule lock-in, earn ~$7.50/hr base pay plus bonus "Mission" payouts for hitting weekly task milestones.',
+        catch: 'Onboarding assessments (1–2 hours) are unpaid, project queues can pause abruptly ("EQ" / Empty Queue), and PayPal charges ~3.5%–4.4% FX spread when withdrawing to GCash.',
+        payoutRail: 'Weekly Tuesday USD payout → PayPal or Airtm → GCash / Local Bank (Min. $10)',
+        requirements: 'Laptop/Desktop, stable fiber internet, strong English & Tagalog grammar, Valid PH Gov ID.',
+        sourceUrl: 'https://outlier.ai'
+      },
+      {
+        id: 'telus-digital-rater',
+        addedOrder: 20,
+        addedToday: true,
+        workType: 'Part-Time & Freelance',
+        category: 'AI Training & Micro-Tasks',
+        skill: 'No Experience',
+        score: 85,
+        rate: '₱320–₱410/hr (10–20 hrs/wk)',
+        hourlyEquiv: 365,
+        title: 'Telus Digital — Philippine Personalized Internet Ads & Search Assessor',
+        wallets: ['Wise', 'Local Bank', 'PayPal'],
+        plainEnglish: 'Rate Google/Bing search results and localized Philippine ad relevance from a desktop browser or smartphone (10–20 hours/week flexible). Paid monthly via Hyperwallet into Wise or your local bank.',
+        pitch: 'Long-running legitimate global vendor contract with steady weekly task availability once you pass the search quality guidelines exam.',
+        catch: 'Requires studying a dense 160-page PDF guideline manual and passing a 3-part unpaid qualification exam before earning your first peso.',
+        payoutRail: 'Monthly Hyperwallet payout → Wise or direct PHP wire to BPI/BDO/UnionBank',
+        requirements: 'Must reside in the Philippines for 3+ consecutive years, Android/iOS smartphone + desktop.',
+        sourceUrl: 'https://www.telusdigital.com/careers'
+      },
+      {
+        id: 'tomedes-video-contributor',
+        addedOrder: 19,
+        addedToday: true,
+        workType: 'Quick Gigs & Bounties',
+        category: 'AI Training & Micro-Tasks',
+        skill: 'No Experience',
+        score: 83,
+        rate: '₱1,450–₱3,500 / approved batch',
+        hourlyEquiv: 450,
+        title: 'Tomedes — PH Home-Task Smartphone Video & Gesture Contributor',
+        wallets: ['PayPal', 'Wise', 'GCash'],
+        plainEnglish: 'Record short, structured smartphone clips of everyday indoor hand gestures, object handling, and household scenes for computer-vision AI training datasets. Paid per approved clip batch.',
+        pitch: 'No resume, no interviews, and uses just your existing smartphone camera at home on your own schedule.',
+        catch: 'Strict lighting, framing, and resolution rules—clips with blurry motion or background faces get rejected during QA without pay, and payout clears 15–30 days after batch approval.',
+        payoutRail: 'PayPal or Wise USD payout upon batch QA completion → GCash / Local Bank',
+        requirements: '1080p/4K smartphone camera, well-lit indoor room, signed consent release form.',
+        sourceUrl: 'https://www.tomedes.com'
+      },
+      {
+        id: 'clickworker-uhrs-ph',
+        addedOrder: 14,
+        addedToday: false,
+        workType: 'Quick Gigs & Bounties',
+        category: 'AI Training & Micro-Tasks',
+        skill: 'No Experience',
+        score: 72,
+        rate: '₱140–₱290/hr',
+        hourlyEquiv: 215,
+        title: 'Clickworker UHRS — Search Engine & Image Relevance Micro-Judgments',
+        wallets: ['PayPal', 'Wise'],
+        plainEnglish: 'Complete rapid 15-to-45 second micro-tasks ("HitApps") judging search query intent, webpage spam, and AI image captions inside the UHRS portal. Invoices auto-pay weekly after a 39-day holding window.',
+        pitch: 'Instant registration with zero interviews and hundreds of bite-sized tasks you can do in 15-minute breaks.',
+        catch: 'Classic penny-grinder rates on saturated HitApps, strict spam-accuracy bootouts if you rush, and a painful 39-day hold before new earnings become payable.',
+        payoutRail: 'Weekly PayPal or Payoneer payout (after 39-day clearance hold, €10 min.)',
+        requirements: 'Desktop browser (Edge/Chrome), verified PayPal/Payoneer, patience for qualification tests.',
+        sourceUrl: 'https://www.clickworker.com'
+      },
+      {
+        id: 'appen-tagalog-voice',
+        addedOrder: 10,
+        addedToday: false,
+        workType: 'Quick Gigs & Bounties',
+        category: 'AI Training & Micro-Tasks',
+        skill: 'No Experience',
+        score: 77,
+        rate: '₱850–₱1,750 / completed script',
+        hourlyEquiv: 340,
+        title: 'Appen / CrowdGen — Tagalog & Cebuano Natural Speech Voice Recording',
+        wallets: ['PayPal', 'Wise', 'Local Bank'],
+        plainEnglish: 'Read 300–500 short Tagalog, Taglish, or Cebuano voice-assistant phrases into an app from a quiet bedroom to train speech-recognition models. Paid flat rate once all recordings pass audio QA.',
+        pitch: 'Flat-rate project payout (~$15–$30 USD) that takes roughly 2.5 to 3 hours of quiet recording at home.',
+        catch: 'Background tricycle, rooster, or electric-fan noise triggers automatic audio rejection, and CrowdGen invoices process only once a month around the 14th.',
+        payoutRail: 'Monthly CrowdGen payout (14th of month) → PayPal or Wise/Payoneer',
+        requirements: 'Native Tagalog or Cebuano speaker, quiet recording room, wired earphones/mic.',
+        sourceUrl: 'https://crowdgen.com'
+      },
+      {
+        id: 'toloka-ai-labeling',
+        addedOrder: 6,
+        addedToday: false,
+        workType: 'Quick Gigs & Bounties',
+        category: 'AI Training & Micro-Tasks',
+        skill: 'No Experience',
+        score: 68,
+        rate: '₱110–₱230/hr',
+        hourlyEquiv: 170,
+        title: 'Toloka — Side-by-Side Chatbot & Content Moderation Tasks',
+        wallets: ['PayPal', 'Wise'],
+        plainEnglish: 'Compare two AI chatbot answers side by side and flag unsafe or inaccurate text snippets via web or mobile app. Withdrawals start at just $1–$5 via PayPal or Payoneer.',
+        pitch: 'Super low withdrawal threshold ($1–$5) and immediate access to starter tasks without long waiting lists.',
+        catch: 'Pay per task starts very low until you build a high quality rating, and high-paying English/Tagalog pools sell out quickly during Manila afternoons.',
+        payoutRail: 'PayPal or Payoneer withdrawal (2% fee, 1–3 days processing)',
+        requirements: 'Smartphone or laptop, verified PayPal/Payoneer account.',
+        sourceUrl: 'https://toloka.ai'
+      },
+      {
+        id: 'respondent-b2b-interviews',
+        addedOrder: 21,
+        addedToday: true,
+        workType: 'Quick Gigs & Bounties',
+        category: 'Paid User Testing',
+        skill: 'Skilled / Portfolio',
+        score: 91,
+        rate: '₱2,300–₱5,800 / 45-min call',
+        hourlyEquiv: 3500,
+        title: 'Respondent.io — Paid B2B Software, Tech & Finance User Interviews',
+        wallets: ['PayPal', 'GCash'],
+        plainEnglish: 'Join 30-to-60 minute 1-on-1 Zoom interviews with product researchers testing accounting tools, AI software, or fintech apps. Incentives range from $40 to $100+ USD paid via PayPal within 7–10 days.',
+        pitch: 'Highest payout-per-hour ratio of any side hustle ($40–$100+ per call) if you work in IT, HR, finance, e-commerce, or software.',
+        catch: 'You only get 3 screener applications per day, acceptance rates average ~5%–10%, and Respondent deducts a 5% fulfillment fee from the advertised incentive.',
+        payoutRail: 'PayPal payout 7–10 business days post-interview (minus 5% platform fee) → GCash',
+        requirements: 'LinkedIn profile or work email verification for B2B roles, webcam & clear mic.',
+        sourceUrl: 'https://www.respondent.io'
+      },
+      {
+        id: 'usertesting-ph',
+        addedOrder: 17,
+        addedToday: true,
+        workType: 'Quick Gigs & Bounties',
+        category: 'Paid User Testing',
+        skill: 'No Experience',
+        score: 82,
+        rate: '₱580–₱1,160 / 20-min test',
+        hourlyEquiv: 1160,
+        title: 'UserTesting — 20-Minute Website & App Usability Think-Aloud Studies',
+        wallets: ['PayPal', 'GCash', 'Maya'],
+        plainEnglish: 'Record your screen and speak your thoughts aloud in English while testing prototype websites and mobile apps for global brands. Each standard 20-minute test pays $10 USD exactly 14 days later via PayPal.',
+        pitch: 'Get paid ₱580 for 20 minutes of giving honest feedback on apps and checkout flows—no resume or prior tech experience needed.',
+        catch: 'Expect to fail 8 out of 10 quick screener quizzes because companies hunt specific buyer profiles, and PayPal takes 14 full days to clear each test.',
+        payoutRail: 'Automatic PayPal deposit 14 days post-test → Transfer to GCash or Maya',
+        requirements: 'Quiet room, clear laptop/phone microphone, fluent spoken English, verified PayPal.',
+        sourceUrl: 'https://www.usertesting.com'
+      },
+      {
+        id: 'dscout-diary-missions',
+        addedOrder: 16,
+        addedToday: false,
+        workType: 'Quick Gigs & Bounties',
+        category: 'Paid User Testing',
+        skill: 'No Experience',
+        score: 87,
+        rate: '₱1,750–₱5,800 / multi-day mission',
+        hourlyEquiv: 1200,
+        title: 'dscout — Mobile Video Diary & Consumer Habit Missions (APAC)',
+        wallets: ['PayPal', 'GCash'],
+        plainEnglish: 'Complete 3-to-7 day mobile research "missions" recording 60-second selfie videos and screenshots showing how you shop, bank, or use social apps in the Philippines. Pays $30–$100+ via PayPal.',
+        pitch: 'Fun, short mobile entries recorded right from your phone with generous mission payouts ($50+ average).',
+        catch: 'APAC/Philippines missions appear less frequently than US ones, and you must submit 2-minute unpaid video pitch screeners to get invited into a mission.',
+        payoutRail: 'PayPal deposit within 5–10 business days of mission completion → GCash',
+        requirements: 'iOS or Android smartphone, comfortable speaking on selfie video in English.',
+        sourceUrl: 'https://dscout.com'
+      },
+      {
+        id: 'playtestcloud-mobile-games',
+        addedOrder: 13,
+        addedToday: false,
+        workType: 'Quick Gigs & Bounties',
+        category: 'Paid User Testing',
+        skill: 'No Experience',
+        score: 80,
+        rate: '₱520 / 15-min game playtest',
+        hourlyEquiv: 1040,
+        title: 'PlaytestCloud — Unreleased Mobile Game Playtesting & Commentary',
+        wallets: ['PayPal', 'GCash'],
+        plainEnglish: 'Play unreleased Android or iOS mobile games for 15 minutes while narrating what you like, find confusing, or dislike out loud. Standard playtests pay $9 USD (~₱520) via PayPal within a few days.',
+        pitch: 'Get paid to test unreleased mobile RPGs, puzzle games, and strategy titles before they hit Google Play or the App Store.',
+        catch: 'Invites are sent randomly via email (maybe 1–3 tests per month for PH gamers) and fill up within 15 minutes of hitting your inbox.',
+        payoutRail: 'PayPal USD payout within 3–5 business days → GCash / Local Bank',
+        requirements: 'Modern Android/iOS phone, quiet room, continuous English commentary while playing.',
+        sourceUrl: 'https://www.playtestcloud.com'
+      },
+      {
+        id: 'trymata-usability-ph',
+        addedOrder: 9,
+        addedToday: false,
+        workType: 'Quick Gigs & Bounties',
+        category: 'Paid User Testing',
+        skill: 'No Experience',
+        score: 76,
+        rate: '₱580 / 20-min website review',
+        hourlyEquiv: 870,
+        title: 'Trymata (formerly TryMyUI) — Narrated Website UX & Bug Walkthroughs',
+        wallets: ['PayPal', 'GCash'],
+        plainEnglish: 'Follow a 5-step task scenario on a beta website while recording your screen and voice, then fill out a brief written wrap-up survey. Approved tests pay $10 USD via PayPal.',
+        pitch: 'Straightforward $10 per test with clear step-by-step prompts and fast weekly Friday PayPal payouts.',
+        catch: 'Strict human QA graders can reject tests if your microphone volume dips or you skip a written wrap-up question, and PH test volume averages 2–4 invites/month.',
+        payoutRail: 'Weekly Friday PayPal payout → GCash / Maya',
+        requirements: 'Windows/Mac laptop or smartphone, clear microphone, PayPal account.',
+        sourceUrl: 'https://www.trymata.com'
+      },
+      {
+        id: 'userlytics-panel-ph',
+        addedOrder: 5,
+        addedToday: false,
+        workType: 'Quick Gigs & Bounties',
+        category: 'Paid User Testing',
+        skill: 'No Experience',
+        score: 78,
+        rate: '₱290–₱1,740 / study',
+        hourlyEquiv: 850,
+        title: 'Userlytics — Southeast Asia E-Commerce & Fintech Prototype Tests',
+        wallets: ['PayPal', 'GCash'],
+        plainEnglish: 'Test mobile app prototypes and checkout flows targeting Southeast Asian users while speaking your feedback into your webcam/mic. Pays $5 to $30 USD per study via PayPal.',
+        pitch: 'Specifically recruits Southeast Asian and Philippine consumer demographics for regional super-app and fintech UX studies.',
+        catch: 'Dashboard notifications can lag behind email alerts, and payouts take 10–15 days after client review.',
+        payoutRail: 'PayPal USD deposit → GCash / Local Bank',
+        requirements: 'Webcam + mic on PC or mobile app, PayPal account.',
+        sourceUrl: 'https://www.userlytics.com'
+      },
+      {
+        id: 'tiktok-shopee-affiliate',
+        addedOrder: 27,
+        addedToday: true,
+        workType: 'Quick Gigs & Bounties',
+        category: 'Affiliate & UGC Bounties',
+        skill: 'No Experience',
+        score: 91,
+        rate: '₱2,500–₱35,000/mo',
+        hourlyEquiv: 550,
+        title: 'TikTok Shop & Shopee Affiliate Payday Commission Boost Campaigns',
+        wallets: ['GCash', 'Maya', 'Local Bank'],
+        plainEnglish: 'Tag local viral products in short TikTok videos or Shopee Video/Live clips and earn 5% to 20% commission per confirmed buyer checkout. Commissions withdraw directly to GCash, Maya, or local banks.',
+        pitch: 'Zero inventory, zero shipping headaches, and boosted 15%–20% campaign commission rates during double-digit payday sales (15th/30th, 11.11, 12.12).',
+        catch: 'Payouts sit in a 7-to-14 day escrow hold until buyers click "Order Received" without returning items, and buying your own product samples upfront eats into early profits.',
+        payoutRail: 'Direct PHP creator wallet → GCash, Maya, or BPI/BDO/UnionBank (₱100 min. withdrawal)',
+        requirements: 'Active TikTok or Shopee account, 18+ years old, TIN / BIR registration required once crossing platform thresholds.',
+        sourceUrl: 'https://affiliate.shopee.ph'
+      },
+      {
+        id: 'ph-brand-ugc-bounties',
+        addedOrder: 20,
+        addedToday: true,
+        workType: 'Part-Time & Freelance',
+        category: 'Affiliate & UGC Bounties',
+        skill: 'No Experience',
+        score: 89,
+        rate: '₱1,500–₱4,500 / 30s video',
+        hourlyEquiv: 1250,
+        title: 'Local PH Skincare & Tech Brand UGC Video Bounties (No Follower Min.)',
+        wallets: ['GCash', 'Maya', 'Local Bank'],
+        plainEnglish: 'Film authentic 30-to-45 second product demo and unboxing videos in Taglish for Philippine brands to run as paid TikTok/Meta ads—you do NOT post them on your own account. Paid directly via GCash or bank transfer.',
+        pitch: 'Zero follower count required because brands buy the raw video files for their own ad accounts—earn ₱1,500–₱4,500 per 30-second video plus free products.',
+        catch: 'Brands usually expect 1–2 rounds of hook/caption revisions before releasing the final 50% balance, and competition is fierce without a clean 3-video sample portfolio.',
+        payoutRail: 'Direct GCash, Maya, or BPI/UnionBank InstaPay transfer (50% DP / 50% upon delivery)',
+        requirements: 'Good smartphone camera, natural window lighting, 3 sample UGC videos on Google Drive/Canva.',
+        sourceUrl: 'https://www.raket.ph'
+      },
+      {
+        id: 'raket-ph-digital-templates',
+        addedOrder: 11,
+        addedToday: false,
+        workType: 'Part-Time & Freelance',
+        category: 'Affiliate & UGC Bounties',
+        skill: 'Skilled / Portfolio',
+        score: 87,
+        rate: '₱149–₱499 / digital sale',
+        hourlyEquiv: 480,
+        title: 'Raket.ph — Sell PH Budget Trackers, Notion Planners & Canva Templates',
+        wallets: ['GCash', 'Maya', 'Local Bank'],
+        plainEnglish: 'Create once and sell downloadable Peso budget spreadsheets, PRC board exam study planners, or wedding invitation Canva templates to Filipino buyers on Raket.ph. Payouts cash out directly to GCash or Maya.',
+        pitch: 'Build a digital asset once and earn passive PHP sales 24/7 with built-in GCash/Maya buyer checkout handled automatically.',
+        catch: 'You must drive your own traffic via TikTok, Threads, or Facebook Reels—simply uploading a template without short-form promo videos rarely generates organic sales.',
+        payoutRail: 'Raket.ph Creator Wallet → GCash, Maya, or Philippine Local Bank',
+        requirements: 'Original Canva/Notion/Excel digital files, valid PH ID for seller payout verification.',
+        sourceUrl: 'https://www.raket.ph'
+      },
+      {
+        id: 'lazada-lazaffiliate-missions',
+        addedOrder: 7,
+        addedToday: false,
+        workType: 'Quick Gigs & Bounties',
+        category: 'Affiliate & UGC Bounties',
+        skill: 'No Experience',
+        score: 83,
+        rate: '₱1,500–₱18,000/mo + Voucher Drops',
+        hourlyEquiv: 380,
+        title: 'LazAffiliate PH — Social Link Sharing & Brand Mission Cash Bounties',
+        wallets: ['Local Bank', 'GCash'],
+        plainEnglish: 'Share tracked Lazada product links and curated "budol" finds in Facebook groups, Telegram deal channels, or Reels to earn up to 12% commission plus tier bonus vouchers.',
+        pitch: 'Higher average order values on electronics, appliances, and home gear compared to impulse-buy platforms.',
+        catch: 'Strict tax invoice / BIR compliance rules for local bank payouts above ₱5,000, and cookie attribution windows are shorter than traditional web affiliates.',
+        payoutRail: 'Monthly PHP deposit → Local Philippine Bank / GCash',
+        requirements: 'Active social page/channel, valid PH Gov ID & TIN for tax withholding compliance.',
+        sourceUrl: 'https://www.lazada.com.ph'
+      },
+      {
+        id: 'canva-creators-ph',
+        addedOrder: 4,
+        addedToday: false,
+        workType: 'Part-Time & Freelance',
+        category: 'Affiliate & UGC Bounties',
+        skill: 'Skilled / Portfolio',
+        score: 85,
+        rate: '₱3,000–₱25,000/mo royalties',
+        hourlyEquiv: 520,
+        title: 'Canva Creators PH — Tagalog & Local Event Template Royalty Program',
+        wallets: ['Wise', 'PayPal', 'Local Bank'],
+        plainEnglish: 'Design localized Tagalog/English school presentations, fiesta/birthday invites, and sari-sari/small-business promo templates for Canva’s library and earn monthly royalties whenever global or PH users export them.',
+        pitch: 'Earn recurring monthly USD royalties from a global audience of 190M+ Canva users without dealing with client revisions.',
+        catch: 'Portfolio admission is curated and selective, and royalty payouts follow a 30-to-45 day reporting cycle.',
+        payoutRail: 'Monthly USD royalty payout → Wise or PayPal → PHP Local Bank',
+        requirements: 'Strong graphic layout portfolio, original typography/illustration skills.',
+        sourceUrl: 'https://www.canva.com/creators'
+      },
+      {
+        id: 'viral-watch-videos-scam',
+        addedOrder: 28,
+        addedToday: true,
+        workType: 'Quick Gigs & Bounties',
+        category: 'Affiliate & UGC Bounties',
+        skill: 'No Experience',
+        score: 35,
+        rate: '₱0 (Advance-Fee Scam Trap)',
+        hourlyEquiv: 0,
+        title: '⚠️ Viral "Like YouTube Videos & Earn ₱5,000/Day via GCash" Telegram Tasks',
+        wallets: ['GCash'],
+        plainEnglish: 'Viral Facebook/TikTok ads lure users into Telegram groups promising ₱150 per liked YouTube video sent straight to GCash. Once you earn ₱300–₱450, handlers freeze your balance and demand a "VIP Merchant Deposit" of ₱1,500–₱20,000 to unlock withdrawals.',
+        pitch: 'Screenshot receipts show real ₱150–₱300 GCash transfers within 10 minutes just for liking 3 videos on your phone.',
+        catch: 'Classic advance-fee task scam: scammers pay ₱300 bait out of pocket to hook victims, then steal ₱3,000–₱50,000+ during "prepaid welfare tasks." NEVER send money to withdraw job earnings.',
+        payoutRail: 'Bait payout via personal GCash accounts → Followed by fraudulent "VIP deposit" demands',
+        requirements: 'BS-Detector Safety Alert — Share this card when friends ask "Legit ba?" in group chats.',
+        sourceUrl: '#scam-advisory'
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE & PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY_TIPS = 'bsornot_custom_tips_v1';
+    const STORAGE_KEY_THEME = 'bsornot_theme_v1';
+
+    const CATEGORIES = [
+      'ALL',
+      'Remote Jobs & VA',
+      'AI Training & Micro-Tasks',
+      'Paid User Testing',
+      'Affiliate & UGC Bounties'
+    ];
+
+    let state = {
+      opportunities: [],
+      selectedCategory: 'ALL',
+      selectedWorkType: 'ALL',
+      selectedWallet: 'ALL',
+      selectedSkill: 'ALL',
+      sortBy: 'NEWEST',
+      searchQuery: '',
+      feedView: 'cards', // 'cards' | 'rows'
+      visibleLimit: 12,
+      masterLens: 'catch', // 'pitch' | 'catch'
+      cardLenses: {},
+      expandedItems: {},
+      topPayoutsMode: false,
+      usdAmount: 500
+    };
+
+    // =========================================================================
+    // 3. INITIALIZATION & THEME
+    // =========================================================================
+    function loadOpportunities() {
+      let savedTips = [];
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_TIPS);
+        if (raw) savedTips = JSON.parse(raw);
+      } catch (err) {
+        savedTips = [];
+      }
+      state.opportunities = [...savedTips, ...BASE_OPPORTUNITIES];
+    }
+
+    function initTheme() {
+      const savedTheme = localStorage.getItem(STORAGE_KEY_THEME);
+      const htmlEl = document.documentElement;
+      if (savedTheme === 'dark') {
+        htmlEl.classList.add('dark');
+      } else {
+        htmlEl.classList.remove('dark');
+      }
+    }
+
+    function toggleTheme() {
+      const htmlEl = document.documentElement;
+      const isDark = htmlEl.classList.toggle('dark');
+      localStorage.setItem(STORAGE_KEY_THEME, isDark ? 'dark' : 'light');
+    }
+
+    function initApp() {
+      initTheme();
+      loadOpportunities();
+      renderCategoryPills();
+      updateMasterLensUI();
+      updateFeedViewUI();
+      syncUsdCalculator(500);
+      renderFeed();
+
+      document.getElementById('brandReset').addEventListener('click', (e) => {
+        e.preventDefault();
+        resetAllFilters();
+      });
+    }
+
+    // =========================================================================
+    // 4. SCORE TIER & WALLET STYLE HELPERS
+    // =========================================================================
+    function getScoreTier(score) {
+      if (score >= 90) {
+        return {
+          label: `${score}% · No BS`,
+          shortLabel: `${score}% No BS`,
+          badgeClass: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40',
+          dotClass: 'bg-emerald-500'
+        };
+      }
+      if (score >= 75) {
+        return {
+          label: `${score}% · Minimal BS (Read the Catch)`,
+          shortLabel: `${score}% Minimal BS`,
+          badgeClass: 'bg-cyan-500/15 text-cyan-800 dark:text-cyan-300 border-cyan-500/40',
+          dotClass: 'bg-cyan-400'
+        };
+      }
+      if (score >= 55) {
+        return {
+          label: `${score}% · Kinda BS (Read the Catch)`,
+          shortLabel: `${score}% Kinda BS`,
+          badgeClass: 'bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/40',
+          dotClass: 'bg-amber-400'
+        };
+      }
+      return {
+        label: `${score}% · Pure BS (Avoid)`,
+        shortLabel: `${score}% Pure BS`,
+        badgeClass: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/40',
+        dotClass: 'bg-rose-500'
+      };
+    }
+
+    function getWorkSetupBadge(item) {
+      const setup = item.workSetup || (
+        item.category === 'AI Training & Micro-Tasks' ||
+        item.category === 'Paid User Testing' ||
+        item.category === 'Affiliate & UGC Bounties'
+          ? '100% Remote'
+          : ''
+      );
+      if (!setup) return '';
+
+      const lower = setup.toLowerCase();
+      if (lower.includes('remote')) {
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-teal-500/10 text-teal-800 dark:text-teal-300 border border-teal-500/30">🏠 ${setup}</span>`;
+      }
+      if (lower.includes('hybrid')) {
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-violet-500/10 text-violet-800 dark:text-violet-300 border border-violet-500/30">🏢 ${setup}</span>`;
+      }
+      return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-orange-500/10 text-orange-800 dark:text-orange-300 border border-orange-500/30">📍 ${setup}</span>`;
+    }
+
+    function getWalletBadgeStyle(wallet) {
+      const styles = {
+        'GCash': 'bg-blue-500/10 text-blue-700 dark:text-blue-300 border-blue-500/30',
+        'Maya': 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/30',
+        'Wise': 'bg-lime-500/15 text-lime-800 dark:text-lime-300 border-lime-500/30',
+        'PayPal': 'bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border-indigo-500/30',
+        'Local Bank': 'bg-slate-500/10 text-slate-700 dark:text-slate-300 border-slate-500/30'
+      };
+      return styles[wallet] || 'bg-slate-500/10 text-slate-700 dark:text-slate-300 border-slate-500/30';
+    }
+
+    function getWorkTypeMeta(workType) {
+      if (workType === 'Full-Time Roles') {
+        return {
+          shortLabel: 'FULL-TIME',
+          badgeClass: 'bg-purple-500/15 text-purple-800 dark:text-purple-300 border-purple-500/35'
+        };
+      }
+      if (workType === 'Part-Time & Freelance') {
+        return {
+          shortLabel: 'PART-TIME',
+          badgeClass: 'bg-sky-500/15 text-sky-800 dark:text-sky-300 border-sky-500/35'
+        };
+      }
+      return {
+        shortLabel: 'QUICK GIG',
+        badgeClass: 'bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/35'
+      };
+    }
+
+    // =========================================================================
+    // 5. FILTERING, SORTING, PAGINATION & VIEW SWITCHERS
+    // =========================================================================
+    function renderCategoryPills() {
+      const container = document.getElementById('categoryPills');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const isActive = state.selectedCategory === cat;
+        const count = cat === 'ALL'
+          ? state.opportunities.length
+          : state.opportunities.filter(o => o.category === cat).length;
+
+        const activeClasses = isActive
+          ? 'bg-slate-900 text-white dark:bg-emerald-500 dark:text-slate-950 border-slate-900 dark:border-emerald-500 shadow-sm'
+          : 'bg-slate-100/80 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600';
+
+        return `
+          <button
+            type="button"
+            onclick="selectCategory('${cat}')"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-extrabold tracking-wide uppercase border whitespace-nowrap transition-all cursor-pointer ${activeClasses}"
+          >
+            <span>${cat === 'ALL' ? 'All Work & Gigs' : cat}</span>
+            <span class="px-1.5 py-0.2 rounded-md text-[10px] font-mono ${isActive ? 'bg-white/20 dark:bg-slate-950/20' : 'bg-slate-200/80 dark:bg-slate-800 text-slate-500 dark:text-slate-400'}">${count}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      state.selectedCategory = cat;
+      state.visibleLimit = 12;
+      renderCategoryPills();
+      renderFeed();
+    }
+
+    function handleFilterChange() {
+      state.searchQuery = document.getElementById('searchInput').value.trim().toLowerCase();
+      state.selectedWorkType = document.getElementById('workTypeFilter').value;
+      state.selectedWallet = document.getElementById('walletFilter').value;
+      state.selectedSkill = document.getElementById('skillFilter').value;
+      state.sortBy = document.getElementById('sortFilter').value;
+      state.visibleLimit = 12;
+      renderFeed();
+    }
+
+    function resetAllFilters() {
+      state.selectedCategory = 'ALL';
+      state.selectedWorkType = 'ALL';
+      state.selectedWallet = 'ALL';
+      state.selectedSkill = 'ALL';
+      state.sortBy = 'NEWEST';
+      state.searchQuery = '';
+      state.topPayoutsMode = false;
+      state.visibleLimit = 12;
+
+      document.getElementById('searchInput').value = '';
+      document.getElementById('workTypeFilter').value = 'ALL';
+      document.getElementById('walletFilter').value = 'ALL';
+      document.getElementById('skillFilter').value = 'ALL';
+      document.getElementById('sortFilter').value = 'NEWEST';
+
+      updateTopPayoutsUI();
+      renderCategoryPills();
+      renderFeed();
+    }
+
+    function loadMoreListings() {
+      state.visibleLimit += 12;
+      renderFeed();
+    }
+
+    function setFeedView(view) {
+      state.feedView = view;
+      updateFeedViewUI();
+      renderFeed();
+    }
+
+    function updateFeedViewUI() {
+      const cardsBtn = document.getElementById('viewCardsBtn');
+      const rowsBtn = document.getElementById('viewRowsBtn');
+
+      if (state.feedView === 'cards') {
+        cardsBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-extrabold transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-950 dark:text-white shadow-sm';
+        rowsBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+      } else {
+        rowsBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-extrabold transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-950 dark:text-white shadow-sm';
+        cardsBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+      }
+    }
+
+    function toggleTopPayouts(forceState) {
+      state.topPayoutsMode = typeof forceState === 'boolean' ? forceState : !state.topPayoutsMode;
+      if (state.topPayoutsMode) {
+        state.sortBy = 'SCORE';
+        document.getElementById('sortFilter').value = 'SCORE';
+      }
+      updateTopPayoutsUI();
+      renderFeed();
+    }
+
+    function updateTopPayoutsUI() {
+      const btn = document.getElementById('topPayoutsBtn');
+      const banner = document.getElementById('topPayoutsBanner');
+      if (state.topPayoutsMode) {
+        btn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer bg-amber-500 text-slate-950 border-amber-400 shadow-sm';
+        banner.classList.remove('hidden');
+      } else {
+        btn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-amber-400 shadow-2xs';
+        banner.classList.add('hidden');
+      }
+    }
+
+    function setMasterLens(lens) {
+      state.masterLens = lens;
+      state.cardLenses = {};
+      updateMasterLensUI();
+      renderFeed();
+    }
+
+    function updateMasterLensUI() {
+      const pitchBtn = document.getElementById('masterPitchBtn');
+      const catchBtn = document.getElementById('masterCatchBtn');
+      const activeBadge = document.getElementById('activeLensBadge');
+
+      if (state.masterLens === 'pitch') {
+        pitchBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-emerald-600 text-white shadow-sm cursor-pointer';
+        catchBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer';
+        activeBadge.textContent = 'The Pitch';
+        activeBadge.className = 'font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/30';
+      } else {
+        catchBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-amber-500 text-slate-950 shadow-sm cursor-pointer';
+        pitchBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer';
+        activeBadge.textContent = 'The Catch';
+        activeBadge.className = 'font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-400 border border-amber-200 dark:border-amber-500/30';
+      }
+    }
+
+    function setCardLens(id, lens, event) {
+      if (event) event.stopPropagation();
+      state.cardLenses[id] = lens;
+      renderFeed();
+    }
+
+    function toggleExpandItem(id) {
+      state.expandedItems[id] = !state.expandedItems[id];
+      renderFeed();
+    }
+
+    // =========================================================================
+    // 6. MAIN FEED RENDERER (EDITORIAL CARDS & RAPID SCAN ROWS)
+    // =========================================================================
+    function renderFeed() {
+      const container = document.getElementById('feedContainer');
+      const emptyState = document.getElementById('emptyState');
+      const summary = document.getElementById('resultsSummary');
+      const liveBadge = document.getElementById('liveCounterBadge');
+      const loadMoreWrapper = document.getElementById('loadMoreWrapper');
+      const loadMoreLabel = document.getElementById('loadMoreLabel');
+
+      // Filter
+      let filtered = state.opportunities.filter(item => {
+        const matchCat = state.selectedCategory === 'ALL' || item.category === state.selectedCategory;
+        const matchWorkType = state.selectedWorkType === 'ALL' || (item.workType || 'Quick Gigs & Bounties') === state.selectedWorkType;
+        const matchWallet = state.selectedWallet === 'ALL' || item.wallets.includes(state.selectedWallet);
+        const matchSkill = state.selectedSkill === 'ALL' || item.skill === state.selectedSkill;
+        const matchSearch = !state.searchQuery ||
+          item.title.toLowerCase().includes(state.searchQuery) ||
+          item.plainEnglish.toLowerCase().includes(state.searchQuery) ||
+          item.category.toLowerCase().includes(state.searchQuery) ||
+          (item.workType || '').toLowerCase().includes(state.searchQuery) ||
+          item.wallets.some(w => w.toLowerCase().includes(state.searchQuery));
+        return matchCat && matchWorkType && matchWallet && matchSkill && matchSearch;
+      });
+
+      // Sort
+      filtered = [...filtered].sort((a, b) => {
+        if (state.topPayoutsMode || state.sortBy === 'SCORE') {
+          return b.score - a.score;
+        }
+        if (state.sortBy === 'RATE') {
+          return (b.hourlyEquiv || 0) - (a.hourlyEquiv || 0);
+        }
+        return (b.addedOrder || 0) - (a.addedOrder || 0);
+      });
+
+      const totalFiltered = filtered.length;
+      const addedTodayCount = filtered.filter(i => i.addedToday).length;
+      const displayed = filtered.slice(0, state.visibleLimit);
+      const remaining = Math.max(0, totalFiltered - displayed.length);
+
+      // Update live header counter & status strip
+      liveBadge.innerHTML = `
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span>${totalFiltered} Active Verified Listings · ${addedTodayCount} Added Today</span>
+      `;
+
+      summary.innerHTML = `Showing <span class="font-bold text-slate-900 dark:text-white">${displayed.length}</span> of <span class="font-bold text-slate-900 dark:text-white">${totalFiltered}</span> payout-tested work listings${state.topPayoutsMode ? ' · <span class="text-amber-600 dark:text-amber-400 font-semibold">Ranked #1 by Payout Score</span>' : ''}`;
+
+      if (totalFiltered === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        loadMoreWrapper.classList.add('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      if (remaining > 0) {
+        loadMoreWrapper.classList.remove('hidden');
+        loadMoreLabel.textContent = `Load More Listings (${remaining} remaining)`;
+      } else {
+        loadMoreWrapper.classList.add('hidden');
+      }
+
+      if (state.feedView === 'cards') {
+        container.className = 'grid grid-cols-1 lg:grid-cols-2 gap-5';
+        container.innerHTML = displayed.map((item, idx) => renderEditorialCard(item, idx)).join('');
+      } else {
+        container.className = 'space-y-2.5';
+        container.innerHTML = displayed.map((item, idx) => renderRapidScanRow(item, idx)).join('');
+      }
+    }
+
+    function renderEditorialCard(item, idx) {
+      const tier = getScoreTier(item.score);
+      const wtMeta = getWorkTypeMeta(item.workType || 'Quick Gigs & Bounties');
+      const activeLens = state.cardLenses[item.id] || state.masterLens;
+      const isExpanded = !!state.expandedItems[item.id];
+      const isScamWarning = item.score < 55;
+      const isSponsored = !!item.sponsored;
+      const isDirectCareers = !!item.directCareers;
+
+      const rankBadge = state.topPayoutsMode
+        ? `<span class="inline-flex items-center justify-center px-2 py-0.5 rounded-md bg-amber-500 text-slate-950 font-mono font-black text-xs mr-1.5">#${idx + 1}</span>`
+        : '';
+
+      const sponsoredBadge = isSponsored
+        ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-mono font-extrabold uppercase bg-emerald-500 text-slate-950 shadow-sm">★ Verified Hiring</span>`
+        : '';
+
+      const directCareersBadge = isDirectCareers
+        ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase bg-cyan-500/15 text-cyan-800 dark:text-cyan-300 border border-cyan-500/30" title="Bypasses paywalled job boards — links straight to the employer's public careers page">🔓 Direct Careers</span>`
+        : '';
+
+      const todayBadge = item.addedToday && !isSponsored
+        ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25">Today</span>`
+        : '';
+
+      const walletBadgesHTML = item.wallets.map(w => `
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-bold border ${getWalletBadgeStyle(w)}">
+          ${w}
+        </span>
+      `).join('');
+
+      const workSetupHTML = getWorkSetupBadge(item);
+
+      const borderStyle = isScamWarning
+        ? 'border-rose-500/45 dark:border-rose-500/40'
+        : isSponsored
+          ? 'border-emerald-500/60 dark:border-emerald-500/50 ring-1 ring-emerald-500/20'
+          : 'border-slate-200/90 dark:border-slate-800';
+
+      return `
+        <article class="animate-card-in flex flex-col justify-between rounded-2xl bg-white dark:bg-[#111827] border ${borderStyle} p-5 sm:p-6 shadow-xs hover:shadow-md hover:border-slate-300 dark:hover:border-slate-700 transition-all">
+          <div>
+            <!-- Top Row: Work Type + Category + Skill + Direct Careers + BS or Not? Score Pill -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${rankBadge}
+                ${sponsoredBadge}
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${wtMeta.badgeClass}">
+                  ${wtMeta.shortLabel}
+                </span>
+                ${directCareersBadge}
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                  ${item.category}
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 border border-slate-200/80 dark:border-slate-700/70">
+                  ${item.skill}
+                </span>
+                ${todayBadge}
+              </div>
+
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border ${tier.badgeClass}">
+                <span class="w-2 h-2 rounded-full ${tier.dotClass}"></span>
+                ${tier.label}
+              </span>
+            </div>
+
+            <!-- Headline -->
+            <h2 class="font-display text-lg sm:text-[19px] font-bold tracking-tight text-slate-900 dark:text-white leading-snug">
+              ${item.title}
+            </h2>
+
+            <!-- Realistic Earnings Pill + Work Setup + Wallet Payout Badges -->
+            <div class="flex flex-wrap items-center gap-2 mt-3 mb-4">
+              <span class="inline-flex items-center px-3 py-1 rounded-lg font-mono text-xs sm:text-sm font-semibold ${isScamWarning ? 'bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-500/30' : 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-200/90 dark:border-emerald-500/30'}">
+                ${item.rate}
+              </span>
+              ${workSetupHTML}
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${walletBadgesHTML}
+              </div>
+            </div>
+
+            <!-- WHAT'S THE GIG? 2-sentence hook -->
+            <div class="mb-4 rounded-xl bg-slate-50/90 dark:bg-[#161f33] border border-slate-200/70 dark:border-slate-800/90 p-3.5">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+                What's the gig?
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                ${item.plainEnglish}
+              </p>
+            </div>
+
+            <!-- Interactive Dual-Lens Switcher (THE PITCH vs THE CATCH) -->
+            <div class="rounded-xl border ${activeLens === 'pitch' ? 'border-emerald-200 dark:border-emerald-500/35 bg-emerald-50/50 dark:bg-emerald-500/[0.04]' : 'border-amber-200 dark:border-amber-500/40 bg-amber-50/60 dark:bg-amber-500/[0.05]'} p-3.5 transition-colors">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <div class="inline-flex p-0.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xs">
+                  <button
+                    type="button"
+                    onclick="setCardLens('${item.id}', 'pitch')"
+                    class="px-2.5 py-1 rounded-md text-xs font-semibold transition-all cursor-pointer ${activeLens === 'pitch' ? 'bg-emerald-600 text-white shadow-2xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}"
+                  >
+                    The Pitch
+                  </button>
+                  <button
+                    type="button"
+                    onclick="setCardLens('${item.id}', 'catch')"
+                    class="px-2.5 py-1 rounded-md text-xs font-semibold transition-all cursor-pointer ${activeLens === 'catch' ? 'bg-amber-500 text-slate-950 shadow-2xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}"
+                  >
+                    The Catch
+                  </button>
+                </div>
+
+                <span class="text-[11px] font-semibold ${activeLens === 'pitch' ? 'text-emerald-700 dark:text-emerald-400' : 'text-amber-800 dark:text-amber-400'}">
+                  ${activeLens === 'pitch' ? 'Official Claim' : 'Fine Print & Fees'}
+                </span>
+              </div>
+
+              <p class="text-xs sm:text-sm leading-relaxed text-slate-800 dark:text-slate-200">
+                ${activeLens === 'pitch' ? item.pitch : item.catch}
+              </p>
+            </div>
+          </div>
+
+          <!-- Option B Card Footer: 1-Tap Apply CTA + Secondary Collapsible Details Toggle -->
+          <div class="mt-4 pt-3.5 border-t border-slate-200/80 dark:border-slate-800">
+            <div class="flex flex-wrap items-center justify-between gap-2.5">
+              <button
+                type="button"
+                onclick="handleActionCTA('${item.title.replace(/'/g, "\\'")}', '${item.sourceUrl}', ${isScamWarning}, ${isDirectCareers})"
+                class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl font-bold text-xs shadow-2xs transition-all cursor-pointer ${isScamWarning ? 'bg-rose-600 hover:bg-rose-500 text-white' : 'bg-emerald-600 hover:bg-emerald-500 text-white'}"
+              >
+                <span>${isScamWarning ? '🚨 Read scam warning' : '👉 Like it? Apply here ↗'}</span>
+              </button>
+
+              <button
+                type="button"
+                onclick="toggleExpandItem('${item.id}')"
+                aria-expanded="${isExpanded}"
+                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors cursor-pointer"
+              >
+                <span>Details & payout info</span>
+                <span class="font-mono text-sm transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}">
+                  ▾
+                </span>
+              </button>
+            </div>
+
+            ${isExpanded ? `
+              <div class="mt-3 space-y-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-3.5 text-xs">
+                <div>
+                  <span class="font-bold text-slate-900 dark:text-white block mb-0.5">💸 Verified Payout Rail & Fees:</span>
+                  <span class="text-slate-600 dark:text-slate-300">${item.payoutRail}</span>
+                </div>
+                <div>
+                  <span class="font-bold text-slate-900 dark:text-white block mb-0.5">📋 PH Requirements:</span>
+                  <span class="text-slate-600 dark:text-slate-300">${item.requirements}</span>
+                </div>
+                ${item.sourceLabel ? `
+                <div>
+                  <span class="font-bold text-cyan-800 dark:text-cyan-300 block mb-0.5">🔓 Application Route:</span>
+                  <span class="text-slate-600 dark:text-slate-300">${item.sourceLabel}</span>
+                </div>
+                ` : ''}
+                <div class="pt-1 flex items-center justify-end">
+                  <button
+                    type="button"
+                    onclick="openWalletsModal()"
+                    class="text-[11px] font-bold text-cyan-700 dark:text-cyan-400 hover:underline cursor-pointer"
+                  >
+                    Compare USD→PHP Cashout Fees →
+                  </button>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderRapidScanRow(item, idx) {
+      const tier = getScoreTier(item.score);
+      const wtMeta = getWorkTypeMeta(item.workType || 'Quick Gigs & Bounties');
+      const activeLens = state.cardLenses[item.id] || state.masterLens;
+      const isExpanded = !!state.expandedItems[item.id];
+      const isScamWarning = item.score < 55;
+      const isSponsored = !!item.sponsored;
+      const isDirectCareers = !!item.directCareers;
+
+      const rankBadge = state.topPayoutsMode
+        ? `<span class="inline-flex items-center justify-center px-2 py-0.5 rounded-md bg-amber-500 text-slate-950 font-mono font-black text-xs shrink-0">#${idx + 1}</span>`
+        : '';
+
+      const walletBadgesHTML = item.wallets.map(w => `
+        <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold border ${getWalletBadgeStyle(w)}">
+          ${w}
+        </span>
+      `).join('');
+
+      return `
+        <div class="animate-card-in rounded-xl bg-white dark:bg-[#0f1624] border ${isScamWarning ? 'border-rose-500/45' : isSponsored ? 'border-emerald-500/50' : 'border-slate-200/90 dark:border-slate-800'} hover:border-slate-300 dark:hover:border-slate-700 transition-all overflow-hidden">
+          <!-- Compact High-Density Clickable Row -->
+          <div
+            role="button"
+            tabindex="0"
+            onclick="toggleExpandItem('${item.id}')"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleExpandItem('${item.id}');}"
+            class="px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-2.5 cursor-pointer select-none"
+          >
+            <!-- Left: Score + Work Type + Title + Category -->
+            <div class="flex items-start sm:items-center gap-2.5 min-w-0 flex-1">
+              ${rankBadge}
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-extrabold border shrink-0 ${tier.badgeClass}">
+                <span class="w-1.5 h-1.5 rounded-full ${tier.dotClass}"></span>
+                ${tier.shortLabel}
+              </span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-mono font-extrabold uppercase border shrink-0 ${wtMeta.badgeClass}">
+                ${wtMeta.shortLabel}
+              </span>
+              <div class="min-w-0 flex-1">
+                <h3 class="text-sm font-extrabold text-slate-950 dark:text-white truncate">
+                  ${isSponsored ? '★ ' : ''}${item.title}
+                </h3>
+                <div class="flex flex-wrap items-center gap-1.5 mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                  <span class="font-semibold">${item.category}</span>
+                  <span>·</span>
+                  <span>${item.skill}</span>
+                  ${item.addedToday ? '<span>·</span><span class="text-emerald-600 dark:text-emerald-400 font-bold">Added Today</span>' : ''}
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Rate + Wallets + Expand Chevron -->
+            <div class="flex flex-wrap sm:flex-nowrap items-center justify-between md:justify-end gap-2.5 shrink-0">
+              <div class="flex items-center gap-1">
+                ${walletBadgesHTML}
+              </div>
+              <span class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg ${isScamWarning ? 'bg-rose-500/15 text-rose-700 dark:text-rose-300' : 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300'}">
+                ${item.rate}
+              </span>
+              <span class="text-xs font-bold text-slate-500 dark:text-slate-400 inline-flex items-center gap-1">
+                <span class="hidden sm:inline">${isExpanded ? 'Hide' : 'Inspect'}</span>
+                <span class="font-mono transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}">▾</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Expanded Pitch vs. Catch + Receipts Drawer -->
+          ${isExpanded ? `
+            <div class="px-4 pb-4 pt-3 border-t border-slate-100 dark:border-slate-800/90 bg-slate-50/70 dark:bg-[#131c2e] space-y-3">
+              <div class="flex flex-wrap items-center gap-2">
+                ${getWorkSetupBadge(item)}
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                <strong class="font-semibold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 mr-1.5">What's the gig?</strong>
+                ${item.plainEnglish}
+              </p>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div class="rounded-xl border ${activeLens === 'pitch' ? 'border-emerald-500/50 bg-emerald-500/[0.06]' : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60'} p-3">
+                  <div class="text-[10px] font-mono font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-1">
+                    The Pitch (Official Claim)
+                  </div>
+                  <p class="text-xs text-slate-800 dark:text-slate-200 leading-relaxed">${item.pitch}</p>
+                </div>
+
+                <div class="rounded-xl border ${activeLens === 'catch' ? 'border-amber-500/50 bg-amber-500/[0.06]' : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60'} p-3">
+                  <div class="text-[10px] font-mono font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-400 mb-1">
+                    The Catch (Fine Print & Fees)
+                  </div>
+                  <p class="text-xs text-slate-800 dark:text-slate-200 leading-relaxed">${item.catch}</p>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-xs">
+                <div class="text-slate-600 dark:text-slate-300">
+                  <strong class="text-slate-900 dark:text-white">Payout & Requirements:</strong> ${item.payoutRail}
+                </div>
+                <button
+                  type="button"
+                  onclick="handleActionCTA('${item.title.replace(/'/g, "\\'")}', '${item.sourceUrl}', ${isScamWarning}, ${isDirectCareers})"
+                  class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl font-bold text-xs shrink-0 cursor-pointer ${isScamWarning ? 'bg-rose-600 text-white' : 'bg-emerald-600 hover:bg-emerald-500 text-white'}"
+                >
+                  <span>${isScamWarning ? '🚨 Read scam warning' : '👉 Like it? Apply here ↗'}</span>
+                </button>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. CASHOUT WALLETS MODAL & JARGON-FREE USD -> PHP SIMULATOR
+    // =========================================================================
+    function openWalletsModal() {
+      document.getElementById('walletsModal').classList.remove('hidden');
+      syncUsdCalculator(state.usdAmount);
+    }
+
+    function closeWalletsModal() {
+      document.getElementById('walletsModal').classList.add('hidden');
+    }
+
+    function syncUsdCalculator(val) {
+      const parsed = Math.min(2000, Math.max(50, parseFloat(val) || 500));
+      state.usdAmount = parsed;
+
+      document.getElementById('usdAmountInput').value = parsed;
+      document.getElementById('usdSlider').value = parsed;
+      document.getElementById('usdPromptLabel').textContent = `If your client sends $${parsed.toLocaleString()} USD:`;
+
+      // Calibrated so $500 USD matches exact benchmark figures:
+      // Wise: ~₱28,850 | Direct GCash/Local Bank: ~₱28,150 | PayPal: ~₱27,650 (₱1,200 saved)
+      const wiseNet = Math.round(parsed * 57.70);
+      const directBankNet = Math.round(parsed * 56.30);
+      const paypalRaw = parsed * 55.40;
+      const paypalSmallFee = paypalRaw < 7000 ? 50 : 0;
+      const paypalNet = Math.round(paypalRaw - paypalSmallFee);
+
+      const savedVsPaypal = Math.max(0, wiseNet - paypalNet);
+      const lostPaypal = Math.max(0, wiseNet - paypalNet);
+      const lostDirect = Math.max(0, wiseNet - directBankNet);
+
+      document.getElementById('savingsCalloutPill').textContent =
+        `You save ₱${savedVsPaypal.toLocaleString()} on this single payout by using Wise instead of PayPal.`;
+
+      const routes = [
+        {
+          name: '⚡ Wise',
+          amountText: `You get ~₱${wiseNet.toLocaleString()}`,
+          desc: 'Highest take-home! Almost zero hidden exchange rate tricks.',
+          badge: `Saves ₱${savedVsPaypal.toLocaleString()} vs PayPal`,
+          type: 'best'
+        },
+        {
+          name: '💙 Direct to GCash / Local Bank',
+          amountText: `You get ~₱${directBankNet.toLocaleString()}`,
+          desc: `Fast & easy, but takes a ~₱${lostDirect.toLocaleString()} slice on the exchange rate.`,
+          badge: `-₱${lostDirect.toLocaleString()} vs Wise`,
+          type: 'mid'
+        },
+        {
+          name: '🅿️ PayPal',
+          amountText: `You get ~₱${paypalNet.toLocaleString()}`,
+          desc: `You lose ~₱${lostPaypal.toLocaleString()}! PayPal uses a lower dollar-to-peso rate${paypalSmallFee > 0 ? ' + ₱50 withdrawal fee' : ' + ₱50 withdrawal fee if under ₱7k'}.`,
+          badge: `Loses ₱${lostPaypal.toLocaleString()}`,
+          type: 'bad'
+        }
+      ];
+
+      const grid = document.getElementById('calculatorResultsGrid');
+      grid.innerHTML = routes.map(r => {
+        const cardStyle = r.type === 'best'
+          ? 'border-emerald-500 bg-emerald-500/10'
+          : r.type === 'bad'
+            ? 'border-rose-500/40 bg-white dark:bg-slate-900'
+            : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900';
+
+        const amountColor = r.type === 'best'
+          ? 'text-emerald-600 dark:text-emerald-400'
+          : r.type === 'bad'
+            ? 'text-rose-600 dark:text-rose-400'
+            : 'text-slate-950 dark:text-white';
+
+        const badgeColor = r.type === 'best'
+          ? 'bg-emerald-500 text-slate-950'
+          : r.type === 'bad'
+            ? 'bg-rose-500/15 text-rose-700 dark:text-rose-300'
+            : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+
+        return `
+          <div class="rounded-xl p-4 border ${cardStyle} flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-xs sm:text-sm font-extrabold text-slate-950 dark:text-white">${r.name}</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold ${badgeColor}">${r.badge}</span>
+              </div>
+              <div class="font-mono text-base sm:text-lg font-black ${amountColor}">
+                ${r.amountText}
+              </div>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              ${r.desc}
+            </p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 8. SUBMIT TIP MODAL (LOCALSTORAGE) & TOASTS
+    // =========================================================================
+    function openSubmitModal() {
+      document.getElementById('submitModal').classList.remove('hidden');
+      document.getElementById('tipTitle').focus();
+    }
+
+    function closeSubmitModal() {
+      document.getElementById('submitModal').classList.add('hidden');
+    }
+
+    function handleTipSubmit(e) {
+      e.preventDefault();
+
+      const title = document.getElementById('tipTitle').value.trim();
+      const workType = document.getElementById('tipWorkType').value;
+      const workSetup = document.getElementById('tipWorkSetup').value;
+      const category = document.getElementById('tipCategory').value;
+      const skill = document.getElementById('tipSkill').value;
+      const rate = document.getElementById('tipRate').value.trim();
+      const score = Math.min(100, Math.max(0, parseInt(document.getElementById('tipScore').value, 10) || 80));
+      const plainEnglish = document.getElementById('tipPlain').value.trim();
+      const pitch = document.getElementById('tipPitch').value.trim();
+      const catchText = document.getElementById('tipCatch').value.trim();
+
+      const walletCheckboxes = document.querySelectorAll('input[name="tipWallets"]:checked');
+      const wallets = Array.from(walletCheckboxes).map(cb => cb.value);
+      if (wallets.length === 0) wallets.push('GCash');
+
+      const newEntry = {
+        id: 'custom-' + Date.now(),
+        addedOrder: 100 + state.opportunities.length,
+        addedToday: true,
+        workType,
+        workSetup,
+        category,
+        skill,
+        score,
+        rate,
+        hourlyEquiv: 400,
+        title,
+        wallets,
+        plainEnglish,
+        pitch,
+        catch: catchText,
+        payoutRail: `Community-submitted payout route via ${wallets.join(' / ')} (Saved locally)`,
+        requirements: 'Standard PH KYC ID & verified local wallet matching legal name.',
+        sourceUrl: '#'
+      };
+
+      // Persist custom tips to localStorage
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_TIPS);
+        const existing = raw ? JSON.parse(raw) : [];
+        existing.unshift(newEntry);
+        localStorage.setItem(STORAGE_KEY_TIPS, JSON.stringify(existing));
+      } catch (err) {
+        // Fallback if localStorage is restricted
+      }
+
+      state.opportunities.unshift(newEntry);
+      state.expandedItems[newEntry.id] = true;
+
+      document.getElementById('submitTipForm').reset();
+      closeSubmitModal();
+      renderCategoryPills();
+      renderFeed();
+      showToast(`Saved "${title}" to your local BS or Not? feed!`);
+    }
+
+    function handleActionCTA(title, url, isScamWarning, isDirectCareers) {
+      if (isScamWarning) {
+        showToast('Safety Advisory: Never send "VIP upgrade" deposits to withdraw task earnings.');
+      } else if (isDirectCareers) {
+        showToast(`Paywall Bypass: Opening direct employer careers page (${url}) — no paid job board needed.`);
+      } else {
+        showToast(`Verified source link ready (${url}) for: ${title}`);
+      }
+    }
+
+    function handlePartnerClick(partnerName) {
+      showToast(`CPA Partner Link Ready: ${partnerName}`);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toastBanner');
+      const toastMsg = document.getElementById('toastMessage');
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3800);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeSubmitModal();
+        closeWalletsModal();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
