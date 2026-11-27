@@ -1,0 +1,25 @@
+name: Refresh BS or Not? Daily Feed (4x Daily PHT)on:schedule:# Runs 4 times daily in Philippine Standard Time (UTC+8):# 22:00 UTC = 6:00 AM PHT (Morning US/AU overnight drops)# 04:00 UTC = 12:00 PM PHT (Midday APAC/PH postings)# 10:00 UTC = 6:00 PM PHT (Evening UK/EU & PH BPO shifts)# 15:00 UTC = 11:00 PM PHT (Late-night US East/West Coast openings)- cron: '0 22,4,10,15 * * *'workflow_dispatch: # Allows manual 1-click test runs inside GitHub Actionspermissions:contents: writejobs:harvest-and-publish:runs-on: ubuntu-lateststeps:
+  - name: Checkout repository
+    uses: actions/checkout@v4
+
+  - name: Set up Python 3.11
+    uses: actions/setup-python@v5
+    with:
+      python-version: '3.11'
+
+  - name: Run legal PH/APAC & consulting feed harvester
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    run: python update_feed.py
+
+  - name: Commit and push updated daily_feed.json
+    run: |
+      git config user.name "bsornot-bot"
+      git config user.email "admin@bsornot.com"
+      git add daily_feed.json
+      if git diff --staged --quiet; then
+        echo "No new listings to commit."
+      else
+        git commit -m "chore: refresh PH & consulting feed (4x daily PHT)"
+        git push
+      fi
