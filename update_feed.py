@@ -58,6 +58,34 @@ PUBLIC_SOURCES = [
     },
     {
         "name": "Himalayas — Remote APAC & Global Jobs",
+        "type": "json_himalayas",
+        "url": "https://himalayas.app/jobs/api?limit=30",
+    },
+]
+
+# Strict geo-exclusions so US/EU/UK-locked roles never pollute the PH feed
+GEO_BLOCKLIST = [
+    "us only",
+    "usa only",
+    "united states only",
+    "u.s. only",
+    "us citizens only",
+    "must reside in the us",
+    "must be located in the us",
+    "us residents only",
+    "north america only",
+    "uk only",
+    "united kingdom only",
+    "eu only",
+    "europe only",
+    "european union only",
+    "canada only",
+    "australia only",
+    "must be authorized to work in the united states",
+    "w2 only",
+    "w-2 only",
+]
+
 # High-value role keywords across ALL industries: Entry-level, Specialist, Supervisor, Manager, Executive & Consulting
 PRIORITY_ROLE_KEYWORDS = [
     "supervisor",
