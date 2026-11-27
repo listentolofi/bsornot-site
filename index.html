@@ -194,18 +194,6 @@
             <span>Cashout Wallets</span>
           </button>
 
-          <!-- + Submit Tip Button -->
-          <button
-            type="button"
-            onclick="openSubmitModal()"
-            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm shadow-emerald-600/20 transition-all cursor-pointer"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-            </svg>
-            <span>Submit Tip</span>
-          </button>
-
           <!-- Desktop Theme Toggle -->
           <button
             type="button"
@@ -359,6 +347,7 @@
             <option value="ALL">🎯 All Levels</option>
             <option value="No Experience">🌱 No Experience</option>
             <option value="Skilled / Portfolio">🛠️ Skilled / Portfolio</option>
+            <option value="Supervisor / Manager / Exec">👔 Supervisor / Manager / Exec</option>
           </select>
           <svg class="w-4 h-4 text-slate-400 pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
@@ -473,17 +462,29 @@
 
   <!-- Minimalist Editorial Footer -->
   <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white/60 dark:bg-[#080c14] mt-14 py-9 text-xs text-slate-500 dark:text-slate-400">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center justify-center md:justify-start gap-2">
         <span class="font-display font-bold text-sm text-slate-900 dark:text-white">BS or Not?</span>
         <span class="text-emerald-700 dark:text-emerald-400 font-semibold">— Real jobs. Real deals. No BS.</span>
         <span>·</span>
         <button type="button" onclick="openWalletsModal()" class="font-semibold text-sky-700 dark:text-cyan-400 hover:underline cursor-pointer">
-          Cashout Wallets & Fee Savers
+          Cashout Wallets
+        </button>
+        <span>·</span>
+        <button type="button" onclick="openLegalModal('privacy')" class="font-semibold text-slate-600 dark:text-slate-300 hover:underline cursor-pointer">
+          Privacy Policy
+        </button>
+        <span>·</span>
+        <button type="button" onclick="openLegalModal('terms')" class="font-semibold text-slate-600 dark:text-slate-300 hover:underline cursor-pointer">
+          Terms &amp; Disclaimer
+        </button>
+        <span>·</span>
+        <button type="button" onclick="openLegalModal('disclosure')" class="font-semibold text-slate-600 dark:text-slate-300 hover:underline cursor-pointer">
+          Affiliate Disclosure
         </button>
       </div>
-      <p class="text-center sm:text-right">
-        Always verify official domain URLs. Never pay upfront "VIP task" deposits.
+      <p class="text-center md:text-right">
+        Contact: <a href="mailto:admin@bsornot.com" class="font-semibold text-slate-700 dark:text-slate-200 hover:underline">admin@bsornot.com</a> · Never pay upfront "VIP task" deposits.
       </p>
     </div>
   </footer>
@@ -492,27 +493,22 @@
   <!-- MODAL 1: CASHOUT WALLETS & FEE SAVERS (SUPER SIMPLE PLAIN ENGLISH)      -->
   <!-- ======================================================================= -->
   <div id="walletsModal" class="hidden fixed inset-0 z-50 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="walletsModalTitle">
-    <div class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm transition-opacity" onclick="closeWalletsModal()"></div>
+    <div class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm transition-opacity" onclick="closeWalletsModal()"></div>
 
-    <div class="relative min-h-screen flex items-center justify-center p-3 sm:p-5">
+    <div class="relative min-h-screen flex items-center justify-center p-4">
       <div class="relative w-full max-w-4xl rounded-2xl bg-white dark:bg-[#0f1624] border border-slate-200 dark:border-slate-700 p-5 sm:p-7 shadow-2xl">
         
-        <!-- Modal Header -->
+        <!-- Header -->
         <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
           <div>
-            <div class="flex flex-wrap items-center gap-2 mb-1">
-              <span class="px-2 py-0.5 rounded text-[10px] font-mono font-extrabold uppercase tracking-wider bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30">
-                No Banking Jargon · Real Peso Math
-              </span>
-              <span class="text-[11px] text-slate-500 dark:text-slate-400">
-                Today's Google Rate: $1 USD = ₱58.20
-              </span>
-            </div>
-            <h2 id="walletsModalTitle" class="text-xl sm:text-2xl font-black text-slate-950 dark:text-white">
-              Cashout Wallets & Fee Savers: Where to Send Your Dollar Pay
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-cyan-500/15 text-cyan-800 dark:text-cyan-300 border border-cyan-500/30 mb-1">
+              💸 Cashout Wallets &amp; Fee Savers
+            </span>
+            <h2 id="walletsModalTitle" class="text-lg sm:text-2xl font-extrabold text-slate-950 dark:text-white">
+              How to Cash Out Dollar ($ USD) Pay Without Losing Pesos
             </h2>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">
-              Same dollar payout from your client, very different peso amount in your pocket. Slide the bar below to see how much each app keeps.
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
+              Slide your expected payout below to compare how much net Peso lands in your bank or e-wallet.
             </p>
           </div>
           <button
@@ -527,139 +523,112 @@
           </button>
         </div>
 
-        <!-- Interactive USD to PHP Take-Home Simulator -->
-        <div class="mt-5 rounded-2xl bg-slate-50 dark:bg-[#141d2e] border border-slate-200 dark:border-slate-800 p-4 sm:p-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
-            <label id="usdPromptLabel" for="usdAmountInput" class="text-sm sm:text-base font-extrabold text-slate-950 dark:text-white">
-              If your client sends $500 USD:
+        <!-- Interactive USD -> PHP Slide Calculator -->
+        <div class="mt-4 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-4 sm:p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <label for="usdSlider" class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200">
+              Your Client / Platform Payout Amount:
             </label>
             <div class="flex items-center gap-2">
-              <span class="font-mono font-bold text-slate-500">$</span>
-              <input
-                id="usdAmountInput"
-                type="number"
-                min="50"
-                max="2000"
-                step="10"
-                value="500"
-                oninput="syncUsdCalculator(this.value)"
-                class="w-28 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 font-mono text-base font-extrabold text-emerald-600 dark:text-emerald-400 focus:border-emerald-500 focus:outline-none"
-              />
-              <span class="text-xs font-mono text-slate-500 dark:text-slate-400">USD</span>
+              <span id="usdAmountDisplay" class="font-mono text-xl sm:text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">
+                $500 USD
+              </span>
+              <span class="text-xs text-slate-500 dark:text-slate-400 font-mono">
+                (Mid-market ~₱58.00/$)
+              </span>
             </div>
           </div>
-
           <input
             id="usdSlider"
             type="range"
             min="50"
-            max="2000"
-            step="10"
+            max="3000"
+            step="50"
             value="500"
             oninput="syncUsdCalculator(this.value)"
-            class="w-full h-2 rounded-lg bg-slate-200 dark:bg-slate-800 appearance-none cursor-pointer"
+            class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer"
           />
-          <div class="flex justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-1.5">
+          <div class="flex justify-between text-[11px] font-mono text-slate-400 mt-1.5">
             <span>$50</span>
             <span>$500</span>
-            <span>$1,000</span>
             <span>$1,500</span>
-            <span>$2,000</span>
-          </div>
-
-          <!-- Big Green Savings Callout Pill -->
-          <div id="savingsCalloutPill" class="mt-4 rounded-xl bg-emerald-500 text-slate-950 px-4 py-2.5 font-extrabold text-xs sm:text-sm flex items-center justify-center text-center shadow-sm">
-            You save ₱1,200 on this single payout by using Wise instead of PayPal.
-          </div>
-
-          <!-- Live 3-Route Side-by-Side Comparison Boxes -->
-          <div id="calculatorResultsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3.5 mt-4">
-            <!-- Populated dynamically by JS -->
+            <span>$3,000</span>
           </div>
         </div>
 
-        <!-- Dead-Simple Wallet Breakdown Cards -->
-        <div class="mt-5 space-y-3">
-          <h3 class="text-xs font-mono font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            How Each Wallet Really Works (The Good vs. The Catch)
-          </h3>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-            <!-- 1) Wise Card -->
-            <div class="rounded-xl border border-emerald-500/45 bg-emerald-500/[0.05] p-4 flex flex-col justify-between gap-3">
-              <div class="space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-extrabold text-sm text-slate-950 dark:text-white">1. Wise (Best for Dollar Clients — Biggest Peso Take-Home)</span>
-                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500 text-slate-950 shrink-0">#1 Pick</span>
-                </div>
-                <ul class="space-y-1.5 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-                  <li><strong class="text-slate-950 dark:text-white">Good for:</strong> Getting paid in USD, EUR, or AUD by foreign clients and sending it straight to GCash, Maya, or BPI/BDO.</li>
-                  <li><strong class="text-emerald-700 dark:text-emerald-400">Why it wins:</strong> Gives you the real Google exchange rate with only a tiny upfront fee (around ₱150–₱350).</li>
-                  <li><strong class="text-amber-700 dark:text-amber-400">The Catch:</strong> Takes 1–2 business days for your very first transfer while they verify your ID, and transfers over ₱50,000 go through PesoNet (same-day cutoff instead of instant).</li>
-                </ul>
+        <!-- Side-by-Side Wallet Comparison Cards -->
+        <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          <!-- Wise -->
+          <div class="rounded-2xl border-2 border-emerald-500/60 bg-emerald-500/[0.04] dark:bg-emerald-950/20 p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-extrabold text-sm sm:text-base text-slate-950 dark:text-white">⚡ Wise (Direct to PH Bank)</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500 text-slate-950">BEST RATE</span>
               </div>
-              <button
-                type="button"
-                onclick="handlePartnerClick('Wise Free Account (Save on Dollar-to-Peso Fees)')"
-                class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs transition-colors cursor-pointer"
-              >
-                Open Free Wise Account (Save on Fees) ↗
-              </button>
+              <div id="wiseNetPhp" class="font-mono text-xl font-extrabold text-emerald-600 dark:text-emerald-400">
+                ~₱28,740 net
+              </div>
+              <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                <strong>The Pitch:</strong> Uses the real Google mid-market exchange rate with a tiny ~0.6%–0.9% transparent fee straight to BPI, BDO, UnionBank, or SeaBank.
+              </p>
+              <p class="text-xs text-amber-800 dark:text-amber-300 bg-amber-500/10 border border-amber-500/25 rounded-xl p-2.5 leading-relaxed">
+                <strong>The Catch:</strong> Single transfers to GCash/Maya cap at ₱49,999 — send larger salaries directly to a local bank account instead.
+              </p>
             </div>
+            <button
+              type="button"
+              onclick="handlePartnerClick('Wise Partner Link (Open Free Wise Account)')"
+              class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs transition-colors cursor-pointer"
+            >
+              Open Free Wise Account ↗
+            </button>
+          </div>
 
-            <!-- 2) PayPal Card -->
-            <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-4 flex flex-col justify-between gap-3">
-              <div class="space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-extrabold text-sm text-slate-950 dark:text-white">2. PayPal (Only Use When Required)</span>
-                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/30 shrink-0">High Hidden Cut</span>
-                </div>
-                <ul class="space-y-1.5 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-                  <li><strong class="text-slate-950 dark:text-white">Good for:</strong> Micro-task websites (like UserTesting or Clickworker) that ONLY pay via PayPal.</li>
-                  <li><strong class="text-amber-700 dark:text-amber-400">Why it's expensive:</strong> PayPal quietly lowers the USD-to-PHP exchange rate by about 4%, so for every ₱10,000 you earn, PayPal keeps around ₱400–₱450. Plus a ₱50 fee if you withdraw less than ₱7,000.</li>
-                </ul>
+          <!-- Local Digital Banks (SeaBank / GoTyme / Maya) -->
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131c2e] p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-extrabold text-sm sm:text-base text-slate-950 dark:text-white">🏦 SeaBank / GoTyme / Maya</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/15 text-sky-700 dark:text-sky-300">LOCAL RECEIVER</span>
               </div>
-              <div class="text-xs text-slate-700 dark:text-slate-200 bg-amber-500/10 border border-amber-500/30 px-3 py-2.5 rounded-lg">
-                <strong class="text-amber-700 dark:text-amber-400">Pro Tip:</strong> If you have at least $500 in PayPal, link a UnionBank or Wise USD account to dodge PayPal's bad peso conversion.
+              <div id="localBankNetPhp" class="font-mono text-xl font-extrabold text-slate-900 dark:text-white">
+                ~₱28,725 net
               </div>
+              <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                <strong>The Pitch:</strong> Pair Wise with SeaBank or GoTyme to receive PHP via PESONet/InstaPay with free outbound transfers and daily interest while funds sit.
+              </p>
+              <p class="text-xs text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/80 rounded-xl p-2.5 leading-relaxed">
+                <strong>The Catch:</strong> Cannot receive direct US ACH wires on their own — you still need Wise or a client wire first.
+              </p>
             </div>
+            <button
+              type="button"
+              onclick="handlePartnerClick('Involve Asia PH Digital Bank Hub')"
+              class="w-full py-2.5 px-3 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-sky-500 text-slate-800 dark:text-slate-200 font-bold text-xs transition-colors cursor-pointer"
+            >
+              Compare PH Receiving Accounts
+            </button>
+          </div>
 
-            <!-- 3) GCash & Maya Card -->
-            <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-4 flex flex-col justify-between gap-3">
-              <div class="space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-extrabold text-sm text-slate-950 dark:text-white">3. GCash & Maya (Best for Local Raket & Spending)</span>
-                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-500/30 shrink-0">Everyday Wallet</span>
-                </div>
-                <ul class="space-y-1.5 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-                  <li><strong class="text-slate-950 dark:text-white">Good for:</strong> TikTok Shop, Shopee Affiliate, local PH clients, and spending your money right away.</li>
-                  <li><strong class="text-amber-700 dark:text-amber-400">The Catch:</strong> If a foreign client sends dollars straight to GCash, the partner remittance app still takes a ~2% cut on the dollar rate. Also watch your ₱100,000 monthly wallet limit unless you upgrade your account.</li>
-                </ul>
+          <!-- PayPal -> GCash -->
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131c2e] p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-extrabold text-sm sm:text-base text-slate-950 dark:text-white">🅿️ PayPal → GCash</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300">HIGH FX SPREAD</span>
               </div>
-              <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/80 px-3 py-2 rounded-lg">
-                Best Combo: Receive dollars in Wise → Send to GCash/Maya for daily QR payments.
+              <div id="paypalNetPhp" class="font-mono text-xl font-extrabold text-rose-600 dark:text-rose-400">
+                ~₱27,690 net
               </div>
+              <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                <strong>The Pitch:</strong> Required by AI platforms like Outlier, DataAnnotation, and UserTesting, with instant 1% cash-in to GCash.
+              </p>
+              <p class="text-xs text-rose-800 dark:text-rose-300 bg-rose-500/10 border border-rose-500/25 rounded-xl p-2.5 leading-relaxed">
+                <strong>The Catch:</strong> PayPal's built-in USD→PHP exchange rate shaves ~3.5%–4.4% off every dollar (losing ~₱1,050 on every $500!).
+              </p>
             </div>
-
-            <!-- 4) GoTyme / SeaBank / Maya Savings Card -->
-            <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-4 flex flex-col justify-between gap-3">
-              <div class="space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-extrabold text-sm text-slate-950 dark:text-white">4. GoTyme / SeaBank / Maya Savings (Best Parking Spot)</span>
-                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30 shrink-0">3.5%–4.5% Interest</span>
-                </div>
-                <ul class="space-y-1.5 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-                  <li><strong class="text-slate-950 dark:text-white">Good for:</strong> Moving your money out of GCash/Wise so it earns daily interest (3.5%–4.5% a year) while you wait to pay bills, plus free InstaPay transfers.</li>
-                  <li><strong class="text-amber-700 dark:text-amber-400">The Catch:</strong> Foreign clients can't send dollars directly here—receive via Wise first, then transfer to GoTyme/SeaBank for free.</li>
-                </ul>
-              </div>
-              <button
-                type="button"
-                onclick="handlePartnerClick('Involve Asia — PH Digital Banks Comparison')"
-                class="w-full py-2 px-3 rounded-xl border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-bold text-xs transition-colors cursor-pointer"
-              >
-                Compare PH Digital Banks (Involve Asia) ↗
-              </button>
+            <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 px-1">
+              Pro Tip: Link a USD Wise bank detail to PayPal when eligible to dodge PayPal's PHP conversion markup.
             </div>
           </div>
         </div>
@@ -667,7 +636,7 @@
         <!-- Honest Transparency Note & Close Footer -->
         <div class="mt-5 pt-3.5 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-500 dark:text-slate-400">
           <span>
-            <strong class="text-slate-700 dark:text-slate-200">Transparency Note:</strong> Some links here are partner links. If you sign up through them, Legit Ba? may earn a small commission at zero extra cost to you — and we still show every wallet's real fees.
+            <strong class="text-slate-700 dark:text-slate-200">Transparency Note:</strong> Some links here are partner links. If you sign up through them, BS or Not? may earn a small commission at zero extra cost to you — and we still show every wallet's real fees.
           </span>
           <button
             type="button"
@@ -683,27 +652,27 @@
   </div>
 
   <!-- ======================================================================= -->
-  <!-- MODAL 2: SUBMIT TIP MODAL (PERSISTS TO LOCALSTORAGE)                    -->
+  <!-- MODAL 2: PRIVACY POLICY, TERMS & AFFILIATE DISCLOSURE                   -->
   <!-- ======================================================================= -->
-  <div id="submitModal" class="hidden fixed inset-0 z-50 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm transition-opacity" onclick="closeSubmitModal()"></div>
+  <div id="legalModal" class="hidden fixed inset-0 z-50 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+    <div class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm transition-opacity" onclick="closeLegalModal()"></div>
 
     <div class="relative min-h-screen flex items-center justify-center p-4">
-      <div class="relative w-full max-w-lg rounded-2xl bg-white dark:bg-[#0f1624] border border-slate-200 dark:border-slate-700 p-5 sm:p-6 shadow-2xl">
-        <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+      <div class="relative w-full max-w-2xl rounded-2xl bg-white dark:bg-[#0f1624] border border-slate-200 dark:border-slate-700 p-5 sm:p-7 shadow-2xl">
+        <div class="flex items-start justify-between gap-4 pb-3 border-b border-slate-200 dark:border-slate-800">
           <div>
-            <h2 id="modalTitle" class="text-lg font-extrabold text-slate-950 dark:text-white">
-              Submit a Work or Gig Tip
+            <span class="text-[10px] font-mono font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+              BS or Not? (bsornot.com) · Transparency &amp; Legal
+            </span>
+            <h2 id="legalModalTitle" class="text-lg sm:text-xl font-extrabold text-slate-950 dark:text-white mt-0.5">
+              Privacy Policy
             </h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400">
-              Saved directly to your browser's local feed so you can test new entries immediately.
-            </p>
           </div>
           <button
             type="button"
-            onclick="closeSubmitModal()"
+            onclick="closeLegalModal()"
             class="p-2 rounded-xl text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
-            aria-label="Close modal"
+            aria-label="Close legal modal"
           >
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -711,188 +680,33 @@
           </button>
         </div>
 
-        <form id="submitTipForm" onsubmit="handleTipSubmit(event)" class="mt-4 space-y-3.5">
-          <div>
-            <label for="tipTitle" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-              Job / Gig Headline *
-            </label>
-            <input
-              id="tipTitle"
-              type="text"
-              required
-              placeholder="e.g., Remote Part-Time Shopify Customer Support (PH WFH)"
-              class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3.5 py-2 text-sm text-slate-900 dark:text-white focus:border-emerald-500 focus:outline-none"
-            />
-          </div>
+        <!-- Tab Switcher -->
+        <div class="flex flex-wrap gap-1.5 mt-4 pb-3 border-b border-slate-100 dark:border-slate-800">
+          <button type="button" id="legalTab-privacy" onclick="openLegalModal('privacy')" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">
+            Privacy Policy (RA 10173)
+          </button>
+          <button type="button" id="legalTab-terms" onclick="openLegalModal('terms')" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">
+            Terms &amp; Disclaimer
+          </button>
+          <button type="button" id="legalTab-disclosure" onclick="openLegalModal('disclosure')" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">
+            Affiliate Disclosure
+          </button>
+        </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div>
-              <label for="tipWorkType" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                Work Type *
-              </label>
-              <select
-                id="tipWorkType"
-                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-900 dark:text-white focus:border-emerald-500 focus:outline-none"
-              >
-                <option value="Full-Time Roles">Full-Time Role</option>
-                <option value="Part-Time & Freelance">Part-Time & Freelance</option>
-                <option value="Quick Gigs & Bounties">Quick Gig & Bounty</option>
-              </select>
-            </div>
+        <div id="legalModalBody" class="mt-4 space-y-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed max-h-[60vh] overflow-y-auto pr-1">
+          <!-- Populated dynamically -->
+        </div>
 
-            <div>
-              <label for="tipCategory" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                Category *
-              </label>
-              <select
-                id="tipCategory"
-                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-900 dark:text-white focus:border-emerald-500 focus:outline-none"
-              >
-                <option value="Remote Jobs & VA">Remote Jobs & VA</option>
-                <option value="AI Training & Micro-Tasks">AI Training & Micro-Tasks</option>
-                <option value="Paid User Testing">Paid User Testing</option>
-                <option value="Affiliate & UGC Bounties">Affiliate & UGC Bounties</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="tipSkill" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                Skill Level *
-              </label>
-              <select
-                id="tipSkill"
-                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-900 dark:text-white focus:border-emerald-500 focus:outline-none"
-              >
-                <option value="No Experience">No Experience</option>
-                <option value="Skilled / Portfolio">Skilled / Portfolio</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label for="tipRate" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                Realistic PHP Rate *
-              </label>
-              <input
-                id="tipRate"
-                type="text"
-                required
-                placeholder="e.g., ₱420/hr or ₱25,000/mo"
-                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3.5 py-2 text-sm text-slate-900 dark:text-white focus:border-emerald-500 focus:outline-none"
-              />
-            </div>
-
-            <div>
-              <label for="tipScore" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                BS or Not? Score (0–100) *
-              </label>
-              <input
-                id="tipScore"
-                type="number"
-                min="0"
-                max="100"
-                value="86"
-                required
-                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3.5 py-2 text-sm font-mono text-slate-900 dark:text-white focus:border-emerald-500 focus:outline-none"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label for="tipWorkSetup" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-              Work Setup (Optional)
-            </label>
-            <select
-              id="tipWorkSetup"
-              class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-900 dark:text-white focus:border-emerald-500 focus:outline-none"
-            >
-              <option value="100% Remote">🏠 100% Remote</option>
-              <option value="Hybrid (Metro Manila)">🏢 Hybrid (Metro Manila)</option>
-              <option value="On-Site">📍 On-Site</option>
-              <option value="">Not Specified (Hide Badge)</option>
-            </select>
-          </div>
-
-          <div>
-            <span class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
-              Verified Philippine Payout Routes *
-            </span>
-            <div class="flex flex-wrap gap-2">
-              <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold cursor-pointer">
-                <input type="checkbox" name="tipWallets" value="GCash" checked class="accent-emerald-500" /> GCash
-              </label>
-              <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold cursor-pointer">
-                <input type="checkbox" name="tipWallets" value="Maya" class="accent-emerald-500" /> Maya
-              </label>
-              <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold cursor-pointer">
-                <input type="checkbox" name="tipWallets" value="Wise" class="accent-emerald-500" /> Wise
-              </label>
-              <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold cursor-pointer">
-                <input type="checkbox" name="tipWallets" value="PayPal" class="accent-emerald-500" /> PayPal
-              </label>
-              <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold cursor-pointer">
-                <input type="checkbox" name="tipWallets" value="Local Bank" class="accent-emerald-500" /> Local Bank
-              </label>
-            </div>
-          </div>
-
-          <div>
-            <label for="tipPlain" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-              What's the gig? (2 sentences) *
-            </label>
-            <textarea
-              id="tipPlain"
-              rows="2"
-              required
-              placeholder="Explain what the worker actually does and how the payout lands in PHP."
-              class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3.5 py-2 text-xs sm:text-sm text-slate-900 dark:text-white focus:border-emerald-500 focus:outline-none"
-            ></textarea>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label for="tipPitch" class="block text-xs font-bold text-emerald-700 dark:text-emerald-400 mb-1">
-                The Pitch (Official Claim) *
-              </label>
-              <textarea
-                id="tipPitch"
-                rows="2"
-                required
-                placeholder="What does the employer or platform promise?"
-                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs text-slate-900 dark:text-white focus:border-emerald-500 focus:outline-none"
-              ></textarea>
-            </div>
-            <div>
-              <label for="tipCatch" class="block text-xs font-bold text-amber-700 dark:text-amber-400 mb-1">
-                The Catch (Fine Print, IDs, Fees) *
-              </label>
-              <textarea
-                id="tipCatch"
-                rows="2"
-                required
-                placeholder="Unpaid exam, monthly payout cycle, 4.4% PayPal FX spread..."
-                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs text-slate-900 dark:text-white focus:border-emerald-500 focus:outline-none"
-              ></textarea>
-            </div>
-          </div>
-
-          <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-200 dark:border-slate-800">
-            <button
-              type="button"
-              onclick="closeSubmitModal()"
-              class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm cursor-pointer"
-            >
-              Save & Publish to Feed
-            </button>
-          </div>
-        </form>
+        <div class="mt-5 pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+          <span>Questions? Email <a href="mailto:admin@bsornot.com" class="font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">admin@bsornot.com</a></span>
+          <button
+            type="button"
+            onclick="closeLegalModal()"
+            class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-slate-800 text-white font-bold text-xs cursor-pointer"
+          >
+            Close
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -1511,7 +1325,6 @@
     // =========================================================================
     // 2. STATE & PERSISTENCE
     // =========================================================================
-    const STORAGE_KEY_TIPS = 'bsornot_custom_tips_v1';
     const STORAGE_KEY_THEME = 'bsornot_theme_v1';
 
     const CATEGORIES = [
@@ -1523,7 +1336,7 @@
     ];
 
     let state = {
-      opportunities: [],
+      opportunities: [...BASE_OPPORTUNITIES],
       selectedCategory: 'ALL',
       selectedWorkType: 'ALL',
       selectedWallet: 'ALL',
@@ -1540,17 +1353,29 @@
     };
 
     // =========================================================================
-    // 3. INITIALIZATION & THEME
+    // 3. INITIALIZATION, LIVE FEED LOADER & THEME
     // =========================================================================
-    function loadOpportunities() {
-      let savedTips = [];
+    async function loadOpportunities() {
+      state.opportunities = [...BASE_OPPORTUNITIES];
       try {
-        const raw = localStorage.getItem(STORAGE_KEY_TIPS);
-        if (raw) savedTips = JSON.parse(raw);
+        const res = await fetch(`./daily_feed.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (res.ok) {
+          const payload = await res.json();
+          const autoListings = Array.isArray(payload)
+            ? payload
+            : Array.isArray(payload.listings)
+              ? payload.listings
+              : [];
+
+          if (autoListings.length > 0) {
+            const seenIds = new Set(autoListings.map(item => item.id));
+            const remainingBase = BASE_OPPORTUNITIES.filter(item => !seenIds.has(item.id));
+            state.opportunities = [...autoListings, ...remainingBase];
+          }
+        }
       } catch (err) {
-        savedTips = [];
+        // Fallback smoothly to BASE_OPPORTUNITIES when daily_feed.json is not present yet
       }
-      state.opportunities = [...savedTips, ...BASE_OPPORTUNITIES];
     }
 
     function initTheme() {
@@ -1569,9 +1394,9 @@
       localStorage.setItem(STORAGE_KEY_THEME, isDark ? 'dark' : 'light');
     }
 
-    function initApp() {
+    async function initApp() {
       initTheme();
-      loadOpportunities();
+      await loadOpportunities();
       renderCategoryPills();
       updateMasterLensUI();
       updateFeedViewUI();
@@ -1587,112 +1412,72 @@
     // =========================================================================
     // 4. SCORE TIER & WALLET STYLE HELPERS
     // =========================================================================
-    function getScoreTier(score) {
+    function getScoreBadge(score) {
       if (score >= 90) {
         return {
-          label: `${score}% · No BS`,
-          shortLabel: `${score}% No BS`,
-          badgeClass: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40',
-          dotClass: 'bg-emerald-500'
+          label: `${score}/100 · HIGHLY LEGIT`,
+          cls: 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border-emerald-500/35'
         };
       }
-      if (score >= 75) {
+      if (score >= 78) {
         return {
-          label: `${score}% · Minimal BS (Read the Catch)`,
-          shortLabel: `${score}% Minimal BS`,
-          badgeClass: 'bg-cyan-500/15 text-cyan-800 dark:text-cyan-300 border-cyan-500/40',
-          dotClass: 'bg-cyan-400'
+          label: `${score}/100 · SOLID / CATCHES`,
+          cls: 'bg-sky-500/15 text-sky-800 dark:text-sky-300 border-sky-500/35'
         };
       }
-      if (score >= 55) {
+      if (score >= 60) {
         return {
-          label: `${score}% · Kinda BS (Read the Catch)`,
-          shortLabel: `${score}% Kinda BS`,
-          badgeClass: 'bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/40',
-          dotClass: 'bg-amber-400'
+          label: `${score}/100 · LOW YIELD / GRIND`,
+          cls: 'bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/35'
         };
       }
       return {
-        label: `${score}% · Pure BS (Avoid)`,
-        shortLabel: `${score}% Pure BS`,
-        badgeClass: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/40',
-        dotClass: 'bg-rose-500'
+        label: `${score}/100 · SCAM TRAP`,
+        cls: 'bg-rose-500/15 text-rose-800 dark:text-rose-300 border-rose-500/40'
       };
     }
 
-    function getWorkSetupBadge(item) {
-      const setup = item.workSetup || (
-        item.category === 'AI Training & Micro-Tasks' ||
-        item.category === 'Paid User Testing' ||
-        item.category === 'Affiliate & UGC Bounties'
-          ? '100% Remote'
-          : ''
-      );
-      if (!setup) return '';
-
-      const lower = setup.toLowerCase();
-      if (lower.includes('remote')) {
-        return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-teal-500/10 text-teal-800 dark:text-teal-300 border border-teal-500/30">🏠 ${setup}</span>`;
-      }
-      if (lower.includes('hybrid')) {
-        return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-violet-500/10 text-violet-800 dark:text-violet-300 border border-violet-500/30">🏢 ${setup}</span>`;
-      }
-      return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-orange-500/10 text-orange-800 dark:text-orange-300 border border-orange-500/30">📍 ${setup}</span>`;
-    }
-
-    function getWalletBadgeStyle(wallet) {
-      const styles = {
-        'GCash': 'bg-blue-500/10 text-blue-700 dark:text-blue-300 border-blue-500/30',
-        'Maya': 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/30',
+    function getWalletPillClass(wallet) {
+      const map = {
+        'GCash': 'bg-blue-500/10 text-blue-700 dark:text-blue-300 border-blue-500/25',
+        'Maya': 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25',
         'Wise': 'bg-lime-500/15 text-lime-800 dark:text-lime-300 border-lime-500/30',
-        'PayPal': 'bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border-indigo-500/30',
-        'Local Bank': 'bg-slate-500/10 text-slate-700 dark:text-slate-300 border-slate-500/30'
+        'PayPal': 'bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border-indigo-500/25',
+        'Local Bank': 'bg-slate-500/10 text-slate-700 dark:text-slate-300 border-slate-500/25'
       };
-      return styles[wallet] || 'bg-slate-500/10 text-slate-700 dark:text-slate-300 border-slate-500/30';
+      return map[wallet] || 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700';
     }
 
-    function getWorkTypeMeta(workType) {
-      if (workType === 'Full-Time Roles') {
-        return {
-          shortLabel: 'FULL-TIME',
-          badgeClass: 'bg-purple-500/15 text-purple-800 dark:text-purple-300 border-purple-500/35'
-        };
-      }
-      if (workType === 'Part-Time & Freelance') {
-        return {
-          shortLabel: 'PART-TIME',
-          badgeClass: 'bg-sky-500/15 text-sky-800 dark:text-sky-300 border-sky-500/35'
-        };
-      }
-      return {
-        shortLabel: 'QUICK GIG',
-        badgeClass: 'bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/35'
-      };
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
     // =========================================================================
-    // 5. FILTERING, SORTING, PAGINATION & VIEW SWITCHERS
+    // 5. FILTERING, SORTING & LENS CONTROLS
     // =========================================================================
     function renderCategoryPills() {
       const container = document.getElementById('categoryPills');
+      if (!container) return;
+
       container.innerHTML = CATEGORIES.map(cat => {
         const isActive = state.selectedCategory === cat;
-        const count = cat === 'ALL'
-          ? state.opportunities.length
-          : state.opportunities.filter(o => o.category === cat).length;
-
-        const activeClasses = isActive
-          ? 'bg-slate-900 text-white dark:bg-emerald-500 dark:text-slate-950 border-slate-900 dark:border-emerald-500 shadow-sm'
-          : 'bg-slate-100/80 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600';
+        const label = cat === 'ALL' ? '✨ All Categories' : cat;
+        const cls = isActive
+          ? 'bg-slate-900 text-white dark:bg-emerald-500 dark:text-slate-950 border-slate-900 dark:border-emerald-500 font-extrabold shadow-xs'
+          : 'bg-slate-100/80 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600 font-semibold';
 
         return `
           <button
             type="button"
-            onclick="selectCategory('${cat}')"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-extrabold tracking-wide uppercase border whitespace-nowrap transition-all cursor-pointer ${activeClasses}"
+            onclick="selectCategory('${cat.replace(/'/g, "\\'")}')"
+            class="px-3.5 py-1.5 rounded-xl text-xs border transition-all shrink-0 cursor-pointer ${cls}"
           >
-            <span>${cat === 'ALL' ? 'All Work & Gigs' : cat}</span>
-            <span class="px-1.5 py-0.2 rounded-md text-[10px] font-mono ${isActive ? 'bg-white/20 dark:bg-slate-950/20' : 'bg-slate-200/80 dark:bg-slate-800 text-slate-500 dark:text-slate-400'}">${count}</span>
+            ${escapeHTML(label)}
           </button>
         `;
       }).join('');
@@ -1706,11 +1491,11 @@
     }
 
     function handleFilterChange() {
-      state.searchQuery = document.getElementById('searchInput').value.trim().toLowerCase();
-      state.selectedWorkType = document.getElementById('workTypeFilter').value;
-      state.selectedWallet = document.getElementById('walletFilter').value;
-      state.selectedSkill = document.getElementById('skillFilter').value;
-      state.sortBy = document.getElementById('sortFilter').value;
+      state.searchQuery = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+      state.selectedWorkType = document.getElementById('workTypeFilter')?.value || 'ALL';
+      state.selectedWallet = document.getElementById('walletFilter')?.value || 'ALL';
+      state.selectedSkill = document.getElementById('skillFilter')?.value || 'ALL';
+      state.sortBy = document.getElementById('sortFilter')?.value || 'NEWEST';
       state.visibleLimit = 12;
       renderFeed();
     }
@@ -1725,20 +1510,79 @@
       state.topPayoutsMode = false;
       state.visibleLimit = 12;
 
-      document.getElementById('searchInput').value = '';
-      document.getElementById('workTypeFilter').value = 'ALL';
-      document.getElementById('walletFilter').value = 'ALL';
-      document.getElementById('skillFilter').value = 'ALL';
-      document.getElementById('sortFilter').value = 'NEWEST';
+      const searchEl = document.getElementById('searchInput');
+      const workEl = document.getElementById('workTypeFilter');
+      const walletEl = document.getElementById('walletFilter');
+      const skillEl = document.getElementById('skillFilter');
+      const sortEl = document.getElementById('sortFilter');
 
-      updateTopPayoutsUI();
+      if (searchEl) searchEl.value = '';
+      if (workEl) workEl.value = 'ALL';
+      if (walletEl) walletEl.value = 'ALL';
+      if (skillEl) skillEl.value = 'ALL';
+      if (sortEl) sortEl.value = 'NEWEST';
+
+      toggleTopPayouts(false);
       renderCategoryPills();
       renderFeed();
     }
 
-    function loadMoreListings() {
-      state.visibleLimit += 12;
+    function toggleTopPayouts(forceState) {
+      state.topPayoutsMode = typeof forceState === 'boolean' ? forceState : !state.topPayoutsMode;
+      const btn = document.getElementById('topPayoutsBtn');
+      const banner = document.getElementById('topPayoutsBanner');
+
+      if (state.topPayoutsMode) {
+        banner?.classList.remove('hidden');
+        if (btn) {
+          btn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold border transition-all cursor-pointer bg-amber-500 text-slate-950 border-amber-500 shadow-xs';
+        }
+      } else {
+        banner?.classList.add('hidden');
+        if (btn) {
+          btn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-amber-400 shadow-2xs';
+        }
+      }
       renderFeed();
+    }
+
+    function setMasterLens(lens) {
+      state.masterLens = lens;
+      state.cardLenses = {};
+      updateMasterLensUI();
+      renderFeed();
+    }
+
+    function toggleCardLens(id, lens) {
+      state.cardLenses[id] = lens;
+      renderFeed();
+    }
+
+    function toggleCardDetails(id) {
+      state.expandedItems[id] = !state.expandedItems[id];
+      renderFeed();
+    }
+
+    function updateMasterLensUI() {
+      const pitchBtn = document.getElementById('masterPitchBtn');
+      const catchBtn = document.getElementById('masterCatchBtn');
+      const badge = document.getElementById('activeLensBadge');
+
+      if (state.masterLens === 'pitch') {
+        if (pitchBtn) pitchBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all bg-emerald-600 text-white shadow-2xs cursor-pointer';
+        if (catchBtn) catchBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer';
+        if (badge) {
+          badge.textContent = 'THE PITCH';
+          badge.className = 'font-mono font-bold uppercase px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30';
+        }
+      } else {
+        if (catchBtn) catchBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all bg-amber-500 text-slate-950 shadow-2xs cursor-pointer';
+        if (pitchBtn) pitchBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer';
+        if (badge) {
+          badge.textContent = 'THE CATCH';
+          badge.className = 'font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30';
+        }
+      }
     }
 
     function setFeedView(view) {
@@ -1750,607 +1594,384 @@
     function updateFeedViewUI() {
       const cardsBtn = document.getElementById('viewCardsBtn');
       const rowsBtn = document.getElementById('viewRowsBtn');
-
       if (state.feedView === 'cards') {
-        cardsBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-extrabold transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-950 dark:text-white shadow-sm';
-        rowsBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+        if (cardsBtn) cardsBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-extrabold transition-all bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-2xs cursor-pointer';
+        if (rowsBtn) rowsBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer';
       } else {
-        rowsBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-extrabold transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-950 dark:text-white shadow-sm';
-        cardsBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+        if (rowsBtn) rowsBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-extrabold transition-all bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-2xs cursor-pointer';
+        if (cardsBtn) cardsBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer';
       }
     }
 
-    function toggleTopPayouts(forceState) {
-      state.topPayoutsMode = typeof forceState === 'boolean' ? forceState : !state.topPayoutsMode;
-      if (state.topPayoutsMode) {
-        state.sortBy = 'SCORE';
-        document.getElementById('sortFilter').value = 'SCORE';
-      }
-      updateTopPayoutsUI();
-      renderFeed();
-    }
-
-    function updateTopPayoutsUI() {
-      const btn = document.getElementById('topPayoutsBtn');
-      const banner = document.getElementById('topPayoutsBanner');
-      if (state.topPayoutsMode) {
-        btn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer bg-amber-500 text-slate-950 border-amber-400 shadow-sm';
-        banner.classList.remove('hidden');
-      } else {
-        btn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-amber-400 shadow-2xs';
-        banner.classList.add('hidden');
-      }
-    }
-
-    function setMasterLens(lens) {
-      state.masterLens = lens;
-      state.cardLenses = {};
-      updateMasterLensUI();
-      renderFeed();
-    }
-
-    function updateMasterLensUI() {
-      const pitchBtn = document.getElementById('masterPitchBtn');
-      const catchBtn = document.getElementById('masterCatchBtn');
-      const activeBadge = document.getElementById('activeLensBadge');
-
-      if (state.masterLens === 'pitch') {
-        pitchBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-emerald-600 text-white shadow-sm cursor-pointer';
-        catchBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer';
-        activeBadge.textContent = 'The Pitch';
-        activeBadge.className = 'font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/30';
-      } else {
-        catchBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-amber-500 text-slate-950 shadow-sm cursor-pointer';
-        pitchBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer';
-        activeBadge.textContent = 'The Catch';
-        activeBadge.className = 'font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-400 border border-amber-200 dark:border-amber-500/30';
-      }
-    }
-
-    function setCardLens(id, lens, event) {
-      if (event) event.stopPropagation();
-      state.cardLenses[id] = lens;
-      renderFeed();
-    }
-
-    function toggleExpandItem(id) {
-      state.expandedItems[id] = !state.expandedItems[id];
+    function loadMoreListings() {
+      state.visibleLimit += 12;
       renderFeed();
     }
 
     // =========================================================================
-    // 6. MAIN FEED RENDERER (EDITORIAL CARDS & RAPID SCAN ROWS)
+    // 6. MAIN FEED RENDERER (CARDS & COMPACT LIST)
     // =========================================================================
-    function renderFeed() {
-      const container = document.getElementById('feedContainer');
-      const emptyState = document.getElementById('emptyState');
-      const summary = document.getElementById('resultsSummary');
-      const liveBadge = document.getElementById('liveCounterBadge');
-      const loadMoreWrapper = document.getElementById('loadMoreWrapper');
-      const loadMoreLabel = document.getElementById('loadMoreLabel');
+    function getFilteredAndSortedItems() {
+      let items = [...state.opportunities];
 
-      // Filter
-      let filtered = state.opportunities.filter(item => {
-        const matchCat = state.selectedCategory === 'ALL' || item.category === state.selectedCategory;
-        const matchWorkType = state.selectedWorkType === 'ALL' || (item.workType || 'Quick Gigs & Bounties') === state.selectedWorkType;
-        const matchWallet = state.selectedWallet === 'ALL' || item.wallets.includes(state.selectedWallet);
-        const matchSkill = state.selectedSkill === 'ALL' || item.skill === state.selectedSkill;
-        const matchSearch = !state.searchQuery ||
-          item.title.toLowerCase().includes(state.searchQuery) ||
-          item.plainEnglish.toLowerCase().includes(state.searchQuery) ||
-          item.category.toLowerCase().includes(state.searchQuery) ||
-          (item.workType || '').toLowerCase().includes(state.searchQuery) ||
-          item.wallets.some(w => w.toLowerCase().includes(state.searchQuery));
-        return matchCat && matchWorkType && matchWallet && matchSkill && matchSearch;
-      });
+      if (state.topPayoutsMode) {
+        items = items.filter(item => item.score >= 60);
+      }
 
-      // Sort
-      filtered = [...filtered].sort((a, b) => {
-        if (state.topPayoutsMode || state.sortBy === 'SCORE') {
-          return b.score - a.score;
+      if (state.selectedCategory !== 'ALL') {
+        items = items.filter(item => item.category === state.selectedCategory);
+      }
+
+      if (state.selectedWorkType !== 'ALL') {
+        items = items.filter(item => item.workType === state.selectedWorkType);
+      }
+
+      if (state.selectedWallet !== 'ALL') {
+        items = items.filter(item => Array.isArray(item.wallets) && item.wallets.includes(state.selectedWallet));
+      }
+
+      if (state.selectedSkill !== 'ALL') {
+        items = items.filter(item => item.skill === state.selectedSkill);
+      }
+
+      if (state.searchQuery) {
+        items = items.filter(item => {
+          const blob = [
+            item.title,
+            item.category,
+            item.workType,
+            item.workSetup,
+            item.skill,
+            item.rate,
+            item.plainEnglish,
+            item.pitch,
+            item.catch,
+            (item.wallets || []).join(' ')
+          ].join(' ').toLowerCase();
+          return blob.includes(state.searchQuery);
+        });
+      }
+
+      items.sort((a, b) => {
+        if (state.topPayoutsMode) {
+          if (b.score !== a.score) return b.score - a.score;
+          return (b.hourlyEquiv || 0) - (a.hourlyEquiv || 0);
+        }
+        if (state.sortBy === 'SCORE') {
+          if (b.score !== a.score) return b.score - a.score;
+          return (b.addedOrder || 0) - (a.addedOrder || 0);
         }
         if (state.sortBy === 'RATE') {
           return (b.hourlyEquiv || 0) - (a.hourlyEquiv || 0);
         }
+        // NEWEST default (keeps sponsored pin on top when not searching/filtering heavily)
+        if (a.sponsored && !b.sponsored) return -1;
+        if (!a.sponsored && b.sponsored) return 1;
         return (b.addedOrder || 0) - (a.addedOrder || 0);
       });
 
-      const totalFiltered = filtered.length;
-      const addedTodayCount = filtered.filter(i => i.addedToday).length;
-      const displayed = filtered.slice(0, state.visibleLimit);
-      const remaining = Math.max(0, totalFiltered - displayed.length);
+      return items;
+    }
 
-      // Update live header counter & status strip
-      liveBadge.innerHTML = `
-        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-        <span>${totalFiltered} Active Verified Listings · ${addedTodayCount} Added Today</span>
-      `;
+    function renderFeed() {
+      const allTotal = state.opportunities.length;
+      const todayCount = state.opportunities.filter(i => i.addedToday).length;
+      const liveBadge = document.getElementById('liveCounterBadge');
+      if (liveBadge) {
+        liveBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>${allTotal} Verified Listings · ${todayCount} Added Today</span>`;
+      }
 
-      summary.innerHTML = `Showing <span class="font-bold text-slate-900 dark:text-white">${displayed.length}</span> of <span class="font-bold text-slate-900 dark:text-white">${totalFiltered}</span> payout-tested work listings${state.topPayoutsMode ? ' · <span class="text-amber-600 dark:text-amber-400 font-semibold">Ranked #1 by Payout Score</span>' : ''}`;
+      const filtered = getFilteredAndSortedItems();
+      const visible = filtered.slice(0, state.visibleLimit);
+      const container = document.getElementById('feedContainer');
+      const emptyEl = document.getElementById('emptyState');
+      const summaryEl = document.getElementById('resultsSummary');
+      const loadMoreWrap = document.getElementById('loadMoreWrapper');
+      const loadMoreLabel = document.getElementById('loadMoreLabel');
 
-      if (totalFiltered === 0) {
-        container.innerHTML = '';
-        emptyState.classList.remove('hidden');
-        loadMoreWrapper.classList.add('hidden');
+      if (summaryEl) {
+        summaryEl.innerHTML = `Showing <span class="font-bold text-slate-900 dark:text-white">${visible.length}</span> of ${filtered.length} payout-tested opportunities`;
+      }
+
+      if (filtered.length === 0) {
+        if (container) container.innerHTML = '';
+        emptyEl?.classList.remove('hidden');
+        loadMoreWrap?.classList.add('hidden');
         return;
       }
 
-      emptyState.classList.add('hidden');
+      emptyEl?.classList.add('hidden');
 
-      if (remaining > 0) {
-        loadMoreWrapper.classList.remove('hidden');
-        loadMoreLabel.textContent = `Load More Listings (${remaining} remaining)`;
+      if (filtered.length > visible.length) {
+        loadMoreWrap?.classList.remove('hidden');
+        if (loadMoreLabel) {
+          loadMoreLabel.textContent = `Load More Listings (${filtered.length - visible.length} remaining)`;
+        }
       } else {
-        loadMoreWrapper.classList.add('hidden');
+        loadMoreWrap?.classList.add('hidden');
       }
 
-      if (state.feedView === 'cards') {
-        container.className = 'grid grid-cols-1 lg:grid-cols-2 gap-5';
-        container.innerHTML = displayed.map((item, idx) => renderEditorialCard(item, idx)).join('');
-      } else {
+      if (state.feedView === 'rows') {
         container.className = 'space-y-2.5';
-        container.innerHTML = displayed.map((item, idx) => renderRapidScanRow(item, idx)).join('');
+        container.innerHTML = visible.map((item, idx) => renderCompactRow(item, idx)).join('');
+      } else {
+        container.className = 'grid grid-cols-1 lg:grid-cols-2 gap-4';
+        container.innerHTML = visible.map((item, idx) => renderEditorialCard(item, idx)).join('');
       }
     }
 
     function renderEditorialCard(item, idx) {
-      const tier = getScoreTier(item.score);
-      const wtMeta = getWorkTypeMeta(item.workType || 'Quick Gigs & Bounties');
+      const scoreBadge = getScoreBadge(item.score);
       const activeLens = state.cardLenses[item.id] || state.masterLens;
       const isExpanded = !!state.expandedItems[item.id];
-      const isScamWarning = item.score < 55;
-      const isSponsored = !!item.sponsored;
-      const isDirectCareers = !!item.directCareers;
+      const isScam = item.score < 50 || item.sourceUrl === '#scam-advisory';
+      const rankPrefix = state.topPayoutsMode ? `<span class="px-2 py-0.5 rounded-md font-mono text-[11px] font-black bg-amber-500 text-slate-950">#${idx + 1}</span>` : '';
 
-      const rankBadge = state.topPayoutsMode
-        ? `<span class="inline-flex items-center justify-center px-2 py-0.5 rounded-md bg-amber-500 text-slate-950 font-mono font-black text-xs mr-1.5">#${idx + 1}</span>`
-        : '';
+      const walletsHTML = (item.wallets || []).map(w =>
+        `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold border ${getWalletPillClass(w)}">${escapeHTML(w)}</span>`
+      ).join('');
 
-      const sponsoredBadge = isSponsored
-        ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-mono font-extrabold uppercase bg-emerald-500 text-slate-950 shadow-sm">★ Verified Hiring</span>`
-        : '';
-
-      const directCareersBadge = isDirectCareers
-        ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase bg-cyan-500/15 text-cyan-800 dark:text-cyan-300 border border-cyan-500/30" title="Bypasses paywalled job boards — links straight to the employer's public careers page">🔓 Direct Careers</span>`
-        : '';
-
-      const todayBadge = item.addedToday && !isSponsored
-        ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25">Today</span>`
-        : '';
-
-      const walletBadgesHTML = item.wallets.map(w => `
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-bold border ${getWalletBadgeStyle(w)}">
-          ${w}
-        </span>
-      `).join('');
-
-      const workSetupHTML = getWorkSetupBadge(item);
-
-      const borderStyle = isScamWarning
-        ? 'border-rose-500/45 dark:border-rose-500/40'
-        : isSponsored
-          ? 'border-emerald-500/60 dark:border-emerald-500/50 ring-1 ring-emerald-500/20'
-          : 'border-slate-200/90 dark:border-slate-800';
+      const cardBorder = isScam
+        ? 'border-rose-500/50 bg-rose-500/[0.03] dark:bg-rose-950/15'
+        : item.sponsored
+          ? 'border-emerald-500/50 bg-white dark:bg-[#0f1624] ring-1 ring-emerald-500/20'
+          : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0f1624]';
 
       return `
-        <article class="animate-card-in flex flex-col justify-between rounded-2xl bg-white dark:bg-[#111827] border ${borderStyle} p-5 sm:p-6 shadow-xs hover:shadow-md hover:border-slate-300 dark:hover:border-slate-700 transition-all">
-          <div>
-            <!-- Top Row: Work Type + Category + Skill + Direct Careers + BS or Not? Score Pill -->
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+        <article class="animate-card-in rounded-2xl border ${cardBorder} p-5 shadow-xs hover:border-slate-300 dark:hover:border-slate-700 transition-all flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <!-- Top Badges Row -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-1.5">
-                ${rankBadge}
-                ${sponsoredBadge}
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${wtMeta.badgeClass}">
-                  ${wtMeta.shortLabel}
+                ${rankPrefix}
+                ${item.sponsored ? '<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-emerald-500 text-slate-950">★ Verified Hiring</span>' : ''}
+                ${item.addedToday ? '<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-cyan-500/15 text-cyan-800 dark:text-cyan-300 border border-cyan-500/30">New Today</span>' : ''}
+                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                  ${escapeHTML(item.workType || 'Opportunity')}
                 </span>
-                ${directCareersBadge}
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-                  ${item.category}
-                </span>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 border border-slate-200/80 dark:border-slate-700/70">
-                  ${item.skill}
-                </span>
-                ${todayBadge}
+                ${item.workSetup ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100/70 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400">${escapeHTML(item.workSetup)}</span>` : ''}
               </div>
-
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border ${tier.badgeClass}">
-                <span class="w-2 h-2 rounded-full ${tier.dotClass}"></span>
-                ${tier.label}
+              <span class="px-2.5 py-0.5 rounded-full font-mono text-[11px] font-extrabold border ${scoreBadge.cls}">
+                ${scoreBadge.label}
               </span>
             </div>
 
-            <!-- Headline -->
-            <h2 class="font-display text-lg sm:text-[19px] font-bold tracking-tight text-slate-900 dark:text-white leading-snug">
-              ${item.title}
-            </h2>
-
-            <!-- Realistic Earnings Pill + Work Setup + Wallet Payout Badges -->
-            <div class="flex flex-wrap items-center gap-2 mt-3 mb-4">
-              <span class="inline-flex items-center px-3 py-1 rounded-lg font-mono text-xs sm:text-sm font-semibold ${isScamWarning ? 'bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-500/30' : 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-200/90 dark:border-emerald-500/30'}">
-                ${item.rate}
-              </span>
-              ${workSetupHTML}
-              <div class="flex flex-wrap items-center gap-1.5">
-                ${walletBadgesHTML}
+            <!-- Title & Rate -->
+            <div>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-950 dark:text-white leading-snug">
+                ${escapeHTML(item.title)}
+              </h3>
+              <div class="mt-2 flex flex-wrap items-center justify-between gap-2">
+                <span class="font-mono text-sm sm:text-base font-extrabold ${isScam ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-700 dark:text-emerald-400'}">
+                  ${escapeHTML(item.rate)}
+                </span>
+                <div class="flex flex-wrap items-center gap-1">
+                  ${walletsHTML}
+                </div>
               </div>
             </div>
 
-            <!-- WHAT'S THE GIG? 2-sentence hook -->
-            <div class="mb-4 rounded-xl bg-slate-50/90 dark:bg-[#161f33] border border-slate-200/70 dark:border-slate-800/90 p-3.5">
-              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+            <!-- Plain English Summary -->
+            <div class="rounded-xl bg-slate-50 dark:bg-[#141d2e] border border-slate-200/70 dark:border-slate-800 p-3">
+              <div class="text-[10px] font-mono font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">
                 What's the gig?
               </div>
-              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
-                ${item.plainEnglish}
+              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                ${escapeHTML(item.plainEnglish)}
               </p>
             </div>
 
-            <!-- Interactive Dual-Lens Switcher (THE PITCH vs THE CATCH) -->
-            <div class="rounded-xl border ${activeLens === 'pitch' ? 'border-emerald-200 dark:border-emerald-500/35 bg-emerald-50/50 dark:bg-emerald-500/[0.04]' : 'border-amber-200 dark:border-amber-500/40 bg-amber-50/60 dark:bg-amber-500/[0.05]'} p-3.5 transition-colors">
-              <div class="flex items-center justify-between gap-2 mb-2.5">
-                <div class="inline-flex p-0.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xs">
+            <!-- Interactive Pitch vs. Catch Box -->
+            <div class="rounded-xl border ${activeLens === 'pitch' ? 'border-emerald-500/40 bg-emerald-500/[0.06] dark:bg-emerald-950/25' : 'border-amber-500/45 bg-amber-500/[0.07] dark:bg-amber-950/20'} p-3.5 transition-colors">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-[10px] font-mono font-extrabold uppercase tracking-wider ${activeLens === 'pitch' ? 'text-emerald-700 dark:text-emerald-300' : 'text-amber-800 dark:text-amber-300'}">
+                  ${activeLens === 'pitch' ? '✨ THE PITCH (What They Advertise)' : '⚠️ THE CATCH (Real Fine Print)'}
+                </span>
+                <div class="inline-flex rounded-lg bg-white/80 dark:bg-slate-900/90 p-0.5 border border-slate-200/80 dark:border-slate-700">
                   <button
                     type="button"
-                    onclick="setCardLens('${item.id}', 'pitch')"
-                    class="px-2.5 py-1 rounded-md text-xs font-semibold transition-all cursor-pointer ${activeLens === 'pitch' ? 'bg-emerald-600 text-white shadow-2xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}"
+                    onclick="toggleCardLens('${escapeHTML(item.id)}', 'pitch')"
+                    class="px-2 py-0.5 rounded-md text-[10px] font-extrabold transition-colors cursor-pointer ${activeLens === 'pitch' ? 'bg-emerald-600 text-white' : 'text-slate-600 dark:text-slate-400'}"
                   >
-                    The Pitch
+                    Pitch
                   </button>
                   <button
                     type="button"
-                    onclick="setCardLens('${item.id}', 'catch')"
-                    class="px-2.5 py-1 rounded-md text-xs font-semibold transition-all cursor-pointer ${activeLens === 'catch' ? 'bg-amber-500 text-slate-950 shadow-2xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}"
+                    onclick="toggleCardLens('${escapeHTML(item.id)}', 'catch')"
+                    class="px-2 py-0.5 rounded-md text-[10px] font-extrabold transition-colors cursor-pointer ${activeLens === 'catch' ? 'bg-amber-500 text-slate-950' : 'text-slate-600 dark:text-slate-400'}"
                   >
-                    The Catch
+                    Catch
                   </button>
                 </div>
-
-                <span class="text-[11px] font-semibold ${activeLens === 'pitch' ? 'text-emerald-700 dark:text-emerald-400' : 'text-amber-800 dark:text-amber-400'}">
-                  ${activeLens === 'pitch' ? 'Official Claim' : 'Fine Print & Fees'}
-                </span>
               </div>
-
-              <p class="text-xs sm:text-sm leading-relaxed text-slate-800 dark:text-slate-200">
-                ${activeLens === 'pitch' ? item.pitch : item.catch}
+              <p class="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed font-medium">
+                ${escapeHTML(activeLens === 'pitch' ? item.pitch : item.catch)}
               </p>
             </div>
-          </div>
 
-          <!-- Option B Card Footer: 1-Tap Apply CTA + Secondary Collapsible Details Toggle -->
-          <div class="mt-4 pt-3.5 border-t border-slate-200/80 dark:border-slate-800">
-            <div class="flex flex-wrap items-center justify-between gap-2.5">
-              <button
-                type="button"
-                onclick="handleActionCTA('${item.title.replace(/'/g, "\\'")}', '${item.sourceUrl}', ${isScamWarning}, ${isDirectCareers})"
-                class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl font-bold text-xs shadow-2xs transition-all cursor-pointer ${isScamWarning ? 'bg-rose-600 hover:bg-rose-500 text-white' : 'bg-emerald-600 hover:bg-emerald-500 text-white'}"
-              >
-                <span>${isScamWarning ? '🚨 Read scam warning' : '👉 Like it? Apply here ↗'}</span>
-              </button>
-
-              <button
-                type="button"
-                onclick="toggleExpandItem('${item.id}')"
-                aria-expanded="${isExpanded}"
-                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors cursor-pointer"
-              >
-                <span>Details & payout info</span>
-                <span class="font-mono text-sm transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}">
-                  ▾
-                </span>
-              </button>
-            </div>
-
+            <!-- Collapsible Payout Rail & Requirements -->
             ${isExpanded ? `
-              <div class="mt-3 space-y-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-3.5 text-xs">
-                <div>
-                  <span class="font-bold text-slate-900 dark:text-white block mb-0.5">💸 Verified Payout Rail & Fees:</span>
-                  <span class="text-slate-600 dark:text-slate-300">${item.payoutRail}</span>
-                </div>
-                <div>
-                  <span class="font-bold text-slate-900 dark:text-white block mb-0.5">📋 PH Requirements:</span>
-                  <span class="text-slate-600 dark:text-slate-300">${item.requirements}</span>
-                </div>
-                ${item.sourceLabel ? `
-                <div>
-                  <span class="font-bold text-cyan-800 dark:text-cyan-300 block mb-0.5">🔓 Application Route:</span>
-                  <span class="text-slate-600 dark:text-slate-300">${item.sourceLabel}</span>
-                </div>
-                ` : ''}
-                <div class="pt-1 flex items-center justify-end">
-                  <button
-                    type="button"
-                    onclick="openWalletsModal()"
-                    class="text-[11px] font-bold text-cyan-700 dark:text-cyan-400 hover:underline cursor-pointer"
-                  >
-                    Compare USD→PHP Cashout Fees →
-                  </button>
+              <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/70 p-3 space-y-2 text-xs text-slate-700 dark:text-slate-300">
+                <div><strong class="text-slate-900 dark:text-white">Payout Rail:</strong> ${escapeHTML(item.payoutRail)}</div>
+                <div><strong class="text-slate-900 dark:text-white">Requirements:</strong> ${escapeHTML(item.requirements)}</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">
+                  <strong>Level:</strong> ${escapeHTML(item.skill)} · <strong>Source:</strong> ${escapeHTML(item.sourceLabel || 'Verified Listing')}
                 </div>
               </div>
             ` : ''}
+          </div>
+
+          <!-- Card Footer Actions -->
+          <div class="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+            <button
+              type="button"
+              onclick="toggleCardDetails('${escapeHTML(item.id)}')"
+              class="text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+            >
+              ${isExpanded ? '▲ Hide Payout & Reqs' : '▼ Payout Rail & Reqs'}
+            </button>
+
+            <button
+              type="button"
+              onclick="handleActionCTA('${escapeHTML(item.title)}', '${escapeHTML(item.sourceUrl)}', ${isScam}, ${!!item.directCareers})"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${isScam ? 'bg-rose-600 hover:bg-rose-500 text-white' : 'bg-slate-900 hover:bg-emerald-600 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-slate-950 shadow-2xs'}"
+            >
+              <span>${isScam ? '🚨 Read Scam Warning' : '👉 Like it? Apply here ↗'}</span>
+            </button>
           </div>
         </article>
       `;
     }
 
-    function renderRapidScanRow(item, idx) {
-      const tier = getScoreTier(item.score);
-      const wtMeta = getWorkTypeMeta(item.workType || 'Quick Gigs & Bounties');
+    function renderCompactRow(item, idx) {
+      const scoreBadge = getScoreBadge(item.score);
       const activeLens = state.cardLenses[item.id] || state.masterLens;
-      const isExpanded = !!state.expandedItems[item.id];
-      const isScamWarning = item.score < 55;
-      const isSponsored = !!item.sponsored;
-      const isDirectCareers = !!item.directCareers;
-
-      const rankBadge = state.topPayoutsMode
-        ? `<span class="inline-flex items-center justify-center px-2 py-0.5 rounded-md bg-amber-500 text-slate-950 font-mono font-black text-xs shrink-0">#${idx + 1}</span>`
-        : '';
-
-      const walletBadgesHTML = item.wallets.map(w => `
-        <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold border ${getWalletBadgeStyle(w)}">
-          ${w}
-        </span>
-      `).join('');
+      const isScam = item.score < 50 || item.sourceUrl === '#scam-advisory';
 
       return `
-        <div class="animate-card-in rounded-xl bg-white dark:bg-[#0f1624] border ${isScamWarning ? 'border-rose-500/45' : isSponsored ? 'border-emerald-500/50' : 'border-slate-200/90 dark:border-slate-800'} hover:border-slate-300 dark:hover:border-slate-700 transition-all overflow-hidden">
-          <!-- Compact High-Density Clickable Row -->
-          <div
-            role="button"
-            tabindex="0"
-            onclick="toggleExpandItem('${item.id}')"
-            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleExpandItem('${item.id}');}"
-            class="px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-2.5 cursor-pointer select-none"
-          >
-            <!-- Left: Score + Work Type + Title + Category -->
-            <div class="flex items-start sm:items-center gap-2.5 min-w-0 flex-1">
-              ${rankBadge}
-              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-extrabold border shrink-0 ${tier.badgeClass}">
-                <span class="w-1.5 h-1.5 rounded-full ${tier.dotClass}"></span>
-                ${tier.shortLabel}
-              </span>
-              <span class="px-2 py-0.5 rounded text-[10px] font-mono font-extrabold uppercase border shrink-0 ${wtMeta.badgeClass}">
-                ${wtMeta.shortLabel}
-              </span>
-              <div class="min-w-0 flex-1">
-                <h3 class="text-sm font-extrabold text-slate-950 dark:text-white truncate">
-                  ${isSponsored ? '★ ' : ''}${item.title}
-                </h3>
-                <div class="flex flex-wrap items-center gap-1.5 mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
-                  <span class="font-semibold">${item.category}</span>
-                  <span>·</span>
-                  <span>${item.skill}</span>
-                  ${item.addedToday ? '<span>·</span><span class="text-emerald-600 dark:text-emerald-400 font-bold">Added Today</span>' : ''}
-                </div>
-              </div>
+        <article class="animate-card-in rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0f1624] p-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="space-y-1 flex-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              ${state.topPayoutsMode ? `<span class="font-mono text-xs font-black text-amber-500">#${idx + 1}</span>` : ''}
+              <span class="px-2 py-0.5 rounded font-mono text-[10px] font-extrabold border ${scoreBadge.cls}">${scoreBadge.label}</span>
+              <span class="font-mono text-xs font-extrabold ${isScam ? 'text-rose-500' : 'text-emerald-600 dark:text-emerald-400'}">${escapeHTML(item.rate)}</span>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400">· ${escapeHTML(item.skill)}</span>
             </div>
-
-            <!-- Right: Rate + Wallets + Expand Chevron -->
-            <div class="flex flex-wrap sm:flex-nowrap items-center justify-between md:justify-end gap-2.5 shrink-0">
-              <div class="flex items-center gap-1">
-                ${walletBadgesHTML}
-              </div>
-              <span class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg ${isScamWarning ? 'bg-rose-500/15 text-rose-700 dark:text-rose-300' : 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300'}">
-                ${item.rate}
-              </span>
-              <span class="text-xs font-bold text-slate-500 dark:text-slate-400 inline-flex items-center gap-1">
-                <span class="hidden sm:inline">${isExpanded ? 'Hide' : 'Inspect'}</span>
-                <span class="font-mono transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}">▾</span>
-              </span>
-            </div>
+            <h3 class="text-sm font-extrabold text-slate-950 dark:text-white truncate">
+              ${escapeHTML(item.title)}
+            </h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-2">
+              <strong class="${activeLens === 'pitch' ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}">
+                ${activeLens === 'pitch' ? 'The Pitch:' : 'The Catch:'}
+              </strong>
+              ${escapeHTML(activeLens === 'pitch' ? item.pitch : item.catch)}
+            </p>
           </div>
-
-          <!-- Expanded Pitch vs. Catch + Receipts Drawer -->
-          ${isExpanded ? `
-            <div class="px-4 pb-4 pt-3 border-t border-slate-100 dark:border-slate-800/90 bg-slate-50/70 dark:bg-[#131c2e] space-y-3">
-              <div class="flex flex-wrap items-center gap-2">
-                ${getWorkSetupBadge(item)}
-              </div>
-              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
-                <strong class="font-semibold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 mr-1.5">What's the gig?</strong>
-                ${item.plainEnglish}
-              </p>
-
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <div class="rounded-xl border ${activeLens === 'pitch' ? 'border-emerald-500/50 bg-emerald-500/[0.06]' : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60'} p-3">
-                  <div class="text-[10px] font-mono font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-1">
-                    The Pitch (Official Claim)
-                  </div>
-                  <p class="text-xs text-slate-800 dark:text-slate-200 leading-relaxed">${item.pitch}</p>
-                </div>
-
-                <div class="rounded-xl border ${activeLens === 'catch' ? 'border-amber-500/50 bg-amber-500/[0.06]' : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60'} p-3">
-                  <div class="text-[10px] font-mono font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-400 mb-1">
-                    The Catch (Fine Print & Fees)
-                  </div>
-                  <p class="text-xs text-slate-800 dark:text-slate-200 leading-relaxed">${item.catch}</p>
-                </div>
-              </div>
-
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-xs">
-                <div class="text-slate-600 dark:text-slate-300">
-                  <strong class="text-slate-900 dark:text-white">Payout & Requirements:</strong> ${item.payoutRail}
-                </div>
-                <button
-                  type="button"
-                  onclick="handleActionCTA('${item.title.replace(/'/g, "\\'")}', '${item.sourceUrl}', ${isScamWarning}, ${isDirectCareers})"
-                  class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl font-bold text-xs shrink-0 cursor-pointer ${isScamWarning ? 'bg-rose-600 text-white' : 'bg-emerald-600 hover:bg-emerald-500 text-white'}"
-                >
-                  <span>${isScamWarning ? '🚨 Read scam warning' : '👉 Like it? Apply here ↗'}</span>
-                </button>
-              </div>
-            </div>
-          ` : ''}
-        </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onclick="handleActionCTA('${escapeHTML(item.title)}', '${escapeHTML(item.sourceUrl)}', ${isScam}, ${!!item.directCareers})"
+              class="px-3.5 py-2 rounded-xl text-xs font-extrabold cursor-pointer ${isScam ? 'bg-rose-600 text-white' : 'bg-slate-900 dark:bg-emerald-500 text-white dark:text-slate-950'}"
+            >
+              ${isScam ? '🚨 Scam Alert' : 'Apply ↗'}
+            </button>
+          </div>
+        </article>
       `;
     }
 
     // =========================================================================
-    // 7. CASHOUT WALLETS MODAL & JARGON-FREE USD -> PHP SIMULATOR
+    // 7. CASHOUT WALLETS MODAL & USD -> PHP CALCULATOR
     // =========================================================================
     function openWalletsModal() {
-      document.getElementById('walletsModal').classList.remove('hidden');
       syncUsdCalculator(state.usdAmount);
+      document.getElementById('walletsModal')?.classList.remove('hidden');
     }
 
     function closeWalletsModal() {
-      document.getElementById('walletsModal').classList.add('hidden');
+      document.getElementById('walletsModal')?.classList.add('hidden');
     }
 
     function syncUsdCalculator(val) {
-      const parsed = Math.min(2000, Math.max(50, parseFloat(val) || 500));
-      state.usdAmount = parsed;
+      const usd = Number(val) || 500;
+      state.usdAmount = usd;
+      const midMarketRate = 58.0;
 
-      document.getElementById('usdAmountInput').value = parsed;
-      document.getElementById('usdSlider').value = parsed;
-      document.getElementById('usdPromptLabel').textContent = `If your client sends $${parsed.toLocaleString()} USD:`;
+      // Wise: ~0.85% fee on mid-market
+      const wiseNet = Math.round(usd * midMarketRate * 0.9915);
+      // Local receiver bank after Wise wire
+      const localNet = Math.max(0, wiseNet - 15);
+      // PayPal: ~4.4% FX spread + 1% GCash cashout
+      const paypalNet = Math.round(usd * midMarketRate * 0.955);
 
-      // Calibrated so $500 USD matches exact benchmark figures:
-      // Wise: ~₱28,850 | Direct GCash/Local Bank: ~₱28,150 | PayPal: ~₱27,650 (₱1,200 saved)
-      const wiseNet = Math.round(parsed * 57.70);
-      const directBankNet = Math.round(parsed * 56.30);
-      const paypalRaw = parsed * 55.40;
-      const paypalSmallFee = paypalRaw < 7000 ? 50 : 0;
-      const paypalNet = Math.round(paypalRaw - paypalSmallFee);
+      const usdDisplay = document.getElementById('usdAmountDisplay');
+      const wiseEl = document.getElementById('wiseNetPhp');
+      const localEl = document.getElementById('localBankNetPhp');
+      const paypalEl = document.getElementById('paypalNetPhp');
 
-      const savedVsPaypal = Math.max(0, wiseNet - paypalNet);
-      const lostPaypal = Math.max(0, wiseNet - paypalNet);
-      const lostDirect = Math.max(0, wiseNet - directBankNet);
-
-      document.getElementById('savingsCalloutPill').textContent =
-        `You save ₱${savedVsPaypal.toLocaleString()} on this single payout by using Wise instead of PayPal.`;
-
-      const routes = [
-        {
-          name: '⚡ Wise',
-          amountText: `You get ~₱${wiseNet.toLocaleString()}`,
-          desc: 'Highest take-home! Almost zero hidden exchange rate tricks.',
-          badge: `Saves ₱${savedVsPaypal.toLocaleString()} vs PayPal`,
-          type: 'best'
-        },
-        {
-          name: '💙 Direct to GCash / Local Bank',
-          amountText: `You get ~₱${directBankNet.toLocaleString()}`,
-          desc: `Fast & easy, but takes a ~₱${lostDirect.toLocaleString()} slice on the exchange rate.`,
-          badge: `-₱${lostDirect.toLocaleString()} vs Wise`,
-          type: 'mid'
-        },
-        {
-          name: '🅿️ PayPal',
-          amountText: `You get ~₱${paypalNet.toLocaleString()}`,
-          desc: `You lose ~₱${lostPaypal.toLocaleString()}! PayPal uses a lower dollar-to-peso rate${paypalSmallFee > 0 ? ' + ₱50 withdrawal fee' : ' + ₱50 withdrawal fee if under ₱7k'}.`,
-          badge: `Loses ₱${lostPaypal.toLocaleString()}`,
-          type: 'bad'
-        }
-      ];
-
-      const grid = document.getElementById('calculatorResultsGrid');
-      grid.innerHTML = routes.map(r => {
-        const cardStyle = r.type === 'best'
-          ? 'border-emerald-500 bg-emerald-500/10'
-          : r.type === 'bad'
-            ? 'border-rose-500/40 bg-white dark:bg-slate-900'
-            : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900';
-
-        const amountColor = r.type === 'best'
-          ? 'text-emerald-600 dark:text-emerald-400'
-          : r.type === 'bad'
-            ? 'text-rose-600 dark:text-rose-400'
-            : 'text-slate-950 dark:text-white';
-
-        const badgeColor = r.type === 'best'
-          ? 'bg-emerald-500 text-slate-950'
-          : r.type === 'bad'
-            ? 'bg-rose-500/15 text-rose-700 dark:text-rose-300'
-            : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
-
-        return `
-          <div class="rounded-xl p-4 border ${cardStyle} flex flex-col justify-between gap-2">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-1.5">
-                <span class="text-xs sm:text-sm font-extrabold text-slate-950 dark:text-white">${r.name}</span>
-                <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold ${badgeColor}">${r.badge}</span>
-              </div>
-              <div class="font-mono text-base sm:text-lg font-black ${amountColor}">
-                ${r.amountText}
-              </div>
-            </div>
-            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              ${r.desc}
-            </p>
-          </div>
-        `;
-      }).join('');
+      if (usdDisplay) usdDisplay.textContent = `$${usd.toLocaleString()} USD`;
+      if (wiseEl) wiseEl.textContent = `~₱${wiseNet.toLocaleString()} net`;
+      if (localEl) localEl.textContent = `~₱${localNet.toLocaleString()} net`;
+      if (paypalEl) paypalEl.textContent = `~₱${paypalNet.toLocaleString()} net`;
     }
 
     // =========================================================================
-    // 8. SUBMIT TIP MODAL (LOCALSTORAGE) & TOASTS
+    // 8. LEGAL MODALS & TOASTS
     // =========================================================================
-    function openSubmitModal() {
-      document.getElementById('submitModal').classList.remove('hidden');
-      document.getElementById('tipTitle').focus();
-    }
-
-    function closeSubmitModal() {
-      document.getElementById('submitModal').classList.add('hidden');
-    }
-
-    function handleTipSubmit(e) {
-      e.preventDefault();
-
-      const title = document.getElementById('tipTitle').value.trim();
-      const workType = document.getElementById('tipWorkType').value;
-      const workSetup = document.getElementById('tipWorkSetup').value;
-      const category = document.getElementById('tipCategory').value;
-      const skill = document.getElementById('tipSkill').value;
-      const rate = document.getElementById('tipRate').value.trim();
-      const score = Math.min(100, Math.max(0, parseInt(document.getElementById('tipScore').value, 10) || 80));
-      const plainEnglish = document.getElementById('tipPlain').value.trim();
-      const pitch = document.getElementById('tipPitch').value.trim();
-      const catchText = document.getElementById('tipCatch').value.trim();
-
-      const walletCheckboxes = document.querySelectorAll('input[name="tipWallets"]:checked');
-      const wallets = Array.from(walletCheckboxes).map(cb => cb.value);
-      if (wallets.length === 0) wallets.push('GCash');
-
-      const newEntry = {
-        id: 'custom-' + Date.now(),
-        addedOrder: 100 + state.opportunities.length,
-        addedToday: true,
-        workType,
-        workSetup,
-        category,
-        skill,
-        score,
-        rate,
-        hourlyEquiv: 400,
-        title,
-        wallets,
-        plainEnglish,
-        pitch,
-        catch: catchText,
-        payoutRail: `Community-submitted payout route via ${wallets.join(' / ')} (Saved locally)`,
-        requirements: 'Standard PH KYC ID & verified local wallet matching legal name.',
-        sourceUrl: '#'
-      };
-
-      // Persist custom tips to localStorage
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY_TIPS);
-        const existing = raw ? JSON.parse(raw) : [];
-        existing.unshift(newEntry);
-        localStorage.setItem(STORAGE_KEY_TIPS, JSON.stringify(existing));
-      } catch (err) {
-        // Fallback if localStorage is restricted
+    const LEGAL_CONTENT = {
+      privacy: {
+        title: 'Privacy Policy (Philippine Data Privacy Act / RA 10173)',
+        html: `
+          <p><strong>Effective Date:</strong> November 2026 · <strong>Operated by:</strong> BS or Not? (<code>bsornot.com</code>)</p>
+          <p><strong>1. Zero Account Sign-Up Required:</strong> You can browse every job, consulting role, gig breakdown, and fee calculator on <code>bsornot.com</code> without creating an account or submitting your name, phone number, or government ID.</p>
+          <p><strong>2. Local Browser Storage:</strong> We use standard browser <code>localStorage</code> solely to remember your light/dark theme preference on your device. No personal profile is transmitted to our servers.</p>
+          <p><strong>3. Third-Party Links &amp; Future Analytics/Ads:</strong> When you click an external job application link or partner link, you leave <code>bsornot.com</code> and are subject to that third party's privacy policy. If we enable privacy-respecting analytics or Google AdSense in the future, standard technical logs (such as IP address, browser type, and referral source) may be processed to prevent fraud and serve relevant ads.</p>
+          <p><strong>4. Your Rights Under RA 10173:</strong> Under the Philippine Data Privacy Act of 2012, you have the right to inquire about, access, or request deletion of any personal data you voluntarily send us via email at <a href="mailto:admin@bsornot.com" class="underline font-semibold">admin@bsornot.com</a>.</p>
+        `
+      },
+      terms: {
+        title: 'Terms of Use & Job/Gig Disclaimer',
+        html: `
+          <p><strong>1. Informational &amp; Research Purposes Only:</strong> BS or Not? curates publicly available job postings, consulting roles, gig platforms, and payout fee comparisons for informational purposes. We are <strong>not</strong> a recruitment agency, employer, financial advisor, or tax consultant.</p>
+          <p><strong>2. No Guarantee of Hiring or Income:</strong> Earnings estimates (converted into PHP for convenience) and "The Pitch vs. The Catch" summaries reflect documented rates and user reports at the time of publication. Exchange rates, platform rules, and hiring availability change without notice.</p>
+          <p><strong>3. Anti-Scam Safety Rule:</strong> BS or Not? will <strong>never</strong> ask you to pay an upfront registration fee, "VIP task deposit," or crypto top-up to unlock job earnings. Always verify the official employer domain before sharing personal documents.</p>
+          <p><strong>4. Independent Tax Compliance:</strong> Freelancers, independent contractors, and online sellers in the Philippines remain responsible for their own BIR registration, tax filings, and statutory contributions (SSS, PhilHealth, Pag-IBIG).</p>
+        `
+      },
+      disclosure: {
+        title: 'Affiliate & Sponsored Listing Disclosure',
+        html: `
+          <p><strong>1. How BS or Not? Stays Free:</strong> Running automated job curation and fee comparison tools takes ongoing engineering and server resources. Some outbound links in our <em>Cashout Wallets &amp; Fee Savers</em> hub or partner tools (such as Wise or Involve Asia partners) are affiliate links—meaning we may earn a referral commission at <strong>zero extra cost to you</strong> if you sign up or complete a qualifying transfer.</p>
+          <p><strong>2. Editorial Independence ("The Catch" Never Gets Bought):</strong> Affiliate partnerships never buy a higher score or hide downsides. Even our top-recommended payout tools explicitly disclose transfer timelines, e-wallet limits, and fees side by side with competitors.</p>
+          <p><strong>3. Sponsored "Verified Hiring" Slots:</strong> Any paid employer placement in the feed is clearly labeled <strong>★ Verified Hiring</strong> and must still pass our upfront pay-transparency and anti-scam review.</p>
+        `
       }
+    };
 
-      state.opportunities.unshift(newEntry);
-      state.expandedItems[newEntry.id] = true;
+    function openLegalModal(section = 'privacy') {
+      const modal = document.getElementById('legalModal');
+      const titleEl = document.getElementById('legalModalTitle');
+      const bodyEl = document.getElementById('legalModalBody');
+      const content = LEGAL_CONTENT[section] || LEGAL_CONTENT.privacy;
 
-      document.getElementById('submitTipForm').reset();
-      closeSubmitModal();
-      renderCategoryPills();
-      renderFeed();
-      showToast(`Saved "${title}" to your local BS or Not? feed!`);
+      titleEl.textContent = content.title;
+      bodyEl.innerHTML = content.html;
+
+      ['privacy', 'terms', 'disclosure'].forEach(key => {
+        const tab = document.getElementById(`legalTab-${key}`);
+        if (!tab) return;
+        if (key === section) {
+          tab.className = 'px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer bg-emerald-600 text-white shadow-2xs';
+        } else {
+          tab.className = 'px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+        }
+      });
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeLegalModal() {
+      document.getElementById('legalModal').classList.add('hidden');
     }
 
     function handleActionCTA(title, url, isScamWarning, isDirectCareers) {
@@ -2371,7 +1992,7 @@
           showToast(`Opening verified link for ${title}...`);
         }
       } else {
-        showToast(`Sample listing "${title}" has no external URL yet — add a real https:// link when submitting tips.`);
+        showToast(`Listing "${title}" has no external URL yet.`);
       }
     }
 
@@ -2394,7 +2015,7 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        closeSubmitModal();
+        closeLegalModal();
         closeWalletsModal();
       }
     });
