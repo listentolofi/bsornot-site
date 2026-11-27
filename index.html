@@ -2356,10 +2356,22 @@
     function handleActionCTA(title, url, isScamWarning, isDirectCareers) {
       if (isScamWarning) {
         showToast('Safety Advisory: Never send "VIP upgrade" deposits to withdraw task earnings.');
-      } else if (isDirectCareers) {
-        showToast(`Paywall Bypass: Opening direct employer careers page (${url}) — no paid job board needed.`);
+        return;
+      }
+
+      if (url && /^https?:\/\//i.test(url)) {
+        const win = window.open(url, '_blank', 'noopener,noreferrer');
+        if (!win) {
+          showToast(`Pop-up blocked — open manually: ${url}`);
+          return;
+        }
+        if (isDirectCareers) {
+          showToast(`Opening direct employer careers page (${url}) — no paid job board needed.`);
+        } else {
+          showToast(`Opening verified link for ${title}...`);
+        }
       } else {
-        showToast(`Verified source link ready (${url}) for: ${title}`);
+        showToast(`Sample listing "${title}" has no external URL yet — add a real https:// link when submitting tips.`);
       }
     }
 
