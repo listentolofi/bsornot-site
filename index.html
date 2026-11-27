@@ -723,145 +723,12 @@
 
   <script>
     // =========================================================================
-    // 1. PURE WORK & GIG DATASET (30 CURATED LISTINGS + LIVE DAILY_FEED.JSON)
+    // 1. PURE WORK & GIG DATASET (EVERGREEN DIRECT PORTALS + LIVE DAILY_FEED.JSON)
     // =========================================================================
     const BASE_OPPORTUNITIES = [
       {
-        id: 'sponsored-ft-exec-assistant',
-        sponsored: true,
-        addedOrder: 32,
-        addedToday: true,
-        workType: 'Full-Time Roles',
-        workSetup: '100% Remote',
-        category: 'Remote Jobs & VA',
-        skill: 'Skilled / Portfolio',
-        score: 96,
-        rate: '₱68,000/mo ($1,180)',
-        hourlyEquiv: 425,
-        title: 'Full-Time Remote Executive Assistant (Direct US SaaS Client)',
-        wallets: ['Wise', 'Local Bank'],
-        plainEnglish: 'Manage inbox triage, calendar scheduling, and Notion SOP updates directly for the founder of a US B2B software company (40 hrs/week). Paid directly via Wise into your Philippine bank with zero agency cuts.',
-        pitch: 'Fixed ₱68,000/month salary paid every 15th & 30th via Wise directly to your PH bank, 15 days paid leave, and zero agency middleman cuts.',
-        catch: 'Independent contractor setup — you pay your own SSS, PhilHealth, Pag-IBIG, and BIR taxes, plus strict 9:00 PM – 6:00 AM Manila night shift.',
-        payoutRail: 'Semi-monthly Wise USD transfer (15th & 30th) → Direct PHP deposit to BPI, BDO, UnionBank, or SeaBank',
-        requirements: '2+ years remote EA/VA experience, fluent written/spoken English, quiet home office & backup internet.',
-        directCareers: true,
-        sourceLabel: 'Direct Company Careers (Ashby ATS — No Login/Paywall)',
-        sourceUrl: 'https://jobs.ashbyhq.com'
-      },
-      {
-        id: 'ft-bpo-healthcare-cx',
-        addedOrder: 31,
-        addedToday: true,
-        workType: 'Full-Time Roles',
-        workSetup: 'Hybrid (Metro Manila)',
-        category: 'Remote Jobs & VA',
-        skill: 'No Experience',
-        score: 85,
-        rate: '₱34,000/mo package',
-        hourlyEquiv: 210,
-        title: 'Full-Time WFH Customer Experience Specialist (PH BPO — Healthcare Account)',
-        wallets: ['Local Bank', 'GCash'],
-        plainEnglish: 'Handle US patient appointment scheduling and insurance verification calls from home with company-provided PC gear. Direct local PH employment with government benefits and HMO.',
-        pitch: 'Up to ₱34,000/month salary package + Day 1 HMO for you and 1 dependent, free company laptop delivered to Metro Manila/Luzon.',
-        catch: 'Base pay is only ₱22,500; the remaining ₱11,500 comes from night differential and strict attendance/CSAT KPI bonuses, plus a 6-month training bond.',
-        payoutRail: 'Direct PH BPO Payroll every 15th & 30th → BPI, BDO, UnionBank, or GCash',
-        requirements: 'At least 2 years completed in college or 6 months BPO experience, 25+ Mbps fiber internet.',
-        directCareers: true,
-        sourceLabel: 'Direct Employer Careers Portal (Bypasses Job Board Logins)',
-        sourceUrl: 'https://www.carelon.com/careers'
-      },
-      {
-        id: 'ft-au-xero-bookkeeper',
-        addedOrder: 30,
-        addedToday: true,
-        workType: 'Full-Time Roles',
-        workSetup: 'On-Site (Clark / Manila)',
-        category: 'Remote Jobs & VA',
-        skill: 'Skilled / Portfolio',
-        score: 94,
-        rate: '₱52,000/mo',
-        hourlyEquiv: 325,
-        title: 'Full-Time Junior Bookkeeper / Xero Specialist (Australian Accounting Firm)',
-        wallets: ['Wise', 'Local Bank'],
-        plainEnglish: 'Process daily bank reconciliations, BAS prep, and accounts payable for Australian small-business clients alongside a Manila-based accounting team. Daytime schedule with paid AU public holidays.',
-        pitch: 'Daytime shift (7:00 AM – 4:00 PM Manila time), paid Australian holidays off, and direct Wise salary transfers.',
-        catch: 'Requires actual Xero or QuickBooks experience (tested via a 45-minute practical exam) and 3-month probationary period before HMO kicks in.',
-        payoutRail: 'Monthly / Semi-monthly Wise AUD→PHP transfer → Direct Local Bank deposit',
-        requirements: 'BS Accountancy/Finance or 1+ year Xero/QBO experience, strong Excel skills.',
-        directCareers: true,
-        sourceLabel: 'Direct Firm Careers Page (Bypasses Paid Recruiter Gates)',
-        sourceUrl: 'https://www.toaglobal.com/careers'
-      },
-      {
-        id: 'ft-content-moderator-trust',
-        addedOrder: 29,
-        addedToday: true,
-        workType: 'Full-Time Roles',
-        workSetup: 'Hybrid (Metro Manila)',
-        category: 'Remote Jobs & VA',
-        skill: 'No Experience',
-        score: 83,
-        rate: '₱28,500/mo',
-        hourlyEquiv: 178,
-        title: 'Full-Time Content Moderator & Trust Safety Reviewer (Tech Outsourcing Hub)',
-        wallets: ['Local Bank', 'Maya'],
-        plainEnglish: 'Review flagged short-form videos, user comments, and marketplace listings against community safety guidelines from home. Non-voice ticket queue role with paid onboarding.',
-        pitch: 'No voice calls required — 100% chat/video queue review from home with paid 3-week training and 13th-month pay.',
-        catch: 'Shifting schedules including weekends/holidays, strict accuracy quotas, and exposure to sensitive/graphic flagged posts.',
-        payoutRail: 'Semi-monthly PH Payroll → BPI, Security Bank, or Maya',
-        requirements: 'Strong English & Tagalog comprehension, fast decision-making, high emotional resilience.',
-        directCareers: true,
-        sourceLabel: 'Direct Company Careers Portal (Workday Public Link)',
-        sourceUrl: 'https://www.taskus.com/careers'
-      },
-      {
-        id: 'mgr-apac-ops-lead',
-        addedOrder: 28,
-        addedToday: true,
-        workType: 'Full-Time Roles',
-        workSetup: '100% Remote',
-        category: 'Remote Jobs & VA',
-        skill: 'Supervisor / Manager / Exec',
-        score: 93,
-        rate: '₱135,000/mo ($2,320)',
-        hourlyEquiv: 840,
-        title: 'APAC Customer Operations Manager (Remote SaaS Support Team)',
-        wallets: ['Wise', 'Local Bank'],
-        plainEnglish: 'Lead a 14-person distributed APAC support & onboarding squad, own SLA dashboards, and run weekly KPI reviews directly with the VP of Operations. Paid monthly in USD via Wise.',
-        pitch: 'Direct senior leadership role at ₱135k/mo ($2,320 USD), flexible APAC daytime overlap, and annual home-office tech stipend.',
-        catch: 'Independent contractor agreement (no local PH HMO/13th month built in — budget your own 8% BIR tax and private HMO) plus 3-round panel interview.',
-        payoutRail: 'Monthly Wise USD transfer → Direct BPI, BDO, UnionBank, or SeaBank deposit',
-        requirements: '4+ years managing remote CX/BPO or SaaS support teams, Zendesk/Intercom metrics fluency.',
-        directCareers: true,
-        sourceLabel: 'Direct Company Careers (Greenhouse Public Board)',
-        sourceUrl: 'https://boards.greenhouse.io'
-      },
-      {
-        id: 'au-ecom-video-editor',
-        addedOrder: 26,
-        addedToday: true,
-        workType: 'Part-Time & Freelance',
-        workSetup: '100% Remote',
-        category: 'Remote Jobs & VA',
-        skill: 'Skilled / Portfolio',
-        score: 91,
-        rate: '₱45,000–₱55,000/mo',
-        hourlyEquiv: 320,
-        title: 'Part-Time / Retainer Short-Form Video Editor (Australian E-Commerce Brand)',
-        wallets: ['Wise', 'Local Bank'],
-        plainEnglish: 'Cut and caption 15–20 TikTok/Reels ad variations per week from raw creator footage in CapCut Desktop or Premiere Pro. Daytime AU overlap with steady weekly Wise payouts.',
-        pitch: 'Steady ₱45k–₱55k monthly retainer on daytime Manila hours (8 AM – 4 PM) with raw footage & scripts supplied.',
-        catch: 'Requires a mandatory unpaid 30-second test cut during screening and fast 24-hour revision turnarounds.',
-        payoutRail: 'Weekly Wise AUD→PHP transfer → Direct Local Bank or GCash',
-        requirements: 'CapCut Desktop or Premiere Pro portfolio showing high-retention UGC hooks.',
-        directCareers: true,
-        sourceLabel: 'Direct Brand Careers (We Work Remotely Public RSS)',
-        sourceUrl: 'https://weworkremotely.com'
-      },
-      {
         id: 'tagalog-ai-rlhf-trainer',
-        addedOrder: 25,
+        addedOrder: 5,
         addedToday: true,
         workType: 'Part-Time & Freelance',
         workSetup: '100% Remote',
@@ -870,7 +737,7 @@
         score: 88,
         rate: '₱680–₱1,100/hr ($12–$19)',
         hourlyEquiv: 890,
-        title: 'Tagalog & English AI Response Evaluator / RLHF Trainer (Outlier / Remotasks)',
+        title: 'Tagalog & English AI Response Evaluator / RLHF Trainer (Outlier AI)',
         wallets: ['PayPal', 'Wise'],
         plainEnglish: 'Grade and rewrite AI chatbot answers in natural Tagalog, Taglish, and English to improve local accuracy. Flexible self-paced task queue with weekly Tuesday payouts.',
         pitch: 'Earn $12–$19/hr (₱680–₱1,100/hr) working whenever you want with zero voice calls or fixed schedules.',
@@ -878,12 +745,12 @@
         payoutRail: 'Weekly Tuesday payout via PayPal or Wise → GCash / PH Bank',
         requirements: 'Native Tagalog + strong English grammar, desktop/laptop with Chrome, pass onboarding assessment.',
         directCareers: true,
-        sourceLabel: 'Direct AI Platform Portal (Outlier AI)',
+        sourceLabel: 'Direct AI Contributor Portal (Outlier AI)',
         sourceUrl: 'https://outlier.ai'
       },
       {
         id: 'usertesting-website-feedback',
-        addedOrder: 24,
+        addedOrder: 4,
         addedToday: true,
         workType: 'Quick Gigs & Bounties',
         workSetup: '100% Remote',
@@ -900,12 +767,34 @@
         payoutRail: 'Exact 14-day rolling payout via PayPal → GCash (watch PayPal FX spread)',
         requirements: 'Quiet room, clear spoken English microphone, Windows/Mac PC or iOS/Android phone.',
         directCareers: true,
-        sourceLabel: 'Direct Platform Sign-Up (UserTesting)',
+        sourceLabel: 'Direct Tester Sign-Up Page (UserTesting)',
         sourceUrl: 'https://www.usertesting.com/get-paid-to-test'
       },
       {
+        id: 'dataannotation-bilingual-coding',
+        addedOrder: 3,
+        addedToday: false,
+        workType: 'Part-Time & Freelance',
+        workSetup: '100% Remote',
+        category: 'AI Training & Micro-Tasks',
+        skill: 'Skilled / Portfolio',
+        score: 89,
+        rate: '₱1,160–₱2,320/hr ($20–$40)',
+        hourlyEquiv: 1740,
+        title: 'Bilingual & Coding AI Model Trainer (DataAnnotation.tech)',
+        wallets: ['PayPal'],
+        plainEnglish: 'Write complex prompts, fact-check multi-step reasoning, and debug Python/JS code outputs for frontier AI labs with instant PayPal cashouts every 3 days.',
+        pitch: '$20/hr base for generalist/bilingual tasks and $40/hr for Python/SQL coding tasks with zero interviews — pass the starter test and start earning.',
+        catch: 'Brutal ~15% pass rate on the initial 2-hour unpaid starter assessment, and accounts can be shadow-paused without feedback if quality drops.',
+        payoutRail: 'Every 3 days via PayPal → GCash / PH Bank',
+        requirements: 'Strong analytical writing or Python/JS skills, clean IP (no VPN allowed).',
+        directCareers: true,
+        sourceLabel: 'Direct AI Assessment Portal (DataAnnotation)',
+        sourceUrl: 'https://www.dataannotation.tech'
+      },
+      {
         id: 'tiktok-shop-ph-affiliate',
-        addedOrder: 23,
+        addedOrder: 2,
         addedToday: false,
         workType: 'Quick Gigs & Bounties',
         workSetup: '100% Remote',
@@ -927,7 +816,7 @@
       },
       {
         id: 'telegram-vip-task-trap',
-        addedOrder: 22,
+        addedOrder: 1,
         addedToday: false,
         workType: 'Quick Gigs & Bounties',
         workSetup: '100% Remote',
@@ -944,52 +833,8 @@
         payoutRail: 'Bait ₱150 GCash payout → Total loss of user deposits',
         requirements: 'AVOID COMPLETELY — Never send money to receive salary or unlock tasks.',
         directCareers: true,
-        sourceLabel: 'BS or Not? Scam Receipt #041 (Verified Reader Evidence)',
+        sourceLabel: 'BS or Not? Scam Receipt #041 (CICC Official Advisory)',
         sourceUrl: 'https://www.cicc.gov.ph'
-      },
-      {
-        id: 'fractional-ops-consultant',
-        addedOrder: 21,
-        addedToday: false,
-        workType: 'Part-Time & Freelance',
-        workSetup: '100% Remote',
-        category: 'Remote Jobs & VA',
-        skill: 'Supervisor / Manager / Exec',
-        score: 90,
-        rate: '₱1,450–₱2,200/hr ($25–$38)',
-        hourlyEquiv: 1800,
-        title: 'Fractional Process & SOP Consultant (Remote E-Commerce & Agencies)',
-        wallets: ['Wise', 'Local Bank'],
-        plainEnglish: 'Audit messy client workflows in ClickUp/Notion, build automated Zapier/Make handoffs, and train internal teams across 10–15 hrs/week per client.',
-        pitch: 'High executive hourly rate ($25–$38/hr) with complete control over your client roster and async schedule.',
-        catch: 'Requires proven portfolio case studies of systems you actually built and a 30-minute live workflow architecture walkthrough.',
-        payoutRail: 'Bi-weekly Wise USD invoice → Direct Philippine Bank deposit',
-        requirements: '3+ years operations management, Notion/ClickUp/Make mastery, strong discovery call presence.',
-        directCareers: true,
-        sourceLabel: 'Direct Remote Board (Working Nomads Management)',
-        sourceUrl: 'https://www.workingnomads.com'
-      },
-      {
-        id: 'dataannotation-bilingual-coding',
-        addedOrder: 20,
-        addedToday: false,
-        workType: 'Part-Time & Freelance',
-        workSetup: '100% Remote',
-        category: 'AI Training & Micro-Tasks',
-        skill: 'Skilled / Portfolio',
-        score: 89,
-        rate: '₱1,160–₱2,320/hr ($20–$40)',
-        hourlyEquiv: 1740,
-        title: 'Bilingual & Coding AI Model Trainer (DataAnnotation.tech)',
-        wallets: ['PayPal'],
-        plainEnglish: 'Write complex prompts, fact-check multi-step reasoning, and debug Python/JS code outputs for frontier AI labs with instant PayPal cashouts every 3 days.',
-        pitch: '$20/hr base for generalist/bilingual tasks and $40/hr for Python/SQL coding tasks with zero interviews — pass the starter test and start earning.',
-        catch: 'Brutal ~15% pass rate on the initial 2-hour unpaid starter assessment, and accounts can be shadow-paused without feedback if quality drops.',
-        payoutRail: 'Every 3 days via PayPal → GCash / PH Bank',
-        requirements: 'Strong analytical writing or Python/JS skills, clean IP (no VPN allowed).',
-        directCareers: true,
-        sourceLabel: 'Direct Platform Portal (DataAnnotation)',
-        sourceUrl: 'https://www.dataannotation.tech'
       }
     ];
 
@@ -1320,7 +1165,7 @@
                     rel="noopener noreferrer"
                     class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold ${item.score < 55 ? 'bg-rose-600 hover:bg-rose-500 text-white' : 'bg-slate-900 hover:bg-slate-800 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-slate-950'} transition-colors"
                   >
-                    <span>${item.score < 55 ? 'View Scam Receipt' : 'Apply Direct'}</span>
+                    <span>${item.score < 55 ? 'View Scam Receipt' : (item.id.startsWith('auto-') ? 'Apply to Exact Job Ad' : 'Open Official Portal')}</span>
                     <span>↗</span>
                   </a>
                 </div>
@@ -1446,7 +1291,7 @@
                 rel="noopener noreferrer"
                 class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-extrabold transition-all ${isScam ? 'bg-rose-600 hover:bg-rose-500 text-white' : 'bg-slate-900 hover:bg-slate-800 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-slate-950 shadow-2xs'}"
               >
-                <span>${isScam ? 'Verify CICC Warning' : 'Apply Direct (No Login Gate)'}</span>
+                <span>${isScam ? 'Verify CICC Warning' : (item.id.startsWith('auto-') ? 'Apply to Exact Job Ad' : 'Open Official Portal')}</span>
                 <span aria-hidden="true">↗</span>
               </a>
             </div>
