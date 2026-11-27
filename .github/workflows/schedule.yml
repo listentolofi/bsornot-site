@@ -1,39 +1,38 @@
 name: Refresh BS or Not Daily Feed
 
 on:
-schedule:
-- cron: '0 22,4,10,15 * * *'
-workflow_dispatch:
+  schedule:
+    - cron: '0 22,4,10,15 * * *'
+  workflow_dispatch:
 
 permissions:
-contents: write
+  contents: write
 
 jobs:
-harvest-and-publish:
-runs-on: ubuntu-latest
+  harvest-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-steps:
-  - name: Checkout repository
-    uses: actions/checkout@v4
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
 
-  - name: Set up Python 3.11
-    uses: actions/setup-python@v5
-    with:
-      python-version: '3.11'
+      - name: Run legal PH and consulting feed harvester
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python update_feed.py
 
-  - name: Run legal PH and consulting feed harvester
-    env:
-      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-    run: python update_feed.py
-
-  - name: Commit and push updated daily_feed.json
-    run: |
-      git config user.name "bsornot-bot"
-      git config user.email "admin@bsornot.com"
-      git add daily_feed.json
-      if git diff --staged --quiet; then
-        echo "No new listings to commit."
-      else
-        git commit -m "chore: refresh PH and consulting feed"
-        git push
-      fi
+      - name: Commit and push updated daily_feed.json
+        run: |
+          git config user.name "bsornot-bot"
+          git config user.email "admin@bsornot.com"
+          git add daily_feed.json
+          if git diff --staged --quiet; then
+            echo "No new listings to commit."
+          else
+            git commit -m "chore: refresh PH and consulting feed"
+            git push
+          fi
