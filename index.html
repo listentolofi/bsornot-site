@@ -745,8 +745,8 @@
         payoutRail: 'Weekly Tuesday payout via PayPal or Wise → GCash / PH Bank',
         requirements: 'Native Tagalog + strong English grammar, desktop/laptop with Chrome, pass onboarding assessment.',
         directCareers: true,
-        sourceLabel: 'Direct AI Contributor Portal (Outlier AI)',
-        sourceUrl: 'https://outlier.ai'
+        sourceLabel: 'Direct AI Contributor Portal (Outlier AI PH)',
+        sourceUrl: 'https://app.outlier.ai/opportunities?location=Philippines'
       },
       {
         id: 'usertesting-website-feedback',
@@ -1173,7 +1173,7 @@
                     rel="noopener noreferrer"
                     class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold ${item.score < 55 ? 'bg-rose-600 hover:bg-rose-500 text-white' : 'bg-slate-900 hover:bg-slate-800 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-slate-950'} transition-colors"
                   >
-                    <span>${item.score < 55 ? 'View Scam Receipt' : (item.id.startsWith('auto-') ? 'Apply to Exact Job Ad' : 'Open Official Portal')}</span>
+                    <span>${item.score < 55 ? '🚨 Read scam warning' : '👉 Like it? Apply here'}</span>
                     <span>↗</span>
                   </a>
                 </div>
@@ -1299,7 +1299,7 @@
                 rel="noopener noreferrer"
                 class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-extrabold transition-all ${isScam ? 'bg-rose-600 hover:bg-rose-500 text-white' : 'bg-slate-900 hover:bg-slate-800 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-slate-950 shadow-2xs'}"
               >
-                <span>${isScam ? 'Verify CICC Warning' : (item.id.startsWith('auto-') ? 'Apply to Exact Job Ad' : 'Open Official Portal')}</span>
+                <span>${isScam ? '🚨 Read scam warning' : '👉 Like it? Apply here'}</span>
                 <span aria-hidden="true">↗</span>
               </a>
             </div>
