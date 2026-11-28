@@ -457,7 +457,7 @@
             onchange="handleFilterChange()"
             class="w-full appearance-none rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 pr-8 text-xs font-bold text-slate-800 dark:text-slate-200 focus:border-emerald-500 focus:outline-none cursor-pointer"
           >
-            <option value="SCORE">🏆 Sort: Highest % Legit</option>
+            <option value="SCORE">🏆 Sort: BS-Meter Score</option>
             <option value="PRICE_LOW">💸 Sort: Lowest Starting Price</option>
             <option value="NEWEST">🕒 Sort: Recently Reviewed</option>
           </select>
@@ -553,7 +553,7 @@
 
   </main>
 
-  <!-- Minimalist Editorial Footer with Live Visitor Counter -->
+  <!-- Minimalist Editorial Footer -->
   <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white/60 dark:bg-[#080c14] mt-14 py-9 text-xs text-slate-500 dark:text-slate-400">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-4">
       <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2">
@@ -578,12 +578,6 @@
       </div>
 
       <div class="flex flex-wrap items-center justify-center lg:justify-end gap-3">
-        <div id="visitorCounterPill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 font-mono text-[11px] font-semibold text-slate-700 dark:text-slate-300" title="Total site visits">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span>👁️</span>
-          <span id="visitorCountValue">Loading visits...</span>
-        </div>
-
         <p class="text-center lg:text-right">
           Contact: <a href="mailto:admin@bsornot.com" class="font-semibold text-slate-700 dark:text-slate-200 hover:underline">admin@bsornot.com</a> · Never pay upfront "VIP task" deposits.
         </p>
@@ -1271,16 +1265,77 @@
     }
 
     // =========================================================================
-    // 6. RENDERING HELPERS
+    // 6. BS-METER GAUGE & RENDERING HELPERS
     // =========================================================================
-    function scoreBadgeClasses(score) {
-      if (score >= 85) {
-        return 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30';
+    function getBsMeterMeta(score) {
+      const clamped = Math.max(0, Math.min(100, Number(score) || 0));
+      if (clamped >= 85) {
+        return {
+          pct: clamped,
+          tier: 'Low BS',
+          barColor: 'bg-emerald-500',
+          textColor: 'text-emerald-700 dark:text-emerald-300',
+          trackBg: 'bg-emerald-500/10 border-emerald-500/25'
+        };
       }
-      if (score >= 75) {
-        return 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30';
+      if (clamped >= 75) {
+        return {
+          pct: clamped,
+          tier: 'Watch Catch',
+          barColor: 'bg-amber-400',
+          textColor: 'text-amber-700 dark:text-amber-300',
+          trackBg: 'bg-amber-500/10 border-amber-500/25'
+        };
       }
-      return 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/30';
+      return {
+        pct: clamped,
+        tier: 'High Catch',
+        barColor: 'bg-rose-500',
+        textColor: 'text-rose-700 dark:text-rose-300',
+        trackBg: 'bg-rose-500/10 border-rose-500/25'
+      };
+    }
+
+    function renderBsGauge(score, compact = false) {
+      const m = getBsMeterMeta(score);
+      const segs = [25, 50, 75, 100];
+      if (compact) {
+        return `
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-xl border ${m.trackBg}">
+            <span class="font-mono text-[10px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">BS-Meter</span>
+            <div class="w-16 h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <div class="h-full ${m.barColor} transition-all duration-300" style="width:${m.pct}%"></div>
+            </div>
+            <span class="font-mono text-xs font-extrabold ${m.textColor}">${m.pct}%</span>
+            <span class="text-[10px] font-bold ${m.textColor}">${m.tier}</span>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="rounded-xl border ${m.trackBg} p-2.5 space-y-1.5">
+          <div class="flex items-center justify-between gap-2 text-[11px]">
+            <span class="font-mono font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+              🎛️ BS-Meter Gauge
+            </span>
+            <div class="flex items-center gap-1.5">
+              <span class="font-bold ${m.textColor}">${m.tier}</span>
+              <span class="font-mono font-extrabold ${m.textColor}">${m.pct}%</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-4 gap-1 h-2">
+            ${segs.map((threshold, i) => {
+              const prev = i === 0 ? 0 : segs[i - 1];
+              const fill = Math.max(0, Math.min(100, ((m.pct - prev) / (threshold - prev)) * 100));
+              return `
+                <div class="rounded-sm bg-slate-200/90 dark:bg-slate-800 overflow-hidden">
+                  <div class="h-full ${m.barColor} transition-all duration-300" style="width:${fill}%"></div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
     }
 
     function escapeHtml(str) {
@@ -1362,20 +1417,17 @@
             return `
               <article class="animate-card-in rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0f1624] p-5 shadow-sm hover:border-emerald-500/50 transition-all flex flex-col justify-between gap-4">
                 <div class="space-y-3">
-                  <div class="flex items-center justify-between gap-2">
-                    <div class="flex flex-wrap items-center gap-1.5">
-                      ${rankBadge}
-                      <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-                        ${escapeHtml(job.workType)}
-                      </span>
-                      <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/10 text-sky-700 dark:text-sky-300">
-                        ${escapeHtml(job.workSetup || 'Remote')}
-                      </span>
-                    </div>
-                    <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-extrabold border ${scoreBadgeClasses(job.score)}">
-                      ${job.score}% Legit
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    ${rankBadge}
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                      ${escapeHtml(job.workType)}
+                    </span>
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/10 text-sky-700 dark:text-sky-300">
+                      ${escapeHtml(job.workSetup || 'Remote')}
                     </span>
                   </div>
+
+                  ${renderBsGauge(job.score, false)}
 
                   <h3 class="font-display text-base font-extrabold text-slate-950 dark:text-white leading-snug">
                     ${escapeHtml(job.title)}
@@ -1429,10 +1481,10 @@
             const lensNote = state.masterLens === 'catch' ? job.catchText : job.pitch;
             return `
               <div class="p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 hover:bg-slate-50/80 dark:hover:bg-slate-900/50 transition-colors">
-                <div class="space-y-1 max-w-3xl">
+                <div class="space-y-1.5 max-w-3xl">
                   <div class="flex flex-wrap items-center gap-2">
                     ${state.topPayouts ? `<span class="font-mono text-xs font-extrabold text-amber-600 dark:text-amber-400">#${idx + 1}</span>` : ''}
-                    <span class="px-2 py-0.5 rounded-full text-[11px] font-mono font-extrabold border ${scoreBadgeClasses(job.score)}">${job.score}%</span>
+                    ${renderBsGauge(job.score, true)}
                     <span class="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400">${escapeHtml(job.rate)}</span>
                     <span class="text-xs text-slate-500 dark:text-slate-400">· ${escapeHtml(job.workType)} · ${(job.wallets || []).join(', ')}</span>
                   </div>
@@ -1466,9 +1518,9 @@
               const note = state.masterLens === 'catch' ? p.catchText : p.pitch;
               return `
                 <div class="p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-                  <div class="space-y-1 max-w-3xl">
+                  <div class="space-y-1.5 max-w-3xl">
                     <div class="flex flex-wrap items-center gap-2">
-                      <span class="px-2 py-0.5 rounded-full text-[11px] font-mono font-extrabold border ${scoreBadgeClasses(p.score)}">${p.score}% Legit</span>
+                      ${renderBsGauge(p.score, true)}
                       <span class="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400">${escapeHtml(p.startingPriceLabel)}</span>
                       <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">· ${p.scope === 'GLOBAL' ? '🌐 Global + PH' : '🇵🇭 PH'}</span>
                       <span class="text-xs text-slate-500 dark:text-slate-400">· PEC: ${p.coversPEC ? 'Yes (Underwritten)' : 'No / Limited'}</span>
@@ -1512,20 +1564,17 @@
             return `
               <article class="animate-card-in rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0f1624] p-5 shadow-sm hover:border-emerald-500/50 transition-all flex flex-col justify-between gap-4">
                 <div class="space-y-3">
-                  <div class="flex items-center justify-between gap-2">
-                    <div class="flex flex-wrap items-center gap-1.5">
-                      <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-                        ${p.scope === 'GLOBAL' ? '🌐 Global + PH' : '🇵🇭 PH Only'}
-                      </span>
-                      <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${p.coversPEC ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'}">
-                        ${p.coversPEC ? 'PEC Option' : 'No PEC'}
-                      </span>
-                      ${p.top6Hospitals ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/10 text-sky-700 dark:text-sky-300">Top 6 Hospitals</span>` : ''}
-                    </div>
-                    <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-extrabold border ${scoreBadgeClasses(p.score)}">
-                      ${p.score}% Legit
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                      ${p.scope === 'GLOBAL' ? '🌐 Global + PH' : '🇵🇭 PH Only'}
                     </span>
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${p.coversPEC ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'}">
+                      ${p.coversPEC ? 'PEC Option' : 'No PEC'}
+                    </span>
+                    ${p.top6Hospitals ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/10 text-sky-700 dark:text-sky-300">Top 6 Hospitals</span>` : ''}
                   </div>
+
+                  ${renderBsGauge(p.score, false)}
 
                   <div>
                     <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -1873,20 +1922,7 @@
       toastTimer = setTimeout(() => banner.classList.add('hidden'), 3800);
     }
 
-    function initVisitorCounter() {
-      const el = document.getElementById('visitorCountValue');
-      try {
-        const key = 'bsornot_local_visits';
-        const next = (Number(localStorage.getItem(key)) || 1420) + 1;
-        localStorage.setItem(key, String(next));
-        el.textContent = `${next.toLocaleString()} visits`;
-      } catch (_) {
-        el.textContent = 'Live';
-      }
-    }
-
     initTheme();
-    initVisitorCounter();
     render();
     loadDailyFeedSafely();
   </script>
