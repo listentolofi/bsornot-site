@@ -433,9 +433,13 @@ def main():
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
 
     existing_items = load_existing_feed()
-    existing_ids = {item.get("id") for item in existing_items if item.get("id")}
 
-    for item in existing_items:
+    # Keep curated evergreen Insurance listings protected from the 65-job rolling trim
+    curated_insurance = [item for item in existing_items if item.get("category") == "Insurance"]
+    existing_jobs = [item for item in existing_items if item.get("category") != "Insurance"]
+    existing_ids = {item.get("id") for item in existing_jobs if item.get("id")}
+
+    for item in existing_jobs:
         item["addedToday"] = item.get("scrapedDatePHT") == today_str
 
     if not api_key:
@@ -445,7 +449,7 @@ def main():
                 json.dump(
                     {
                         "updatedAtPHT": now_pht.strftime("%Y-%m-%d %I:%M %p PHT"),
-                        "listings": existing_items,
+                        "listings": existing_jobs + curated_insurance,
                     },
                     f,
                     indent=2,
@@ -458,7 +462,7 @@ def main():
     random.shuffle(fresh_candidates)
     print(f"[INFO] Found {len(candidates)} PH-compatible candidates ({len(fresh_candidates)} new).")
 
-    base_order = max([int(i.get("addedOrder", 35)) for i in existing_items] + [35]) + 1
+    base_order = max([int(i.get("addedOrder", 35)) for i in existing_jobs] + [35]) + 1
     newly_added = []
 
     for idx, cand in enumerate(fresh_candidates[:MAX_NEW_PER_RUN]):
@@ -469,7 +473,8 @@ def main():
             print(f"[ADDED] {enriched['title']}")
         time.sleep(6.5)
 
-    combined = (newly_added + existing_items)[:MAX_ITEMS_TO_KEEP]
+    trimmed_jobs = (newly_added + existing_jobs)[:MAX_ITEMS_TO_KEEP]
+    combined = trimmed_jobs + curated_insurance
 
     output_payload = {
         "updatedAtPHT": now_pht.strftime("%Y-%m-%d %I:%M %p PHT"),
@@ -480,7 +485,7 @@ def main():
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         json.dump(output_payload, f, indent=2, ensure_ascii=False)
 
-    print(f"[DONE] Saved {len(combined)} total listings to {OUTPUT_FILE} at {output_payload['updatedAtPHT']}.")
+    print(f"[DONE] Saved {len(combined)} total listings ({len(trimmed_jobs)} jobs + {len(curated_insurance)} insurance) to {OUTPUT_FILE} at {output_payload['updatedAtPHT']}.")
 
 
 if __name__ == "__main__":
