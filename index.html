@@ -283,7 +283,7 @@
       <!-- Row 2: Search Input + Work Type + Wallet + Skill + Sort Controls -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 pt-2 border-t border-slate-100 dark:border-slate-800/80">
         <!-- Search Input -->
-        <div class="relative sm:col-span-2 lg:col-span-4">
+        <div class="relative sm:col-span-2 lg:col-span-3">
           <label for="searchInput" class="sr-only">Search roles, platforms, or keywords</label>
           <svg class="w-4 h-4 text-slate-400 pointer-events-none absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
@@ -295,6 +295,23 @@
             placeholder="Search full-time VA, Manager, Tagalog AI, TikTok..."
             class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 pl-9 pr-3 py-2 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none"
           />
+        </div>
+
+        <!-- Listing Type Filter (Live Job Ads vs Evergreen Platforms) -->
+        <div class="relative lg:col-span-2">
+          <label for="listingTypeFilter" class="sr-only">Listing Source Type</label>
+          <select
+            id="listingTypeFilter"
+            onchange="handleFilterChange()"
+            class="w-full appearance-none rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 pr-8 text-xs font-bold text-slate-800 dark:text-slate-200 focus:border-emerald-500 focus:outline-none cursor-pointer"
+          >
+            <option value="ALL">📌 All Sources</option>
+            <option value="Live Job Ad">🎯 Live Job Ads (Exact Link)</option>
+            <option value="Evergreen Platform">🔁 Evergreen Platforms</option>
+          </select>
+          <svg class="w-4 h-4 text-slate-400 pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
         </div>
 
         <!-- Work Type Filter -->
@@ -354,18 +371,18 @@
         </div>
 
         <!-- Sort Dropdown -->
-        <div class="relative sm:col-span-2 lg:col-span-2">
+        <div class="relative sm:col-span-2 lg:col-span-1">
           <label for="sortFilter" class="sr-only">Sort Listings</label>
           <select
             id="sortFilter"
             onchange="handleFilterChange()"
-            class="w-full appearance-none rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 pr-8 text-xs font-bold text-slate-800 dark:text-slate-200 focus:border-emerald-500 focus:outline-none cursor-pointer"
+            class="w-full appearance-none rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-2.5 py-2 pr-7 text-xs font-bold text-slate-800 dark:text-slate-200 focus:border-emerald-500 focus:outline-none cursor-pointer"
           >
-            <option value="NEWEST">🕒 Sort: Newest</option>
-            <option value="SCORE">🏆 Sort: BS-Meter Score</option>
-            <option value="RATE">💰 Sort: Highest Pay</option>
+            <option value="NEWEST">🕒 Newest</option>
+            <option value="SCORE">🏆 Score</option>
+            <option value="RATE">💰 Pay</option>
           </select>
-          <svg class="w-4 h-4 text-slate-400 pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 text-slate-400 pointer-events-none absolute right-2 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
           </svg>
         </div>
@@ -723,12 +740,13 @@
 
   <script>
     // =========================================================================
-    // 1. PURE WORK & GIG DATASET (EVERGREEN DIRECT PORTALS + LIVE DAILY_FEED.JSON)
+    // 1. EVERGREEN PH SIDE-HUSTLE PLATFORMS (DEEP FILTERED APPLY URLS)
     // =========================================================================
     const BASE_OPPORTUNITIES = [
       {
         id: 'tagalog-ai-rlhf-trainer',
-        addedOrder: 5,
+        listingType: 'Evergreen Platform',
+        addedOrder: 6,
         addedToday: true,
         workType: 'Part-Time & Freelance',
         workSetup: '100% Remote',
@@ -745,12 +763,14 @@
         payoutRail: 'Weekly Tuesday payout via PayPal or Wise → GCash / PH Bank',
         requirements: 'Native Tagalog + strong English grammar, desktop/laptop with Chrome, pass onboarding assessment.',
         directCareers: true,
-        sourceLabel: 'Direct AI Contributor Portal (Outlier AI)',
-        sourceUrl: 'https://outlier.ai'
+        ctaLabel: 'Browse PH Projects on Outlier',
+        sourceLabel: 'Outlier PH Opportunities Board',
+        sourceUrl: 'https://app.outlier.ai/opportunities?location=Philippines'
       },
       {
         id: 'usertesting-website-feedback',
-        addedOrder: 4,
+        listingType: 'Evergreen Platform',
+        addedOrder: 5,
         addedToday: true,
         workType: 'Quick Gigs & Bounties',
         workSetup: '100% Remote',
@@ -767,12 +787,14 @@
         payoutRail: 'Exact 14-day rolling payout via PayPal → GCash (watch PayPal FX spread)',
         requirements: 'Quiet room, clear spoken English microphone, Windows/Mac PC or iOS/Android phone.',
         directCareers: true,
+        ctaLabel: 'Open Tester Sign-Up Page',
         sourceLabel: 'Direct Tester Sign-Up Page (UserTesting)',
         sourceUrl: 'https://www.usertesting.com/get-paid-to-test'
       },
       {
         id: 'dataannotation-bilingual-coding',
-        addedOrder: 3,
+        listingType: 'Evergreen Platform',
+        addedOrder: 4,
         addedToday: false,
         workType: 'Part-Time & Freelance',
         workSetup: '100% Remote',
@@ -789,11 +811,37 @@
         payoutRail: 'Every 3 days via PayPal → GCash / PH Bank',
         requirements: 'Strong analytical writing or Python/JS skills, clean IP (no VPN allowed).',
         directCareers: true,
+        ctaLabel: 'Start Starter Assessment',
         sourceLabel: 'Direct AI Assessment Portal (DataAnnotation)',
-        sourceUrl: 'https://www.dataannotation.tech'
+        sourceUrl: 'https://www.dataannotation.tech/generalist'
+      },
+      {
+        id: 'glg-apac-industry-consulting',
+        listingType: 'Evergreen Platform',
+        addedOrder: 3,
+        addedToday: false,
+        workType: 'Part-Time & Freelance',
+        workSetup: '100% Remote',
+        category: 'Remote Jobs & VA',
+        skill: 'Supervisor / Manager / Exec',
+        score: 91,
+        rate: '₱5,800–₱17,400/hr ($100–$300)',
+        hourlyEquiv: 8700,
+        title: 'Paid 1-on-1 Industry Expert Consulting Calls (GLG APAC Network)',
+        wallets: ['Wise', 'Local Bank'],
+        plainEnglish: 'Answer institutional research questions over 45–60 minute Zoom/phone calls in your area of Philippine industry expertise (telco, banking, FMCG, healthcare, logistics, or BPO operations).',
+        pitch: 'Set your own hourly consulting rate ($100–$300/hr) and get paid via international wire or Wise within days of completing a call.',
+        catch: 'Project-based rather than steady weekly hours — you only earn when a client books your specific industry background, and strict NDA/compliance rules apply.',
+        payoutRail: 'Direct International Wire / Wise → BPI, BDO, UnionBank',
+        requirements: '5+ years Manager/Director/Specialist experience in a specific PH or SEA industry vertical.',
+        directCareers: true,
+        ctaLabel: 'Join GLG Expert Council',
+        sourceLabel: 'GLG Council Member Application',
+        sourceUrl: 'https://glginsights.com/network-members/'
       },
       {
         id: 'tiktok-shop-ph-affiliate',
+        listingType: 'Evergreen Platform',
         addedOrder: 2,
         addedToday: false,
         workType: 'Quick Gigs & Bounties',
@@ -811,11 +859,13 @@
         payoutRail: 'Direct TikTok Creator Wallet → GCash, Maya, or BPI/BDO',
         requirements: 'Active TikTok PH account, valid government ID + TIN for BIR tax withholding.',
         directCareers: true,
+        ctaLabel: 'Open Creator Center PH',
         sourceLabel: 'Official TikTok Shop Creator Center PH',
-        sourceUrl: 'https://seller-ph.tiktok.com'
+        sourceUrl: 'https://seller-ph.tiktok.com/university/essay?knowledge_id=6837882373080833'
       },
       {
         id: 'telegram-vip-task-trap',
+        listingType: 'Evergreen Platform',
         addedOrder: 1,
         addedToday: false,
         workType: 'Quick Gigs & Bounties',
@@ -833,8 +883,9 @@
         payoutRail: 'Bait ₱150 GCash payout → Total loss of user deposits',
         requirements: 'AVOID COMPLETELY — Never send money to receive salary or unlock tasks.',
         directCareers: true,
+        ctaLabel: 'Read CICC Scam Advisory',
         sourceLabel: 'BS or Not? Scam Receipt #041 (CICC Official Advisory)',
-        sourceUrl: 'https://www.cicc.gov.ph'
+        sourceUrl: 'https://cicc.gov.ph/advisories/'
       }
     ];
 
@@ -1042,6 +1093,7 @@
       appState.topPayoutsOnly = false;
       appState.visibleLimit = PAGE_SIZE;
       document.getElementById('searchInput').value = '';
+      document.getElementById('listingTypeFilter').value = 'ALL';
       document.getElementById('workTypeFilter').value = 'ALL';
       document.getElementById('walletFilter').value = 'ALL';
       document.getElementById('skillFilter').value = 'ALL';
@@ -1050,6 +1102,59 @@
       document.getElementById('topPayoutsBtn').className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-amber-400 shadow-2xs';
       renderCategoryPills();
       renderFeed();
+    }
+
+    function loadMoreListings() {
+      appState.visibleLimit += PAGE_SIZE;
+      renderFeed();
+    }
+
+    function getFilteredOpportunities() {
+      const searchQ = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+      const listingTypeVal = document.getElementById('listingTypeFilter')?.value || 'ALL';
+      const workTypeVal = document.getElementById('workTypeFilter')?.value || 'ALL';
+      const walletVal = document.getElementById('walletFilter')?.value || 'ALL';
+      const skillVal = document.getElementById('skillFilter')?.value || 'ALL';
+      const sortVal = document.getElementById('sortFilter')?.value || 'NEWEST';
+
+      let list = appState.opportunities.filter(item => {
+        const itemListingType = item.listingType || (item.id && item.id.startsWith('auto-') ? 'Live Job Ad' : 'Evergreen Platform');
+        if (appState.activeCategory !== 'ALL' && item.category !== appState.activeCategory) return false;
+        if (listingTypeVal !== 'ALL' && itemListingType !== listingTypeVal) return false;
+        if (workTypeVal !== 'ALL' && item.workType !== workTypeVal) return false;
+        if (walletVal !== 'ALL' && !(item.wallets || []).includes(walletVal)) return false;
+        if (skillVal !== 'ALL' && item.skill !== skillVal) return false;
+        if (appState.topPayoutsOnly && item.score < 75) return false;
+
+        if (searchQ) {
+          const blob = `${item.title} ${item.plainEnglish} ${item.pitch} ${item.catch} ${item.category} ${item.skill} ${(item.wallets || []).join(' ')}`.toLowerCase();
+          if (!blob.includes(searchQ)) return false;
+        }
+        return true;
+      });
+
+      list.sort((a, b) => {
+        if (a.sponsored && !b.sponsored && !appState.topPayoutsOnly) return -1;
+        if (!a.sponsored && b.sponsored && !appState.topPayoutsOnly) return 1;
+        // Prioritize Live Job Ads above Evergreen Platforms when sorting by Newest
+        if (sortVal === 'NEWEST') {
+          const aIsLive = (a.listingType || (a.id && a.id.startsWith('auto-') ? 'Live Job Ad' : 'Evergreen Platform')) === 'Live Job Ad' ? 1 : 0;
+          const bIsLive = (b.listingType || (b.id && b.id.startsWith('auto-') ? 'Live Job Ad' : 'Evergreen Platform')) === 'Live Job Ad' ? 1 : 0;
+          if (aIsLive !== bIsLive) return bIsLive - aIsLive;
+        }
+        if (sortVal === 'SCORE') return (b.score || 0) - (a.score || 0);
+        if (sortVal === 'RATE') return (b.hourlyEquiv || 0) - (a.hourlyEquiv || 0);
+        return (b.addedOrder || 0) - (a.addedOrder || 0);
+      });
+
+      return list;
+    }
+
+    function getActionCtaText(item, isScam) {
+      if (isScam) return 'Verify CICC Warning';
+      if (item.ctaLabel) return item.ctaLabel;
+      const isLiveJob = (item.listingType || (item.id && item.id.startsWith('auto-') ? 'Live Job Ad' : 'Evergreen Platform')) === 'Live Job Ad';
+      return isLiveJob ? 'Apply to Exact Job Ad' : 'Browse PH Portal';
     }
 
     function loadMoreListings() {
@@ -1125,6 +1230,8 @@
         container.className = 'space-y-2.5';
         container.innerHTML = visibleItems.map((item, idx) => {
           const gauge = getBsMeterBadge(item.score);
+          const isScam = item.score < 55;
+          const isLiveJob = (item.listingType || (item.id && item.id.startsWith('auto-') ? 'Live Job Ad' : 'Evergreen Platform')) === 'Live Job Ad';
           const activeLensText = appState.masterLens === 'pitch' ? item.pitch : item.catch;
           const activeLensTag = appState.masterLens === 'pitch' ? 'THE PITCH:' : 'THE CATCH:';
           const activeLensColor = appState.masterLens === 'pitch'
@@ -1132,11 +1239,14 @@
             : 'text-amber-700 dark:text-amber-400';
 
           return `
-            <article class="animate-card-in rounded-2xl border ${item.score < 55 ? 'border-rose-500/40 bg-rose-500/[0.03]' : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0f1624]'} p-4 shadow-2xs hover:border-slate-300 dark:hover:border-slate-700 transition-all">
+            <article class="animate-card-in rounded-2xl border ${isScam ? 'border-rose-500/40 bg-rose-500/[0.03]' : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0f1624]'} p-4 shadow-2xs hover:border-slate-300 dark:hover:border-slate-700 transition-all">
               <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                 <div class="space-y-1.5 flex-1">
                   <div class="flex flex-wrap items-center gap-2">
                     ${appState.topPayoutsOnly ? `<span class="px-2 py-0.5 rounded-md font-mono text-[11px] font-extrabold bg-amber-500 text-slate-950">#${idx + 1}</span>` : ''}
+                    <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider ${isLiveJob ? 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30' : 'bg-teal-500/15 text-teal-700 dark:text-teal-300 border border-teal-500/30'}">
+                      ${isLiveJob ? '🎯 Live Job Ad' : '🔁 Evergreen Platform'}
+                    </span>
                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${gauge.classes}">
                       ${gauge.text}
                     </span>
@@ -1163,9 +1273,9 @@
                     href="${item.sourceUrl}"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold ${item.score < 55 ? 'bg-rose-600 hover:bg-rose-500 text-white' : 'bg-slate-900 hover:bg-slate-800 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-slate-950'} transition-colors"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold ${isScam ? 'bg-rose-600 hover:bg-rose-500 text-white' : 'bg-slate-900 hover:bg-slate-800 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-slate-950'} transition-colors"
                   >
-                    <span>${item.score < 55 ? 'View Scam Receipt' : (item.id.startsWith('auto-') ? 'Apply to Exact Job Ad' : 'Open Official Portal')}</span>
+                    <span>${getActionCtaText(item, isScam)}</span>
                     <span>↗</span>
                   </a>
                 </div>
@@ -1181,6 +1291,7 @@
       container.innerHTML = visibleItems.map((item, idx) => {
         const gauge = getBsMeterBadge(item.score);
         const isScam = item.score < 55;
+        const isLiveJob = (item.listingType || (item.id && item.id.startsWith('auto-') ? 'Live Job Ad' : 'Evergreen Platform')) === 'Live Job Ad';
         const cardBorder = item.sponsored
           ? 'border-2 border-emerald-500/50 bg-white dark:bg-[#0f1624]'
           : isScam
@@ -1223,6 +1334,9 @@
                 <div class="flex flex-wrap items-center gap-1.5">
                   ${appState.topPayoutsOnly ? `<span class="px-2 py-0.5 rounded-md font-mono text-[11px] font-extrabold bg-amber-500 text-slate-950">#${idx + 1}</span>` : ''}
                   ${item.sponsored ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-emerald-500 text-slate-950">★ Verified Hiring</span>` : ''}
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider ${isLiveJob ? 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30' : 'bg-teal-500/15 text-teal-700 dark:text-teal-300 border border-teal-500/30'}">
+                    ${isLiveJob ? '🎯 Live Job Ad' : '🔁 Evergreen Platform'}
+                  </span>
                   <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${gauge.classes}">
                     ${gauge.text}
                   </span>
@@ -1244,10 +1358,15 @@
                 </div>
               </div>
 
-              <!-- Plain English Summary -->
-              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                ${item.plainEnglish}
-              </p>
+              <!-- What's the gig? Summary -->
+              <div class="space-y-1">
+                <div class="text-[11px] font-mono font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  What's the gig?
+                </div>
+                <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                  ${item.plainEnglish}
+                </p>
+              </div>
 
               <!-- Primary Lens Highlight Box (The Catch or The Pitch) -->
               <div class="rounded-xl border p-3.5 space-y-1 ${primaryBox.boxClass}">
@@ -1291,7 +1410,7 @@
                 rel="noopener noreferrer"
                 class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-extrabold transition-all ${isScam ? 'bg-rose-600 hover:bg-rose-500 text-white' : 'bg-slate-900 hover:bg-slate-800 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-slate-950 shadow-2xs'}"
               >
-                <span>${isScam ? 'Verify CICC Warning' : (item.id.startsWith('auto-') ? 'Apply to Exact Job Ad' : 'Open Official Portal')}</span>
+                <span>${getActionCtaText(item, isScam)}</span>
                 <span aria-hidden="true">↗</span>
               </a>
             </div>
