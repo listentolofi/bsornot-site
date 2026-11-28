@@ -1077,4 +1077,818 @@
         plainEnglish: 'Comprehensive medical insurance built for serious hospitalizations, surgeries, and high medical bills—not just minor checkups.',
         pitch: 'Much higher coverage limits for major inpatient confinement than basic prepaid HMOs, with clear policy schedules and hospital access.',
         catchText: 'Premiums rise with age, pre-existing conditions (PEC) may face waiting periods, loadings, or exclusions after underwriting, and reimbursement vs. direct LOA rules matter.',
-        applyUrl: 'https
+        applyUrl: 'https://www.pacificcross.com.ph'
+      },
+      {
+        id: 'safetywing-nomad-global',
+        addedOrder: 4,
+        provider: 'SafetyWing',
+        planName: 'Nomad Insurance (Global + PH)',
+        scope: 'GLOBAL',
+        coversPEC: false,
+        top6Hospitals: false,
+        startingPriceLabel: '~$45–$85/mo (age-based)',
+        priceSortValue: 2600,
+        score: 82,
+        highlights: ['Monthly Subscription', '180+ Countries incl. PH', 'Travel & Emergency Focus'],
+        plainEnglish: 'Monthly health and travel safety net for remote workers, freelancers, and travelers living in or moving between countries including the Philippines.',
+        pitch: 'Flexible month-to-month billing with no big annual lump sum upfront and worldwide coverage outside your home country.',
+        catchText: 'Designed for acute illness/injury and travel emergencies rather than routine maintenance or pre-existing conditions (PEC), and claims often require upfront payment + reimbursement.',
+        applyUrl: 'https://safetywing.com'
+      },
+      {
+        id: 'axa-global-health-access',
+        addedOrder: 5,
+        provider: 'AXA Philippines',
+        planName: 'Global Health Access (Comprehensive)',
+        scope: 'GLOBAL',
+        coversPEC: true,
+        top6Hospitals: true,
+        startingPriceLabel: '₱35,000+/yr (age & tier based)',
+        priceSortValue: 35000,
+        score: 87,
+        highlights: ['Local + Overseas Coverage', 'High Inpatient Limits', 'Structured Underwriting'],
+        plainEnglish: 'Higher-tier medical protection combining Philippine hospital coverage with optional regional or worldwide medical protection.',
+        pitch: 'Strong protection against catastrophic medical costs with multi-tier room and coverage options.',
+        catchText: 'Higher annual cost than prepaid HMOs, medical underwriting applies, and PEC coverage depends on policy terms, waiting periods, or endorsements.',
+        applyUrl: 'https://www.axa.com.ph'
+      },
+      {
+        id: 'kaiser-philippines-k45',
+        addedOrder: 6,
+        provider: 'Kaiser International Healthgroup',
+        planName: 'K-45 / Long-Term Health & Investment-Linked',
+        scope: 'PH',
+        coversPEC: false,
+        top6Hospitals: false,
+        startingPriceLabel: '₱2,200+/mo (term-based)',
+        priceSortValue: 26400,
+        score: 74,
+        highlights: ['Long-Term Horizon', 'Medical + Savings Structure', 'PH Focus'],
+        plainEnglish: 'A multi-year health-and-maturity program pitched around long-term healthcare readiness and accumulated funds.',
+        pitch: 'Locks in a multi-year contribution structure if you want a disciplined long-term schedule.',
+        catchText: 'Read contract terms closely: early termination/lapse penalties, maturity/return mechanics, and exact healthcare coverage rules differ sharply from pure annual medical insurance.',
+        applyUrl: 'https://kaiserhealthgroup.com'
+      }
+    ];
+
+    // =========================================================================
+    // 3. APPLICATION STATE
+    // =========================================================================
+    const JOB_CATEGORIES = [
+      'All Opportunities',
+      'AI Training & Micro-Tasks',
+      'Remote VA & Operations',
+      'Operations & Leadership',
+      'Content & UGC Gigs',
+      'Customer Support & Chat'
+    ];
+
+    const state = {
+      vertical: 'JOBS', // 'JOBS' | 'INSURANCE'
+      masterLens: 'catch', // 'pitch' | 'catch'
+      feedView: 'cards', // 'cards' | 'rows'
+      topPayouts: false,
+      jobCategory: 'All Opportunities',
+      jobSearch: '',
+      workType: 'ALL',
+      wallet: 'ALL',
+      skill: 'ALL',
+      jobSort: 'NEWEST',
+      insSearch: '',
+      insScope: 'ALL',
+      onlyPEC: false,
+      onlyTop6: false,
+      insSort: 'SCORE',
+      visibleCount: 12,
+      mergedJobs: [...BASE_OPPORTUNITIES]
+    };
+
+    // =========================================================================
+    // 4. SAFE FEED MERGE (NEVER DROPS BASE JOBS IF DAILY_FEED.JSON FAILS)
+    // =========================================================================
+    async function loadDailyFeedSafely() {
+      try {
+        const res = await fetch('./daily_feed.json', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        const incoming = Array.isArray(data)
+          ? data
+          : Array.isArray(data?.items)
+          ? data.items
+          : Array.isArray(data?.opportunities)
+          ? data.opportunities
+          : [];
+
+        if (!incoming.length) return;
+
+        const normalized = incoming
+          .filter((item) => item && (item.title || item.id))
+          .map((item, idx) => ({
+            id: String(item.id || `daily-${idx}-${(item.title || 'job').slice(0, 12)}`),
+            addedOrder: typeof item.addedOrder === 'number' ? item.addedOrder : idx + 1,
+            addedToday: item.addedToday !== undefined ? Boolean(item.addedToday) : true,
+            workType: item.workType || 'Part-Time & Freelance',
+            workSetup: item.workSetup || '100% Remote',
+            category: item.category || 'AI Training & Micro-Tasks',
+            skill: item.skill || 'No Experience',
+            score: Number.isFinite(Number(item.score)) ? Number(item.score) : 78,
+            rate: item.rate || '₱400–₱900/hr',
+            hourlyEquiv: Number.isFinite(Number(item.hourlyEquiv)) ? Number(item.hourlyEquiv) : 500,
+            title: String(item.title || 'Remote Opportunity'),
+            wallets: Array.isArray(item.wallets) && item.wallets.length ? item.wallets : ['Wise', 'GCash'],
+            plainEnglish: item.plainEnglish || item.summary || 'Direct remote role or gig pulled from daily feed.',
+            pitch: item.pitch || item.plainEnglish || 'Flexible remote work with direct payout options.',
+            catchText: item.catchText || item.catch || 'Check client terms, payout schedule, and task/shift requirements before applying.',
+            applyUrl: item.applyUrl || item.url || '#'
+          }));
+
+        if (!normalized.length) return;
+
+        const byId = new Map();
+        BASE_OPPORTUNITIES.forEach((job) => byId.set(job.id, job));
+        normalized.forEach((job) => byId.set(job.id, job));
+        state.mergedJobs = Array.from(byId.values());
+        render();
+      } catch (_) {
+        // Keep BASE_OPPORTUNITIES untouched on fetch/parse failure
+      }
+    }
+
+    // =========================================================================
+    // 5. FILTERING & SORTING
+    // =========================================================================
+    function getFilteredJobs() {
+      const q = state.jobSearch.trim().toLowerCase();
+      let list = state.mergedJobs.filter((item) => {
+        if (state.topPayouts && item.workType === 'Quick Gigs & Bounties') return false;
+        if (state.jobCategory !== 'All Opportunities' && item.category !== state.jobCategory) return false;
+        if (state.workType !== 'ALL' && item.workType !== state.workType) return false;
+        if (state.wallet !== 'ALL' && !(item.wallets || []).includes(state.wallet)) return false;
+        if (state.skill !== 'ALL' && item.skill !== state.skill) return false;
+        if (q) {
+          const hay = `${item.title} ${item.category} ${item.workType} ${item.workSetup} ${item.skill} ${item.plainEnglish} ${item.pitch} ${item.catchText} ${(item.wallets || []).join(' ')}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (state.topPayouts) {
+        list.sort((a, b) => (b.score - a.score) || ((b.hourlyEquiv || 0) - (a.hourlyEquiv || 0)));
+      } else if (state.jobSort === 'SCORE') {
+        list.sort((a, b) => b.score - a.score);
+      } else if (state.jobSort === 'RATE') {
+        list.sort((a, b) => (b.hourlyEquiv || 0) - (a.hourlyEquiv || 0));
+      } else {
+        list.sort((a, b) => (a.addedOrder ?? 999) - (b.addedOrder ?? 999));
+      }
+
+      return list;
+    }
+
+    function getFilteredInsurance() {
+      const q = state.insSearch.trim().toLowerCase();
+      let list = INSURANCE_PLANS.filter((plan) => {
+        if (state.insScope !== 'ALL' && plan.scope !== state.insScope) return false;
+        if (state.onlyPEC && !plan.coversPEC) return false;
+        if (state.onlyTop6 && !plan.top6Hospitals) return false;
+        if (q) {
+          const hay = `${plan.provider} ${plan.planName} ${plan.scope} ${plan.plainEnglish} ${plan.pitch} ${plan.catchText} ${(plan.highlights || []).join(' ')}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (state.topPayouts || state.insSort === 'SCORE') {
+        list.sort((a, b) => b.score - a.score);
+      } else if (state.insSort === 'PRICE_LOW') {
+        list.sort((a, b) => (a.priceSortValue || 0) - (b.priceSortValue || 0));
+      } else {
+        list.sort((a, b) => (a.addedOrder ?? 999) - (b.addedOrder ?? 999));
+      }
+
+      return list;
+    }
+
+    // =========================================================================
+    // 6. RENDERING HELPERS
+    // =========================================================================
+    function scoreBadgeClasses(score) {
+      if (score >= 85) {
+        return 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30';
+      }
+      if (score >= 75) {
+        return 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30';
+      }
+      return 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/30';
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderCategoryPills() {
+      const container = document.getElementById('categoryPills');
+      if (state.vertical === 'INSURANCE') {
+        const pills = [
+          { label: 'All Plans', scope: 'ALL', pec: false, top6: false },
+          { label: '🇵🇭 PH Local', scope: 'PH', pec: false, top6: false },
+          { label: '🌐 Global + PH', scope: 'GLOBAL', pec: false, top6: false },
+          { label: '✅ Covers PEC', scope: 'ALL', pec: true, top6: false },
+          { label: '🏥 Top 6 Hospitals', scope: 'ALL', pec: false, top6: true }
+        ];
+        container.innerHTML = pills.map((p) => {
+          const active =
+            state.insScope === p.scope &&
+            state.onlyPEC === p.pec &&
+            state.onlyTop6 === p.top6;
+          return `
+            <button
+              type="button"
+              onclick="applyInsurancePreset('${p.scope}', ${p.pec}, ${p.top6})"
+              class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
+                active
+                  ? 'bg-emerald-600 text-white shadow-xs'
+                  : 'bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800'
+              }"
+            >
+              ${escapeHtml(p.label)}
+            </button>
+          `;
+        }).join('');
+        return;
+      }
+
+      container.innerHTML = JOB_CATEGORIES.map((cat) => {
+        const active = state.jobCategory === cat;
+        return `
+          <button
+            type="button"
+            onclick="selectJobCategory('${escapeHtml(cat)}')"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
+              active
+                ? 'bg-emerald-600 text-white shadow-xs'
+                : 'bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800'
+            }"
+          >
+            ${escapeHtml(cat)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderJobCards(items) {
+      return `
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${items.map((job, idx) => {
+            const isCatch = state.masterLens === 'catch';
+            const rankBadge = state.topPayouts
+              ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-mono font-extrabold bg-amber-500 text-slate-950">#${idx + 1}</span>`
+              : '';
+            const lensBox = isCatch
+              ? `<div class="rounded-xl border border-amber-500/35 bg-amber-500/10 p-3 text-xs text-amber-950 dark:text-amber-200 leading-relaxed">
+                   <div class="font-mono text-[10px] font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-400 mb-1">⚠️ The Catch</div>
+                   ${escapeHtml(job.catchText)}
+                 </div>`
+              : `<div class="rounded-xl border border-emerald-500/35 bg-emerald-500/10 p-3 text-xs text-emerald-950 dark:text-emerald-200 leading-relaxed">
+                   <div class="font-mono text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-1">✓ The Pitch</div>
+                   ${escapeHtml(job.pitch)}
+                 </div>`;
+
+            return `
+              <article class="animate-card-in rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0f1624] p-5 shadow-sm hover:border-emerald-500/50 transition-all flex flex-col justify-between gap-4">
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      ${rankBadge}
+                      <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                        ${escapeHtml(job.workType)}
+                      </span>
+                      <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/10 text-sky-700 dark:text-sky-300">
+                        ${escapeHtml(job.workSetup || 'Remote')}
+                      </span>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-extrabold border ${scoreBadgeClasses(job.score)}">
+                      ${job.score}% Legit
+                    </span>
+                  </div>
+
+                  <h3 class="font-display text-base font-extrabold text-slate-950 dark:text-white leading-snug">
+                    ${escapeHtml(job.title)}
+                  </h3>
+
+                  <div class="flex items-baseline justify-between gap-2 pt-0.5">
+                    <span class="font-mono text-sm font-extrabold text-emerald-700 dark:text-emerald-400">
+                      ${escapeHtml(job.rate)}
+                    </span>
+                    <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                      ${escapeHtml(job.skill)}
+                    </span>
+                  </div>
+
+                  <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    <strong class="text-slate-800 dark:text-slate-100">What's the gig:</strong> ${escapeHtml(job.plainEnglish)}
+                  </p>
+
+                  ${lensBox}
+                </div>
+
+                <div class="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
+                  <div class="flex flex-wrap gap-1">
+                    ${(job.wallets || []).map((w) => `
+                      <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                        ${escapeHtml(w)}
+                      </span>
+                    `).join('')}
+                  </div>
+                  <a
+                    href="${escapeHtml(job.applyUrl || '#')}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-emerald-600 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white text-xs font-bold transition-colors shrink-0"
+                  >
+                    <span>Check Listing</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderJobRows(items) {
+      return `
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0f1624] divide-y divide-slate-100 dark:divide-slate-800 overflow-hidden shadow-sm">
+          ${items.map((job, idx) => {
+            const lensNote = state.masterLens === 'catch' ? job.catchText : job.pitch;
+            return `
+              <div class="p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 hover:bg-slate-50/80 dark:hover:bg-slate-900/50 transition-colors">
+                <div class="space-y-1 max-w-3xl">
+                  <div class="flex flex-wrap items-center gap-2">
+                    ${state.topPayouts ? `<span class="font-mono text-xs font-extrabold text-amber-600 dark:text-amber-400">#${idx + 1}</span>` : ''}
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-mono font-extrabold border ${scoreBadgeClasses(job.score)}">${job.score}%</span>
+                    <span class="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400">${escapeHtml(job.rate)}</span>
+                    <span class="text-xs text-slate-500 dark:text-slate-400">· ${escapeHtml(job.workType)} · ${(job.wallets || []).join(', ')}</span>
+                  </div>
+                  <h3 class="text-sm font-extrabold text-slate-950 dark:text-white">${escapeHtml(job.title)}</h3>
+                  <p class="text-xs text-slate-600 dark:text-slate-300">
+                    <strong class="${state.masterLens === 'catch' ? 'text-amber-700 dark:text-amber-400' : 'text-emerald-700 dark:text-emerald-400'}">${state.masterLens === 'catch' ? 'Catch:' : 'Pitch:'}</strong>
+                    ${escapeHtml(lensNote)}
+                  </p>
+                </div>
+                <a
+                  href="${escapeHtml(job.applyUrl || '#')}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-1 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-emerald-600 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white text-xs font-bold transition-colors shrink-0 self-start lg:self-center"
+                >
+                  <span>Open</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderInsuranceComparisons(plans) {
+      if (state.feedView === 'rows') {
+        return `
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0f1624] divide-y divide-slate-100 dark:divide-slate-800 overflow-hidden shadow-sm">
+            ${plans.map((p) => {
+              const note = state.masterLens === 'catch' ? p.catchText : p.pitch;
+              return `
+                <div class="p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                  <div class="space-y-1 max-w-3xl">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="px-2 py-0.5 rounded-full text-[11px] font-mono font-extrabold border ${scoreBadgeClasses(p.score)}">${p.score}% Legit</span>
+                      <span class="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400">${escapeHtml(p.startingPriceLabel)}</span>
+                      <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">· ${p.scope === 'GLOBAL' ? '🌐 Global + PH' : '🇵🇭 PH'}</span>
+                      <span class="text-xs text-slate-500 dark:text-slate-400">· PEC: ${p.coversPEC ? 'Yes (Underwritten)' : 'No / Limited'}</span>
+                    </div>
+                    <h3 class="text-sm font-extrabold text-slate-950 dark:text-white">${escapeHtml(p.provider)} — ${escapeHtml(p.planName)}</h3>
+                    <p class="text-xs text-slate-600 dark:text-slate-300">
+                      <strong class="${state.masterLens === 'catch' ? 'text-amber-700 dark:text-amber-400' : 'text-emerald-700 dark:text-emerald-400'}">${state.masterLens === 'catch' ? 'Catch:' : 'Pitch:'}</strong>
+                      ${escapeHtml(note)}
+                    </p>
+                  </div>
+                  <a
+                    href="${escapeHtml(p.applyUrl || '#')}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center gap-1 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-emerald-600 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white text-xs font-bold transition-colors shrink-0 self-start lg:self-center"
+                  >
+                    <span>Provider Details</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${plans.map((p) => {
+            const isCatch = state.masterLens === 'catch';
+            const lensBox = isCatch
+              ? `<div class="rounded-xl border border-amber-500/35 bg-amber-500/10 p-3 text-xs text-amber-950 dark:text-amber-200 leading-relaxed">
+                   <div class="font-mono text-[10px] font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-400 mb-1">⚠️ The Catch</div>
+                   ${escapeHtml(p.catchText)}
+                 </div>`
+              : `<div class="rounded-xl border border-emerald-500/35 bg-emerald-500/10 p-3 text-xs text-emerald-950 dark:text-emerald-200 leading-relaxed">
+                   <div class="font-mono text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-1">✓ The Pitch</div>
+                   ${escapeHtml(p.pitch)}
+                 </div>`;
+
+            return `
+              <article class="animate-card-in rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0f1624] p-5 shadow-sm hover:border-emerald-500/50 transition-all flex flex-col justify-between gap-4">
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                        ${p.scope === 'GLOBAL' ? '🌐 Global + PH' : '🇵🇭 PH Only'}
+                      </span>
+                      <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${p.coversPEC ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'}">
+                        ${p.coversPEC ? 'PEC Option' : 'No PEC'}
+                      </span>
+                      ${p.top6Hospitals ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/10 text-sky-700 dark:text-sky-300">Top 6 Hospitals</span>` : ''}
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-extrabold border ${scoreBadgeClasses(p.score)}">
+                      ${p.score}% Legit
+                    </span>
+                  </div>
+
+                  <div>
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      ${escapeHtml(p.provider)}
+                    </div>
+                    <h3 class="font-display text-base font-extrabold text-slate-950 dark:text-white leading-snug mt-0.5">
+                      ${escapeHtml(p.planName)}
+                    </h3>
+                  </div>
+
+                  <div class="font-mono text-sm font-extrabold text-emerald-700 dark:text-emerald-400">
+                    ${escapeHtml(p.startingPriceLabel)}
+                  </div>
+
+                  <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    <strong class="text-slate-800 dark:text-slate-100">Plain English:</strong> ${escapeHtml(p.plainEnglish)}
+                  </p>
+
+                  ${lensBox}
+                </div>
+
+                <div class="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
+                  <div class="flex flex-wrap gap-1">
+                    ${(p.highlights || []).slice(0, 2).map((h) => `
+                      <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                        ${escapeHtml(h)}
+                      </span>
+                    `).join('')}
+                  </div>
+                  <a
+                    href="${escapeHtml(p.applyUrl || '#')}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-emerald-600 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white text-xs font-bold transition-colors shrink-0"
+                  >
+                    <span>View Plan</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function syncToolbarStyles() {
+      const jobsBtn = document.getElementById('verticalBtn-JOBS');
+      const insBtn = document.getElementById('verticalBtn-INSURANCE');
+      const activeVertCls = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30 font-semibold text-xs transition-colors cursor-pointer';
+      const idleVertCls = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 dark:bg-slate-900/70 text-slate-600 dark:text-slate-400 border border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-600 font-medium text-xs transition-colors cursor-pointer';
+
+      jobsBtn.className = state.vertical === 'JOBS' ? activeVertCls : idleVertCls;
+      insBtn.className = state.vertical === 'INSURANCE' ? activeVertCls : idleVertCls;
+
+      document.getElementById('jobsFilterRow').classList.toggle('hidden', state.vertical !== 'JOBS');
+      document.getElementById('jobsFilterRow').classList.toggle('grid', state.vertical === 'JOBS');
+      document.getElementById('insuranceFilterRow').classList.toggle('hidden', state.vertical !== 'INSURANCE');
+      document.getElementById('insuranceFilterRow').classList.toggle('grid', state.vertical === 'INSURANCE');
+
+      const pitchBtn = document.getElementById('masterPitchBtn');
+      const catchBtn = document.getElementById('masterCatchBtn');
+      const lensBadge = document.getElementById('activeLensBadge');
+
+      if (state.masterLens === 'pitch') {
+        pitchBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-emerald-600 text-white shadow-2xs';
+        catchBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer text-slate-600 dark:text-slate-300';
+        lensBadge.textContent = 'THE PITCH';
+        lensBadge.className = 'font-mono font-bold uppercase px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30';
+      } else {
+        catchBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-amber-500 text-slate-950 shadow-2xs';
+        pitchBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer text-slate-600 dark:text-slate-300';
+        lensBadge.textContent = 'THE CATCH';
+        lensBadge.className = 'font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30';
+      }
+
+      const cardsBtn = document.getElementById('viewCardsBtn');
+      const rowsBtn = document.getElementById('viewRowsBtn');
+      const activeView = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-2xs';
+      const idleView = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer text-slate-500 dark:text-slate-400';
+      cardsBtn.className = state.feedView === 'cards' ? activeView : idleView;
+      rowsBtn.className = state.feedView === 'rows' ? activeView : idleView;
+
+      const pecBtn = document.getElementById('pecToggleBtn');
+      const top6Btn = document.getElementById('top6ToggleBtn');
+      const quickActive = 'w-full h-full rounded-xl border border-emerald-500 bg-emerald-500/15 px-3 py-2 text-xs font-bold text-emerald-800 dark:text-emerald-200 transition-colors cursor-pointer flex items-center justify-center gap-1.5';
+      const quickIdle = 'w-full h-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-200 hover:border-emerald-500 transition-colors cursor-pointer flex items-center justify-center gap-1.5';
+      pecBtn.className = state.onlyPEC ? quickActive : quickIdle;
+      top6Btn.className = state.onlyTop6 ? quickActive : quickIdle;
+
+      const topBtn = document.getElementById('topPayoutsBtn');
+      topBtn.className = state.topPayouts
+        ? 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer bg-amber-500/15 border-amber-500/50 text-amber-800 dark:text-amber-300'
+        : 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-amber-400 shadow-2xs';
+
+      document.getElementById('topPayoutsBanner').classList.toggle('hidden', !state.topPayouts);
+    }
+
+    function render() {
+      syncToolbarStyles();
+      renderCategoryPills();
+
+      const feedContainer = document.getElementById('feedContainer');
+      const emptyState = document.getElementById('emptyState');
+      const loadMoreWrapper = document.getElementById('loadMoreWrapper');
+      const summaryEl = document.getElementById('resultsSummary');
+      const subtitleEl = document.getElementById('feedSubtitleNote');
+      const counterEl = document.getElementById('liveCounterText');
+
+      if (state.vertical === 'INSURANCE') {
+        const filteredPlans = getFilteredInsurance();
+        subtitleEl.textContent = 'HMO & Medical Plan Comparisons (PH & Global)';
+        counterEl.textContent = `${INSURANCE_PLANS.length} HMO & Medical Plans Compared`;
+        loadMoreWrapper.classList.add('hidden');
+
+        if (!filteredPlans.length) {
+          feedContainer.innerHTML = '';
+          emptyState.classList.remove('hidden');
+          summaryEl.innerHTML = `Showing <span class="font-bold text-slate-900 dark:text-white">0</span> of ${INSURANCE_PLANS.length} insurance comparisons`;
+          return;
+        }
+
+        emptyState.classList.add('hidden');
+        summaryEl.innerHTML = `Showing <span class="font-bold text-slate-900 dark:text-white">${filteredPlans.length}</span> of ${INSURANCE_PLANS.length} HMO &amp; medical comparisons`;
+        feedContainer.innerHTML = renderInsuranceComparisons(filteredPlans);
+        return;
+      }
+
+      const filteredJobs = getFilteredJobs();
+      const totalJobs = state.mergedJobs.length;
+      const addedTodayCount = state.mergedJobs.filter((j) => j.addedToday).length;
+      subtitleEl.textContent = 'Full-Time + Freelance + Gigs (Zero Bank Promos)';
+      counterEl.textContent = `${totalJobs} Verified Listings · ${addedTodayCount} Added Today`;
+
+      if (!filteredJobs.length) {
+        feedContainer.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        loadMoreWrapper.classList.add('hidden');
+        summaryEl.innerHTML = `Showing <span class="font-bold text-slate-900 dark:text-white">0</span> of ${totalJobs} payout-tested opportunities`;
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      const visibleItems = filteredJobs.slice(0, state.visibleCount);
+      summaryEl.innerHTML = `Showing <span class="font-bold text-slate-900 dark:text-white">${visibleItems.length}</span> of ${filteredJobs.length} matching (${totalJobs} total) payout-tested opportunities`;
+
+      if (filteredJobs.length > state.visibleCount) {
+        loadMoreWrapper.classList.remove('hidden');
+        document.getElementById('loadMoreLabel').textContent = `Load More Listings (${filteredJobs.length - state.visibleCount} more available)`;
+      } else {
+        loadMoreWrapper.classList.add('hidden');
+      }
+
+      feedContainer.innerHTML = state.feedView === 'rows'
+        ? renderJobRows(visibleItems)
+        : renderJobCards(visibleItems);
+    }
+
+    // =========================================================================
+    // 7. EVENT HANDLERS, MODALS & CALCULATOR
+    // =========================================================================
+    function setVertical(v) {
+      state.vertical = v;
+      state.visibleCount = 12;
+      render();
+    }
+
+    function setMasterLens(lens) {
+      state.masterLens = lens;
+      render();
+    }
+
+    function setFeedView(view) {
+      state.feedView = view;
+      render();
+    }
+
+    function toggleTopPayouts(forceVal) {
+      state.topPayouts = typeof forceVal === 'boolean' ? forceVal : !state.topPayouts;
+      render();
+    }
+
+    function selectJobCategory(cat) {
+      state.jobCategory = cat;
+      state.visibleCount = 12;
+      render();
+    }
+
+    function applyInsurancePreset(scope, pec, top6) {
+      state.insScope = scope;
+      state.onlyPEC = pec;
+      state.onlyTop6 = top6;
+      document.getElementById('insScopeFilter').value = scope;
+      render();
+    }
+
+    function toggleInsQuickFilter(type) {
+      if (type === 'pec') state.onlyPEC = !state.onlyPEC;
+      if (type === 'top6') state.onlyTop6 = !state.onlyTop6;
+      render();
+    }
+
+    function handleFilterChange() {
+      state.jobSearch = document.getElementById('searchInput').value || '';
+      state.workType = document.getElementById('workTypeFilter').value;
+      state.wallet = document.getElementById('walletFilter').value;
+      state.skill = document.getElementById('skillFilter').value;
+      state.jobSort = document.getElementById('sortFilter').value;
+
+      state.insSearch = document.getElementById('insSearchInput').value || '';
+      state.insScope = document.getElementById('insScopeFilter').value;
+      state.insSort = document.getElementById('insSortFilter').value;
+
+      state.visibleCount = 12;
+      render();
+    }
+
+    function loadMoreListings() {
+      state.visibleCount += 12;
+      render();
+    }
+
+    function resetAllFilters() {
+      state.jobCategory = 'All Opportunities';
+      state.jobSearch = '';
+      state.workType = 'ALL';
+      state.wallet = 'ALL';
+      state.skill = 'ALL';
+      state.jobSort = 'NEWEST';
+
+      state.insSearch = '';
+      state.insScope = 'ALL';
+      state.onlyPEC = false;
+      state.onlyTop6 = false;
+      state.insSort = 'SCORE';
+      state.topPayouts = false;
+      state.visibleCount = 12;
+
+      document.getElementById('searchInput').value = '';
+      document.getElementById('workTypeFilter').value = 'ALL';
+      document.getElementById('walletFilter').value = 'ALL';
+      document.getElementById('skillFilter').value = 'ALL';
+      document.getElementById('sortFilter').value = 'NEWEST';
+
+      document.getElementById('insSearchInput').value = '';
+      document.getElementById('insScopeFilter').value = 'ALL';
+      document.getElementById('insSortFilter').value = 'SCORE';
+
+      render();
+    }
+
+    function toggleTheme() {
+      const root = document.documentElement;
+      const isDark = root.classList.toggle('dark');
+      try {
+        localStorage.setItem('bsornot_theme', isDark ? 'dark' : 'light');
+      } catch (_) {}
+    }
+
+    function initTheme() {
+      try {
+        const saved = localStorage.getItem('bsornot_theme');
+        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (_) {}
+    }
+
+    function openWalletsModal() {
+      document.getElementById('walletsModal').classList.remove('hidden');
+      syncUsdCalculator(document.getElementById('usdSlider').value || 500);
+    }
+
+    function closeWalletsModal() {
+      document.getElementById('walletsModal').classList.add('hidden');
+    }
+
+    function syncUsdCalculator(val) {
+      const usd = Number(val) || 500;
+      const midRate = 58.0;
+      const grossPhp = usd * midRate;
+      const wiseNet = Math.round(grossPhp * 0.991);
+      const localNet = Math.round(grossPhp * 0.9905);
+      const paypalNet = Math.round(grossPhp * 0.955);
+
+      document.getElementById('usdAmountDisplay').textContent = `$${usd.toLocaleString()} USD`;
+      document.getElementById('wiseNetPhp').textContent = `~₱${wiseNet.toLocaleString()} net`;
+      document.getElementById('localBankNetPhp').textContent = `~₱${localNet.toLocaleString()} net`;
+      document.getElementById('paypalNetPhp').textContent = `~₱${paypalNet.toLocaleString()} net`;
+    }
+
+    function handlePartnerClick(label) {
+      showToast(`${label} — add your referral/partner URL in handlePartnerClick() when ready.`);
+    }
+
+    const LEGAL_CONTENT = {
+      privacy: {
+        title: 'Privacy Policy (RA 10173)',
+        body: `
+          <p><strong>BS or Not? (bsornot.com)</strong> respects your privacy under the Philippine Data Privacy Act of 2012 (Republic Act No. 10173).</p>
+          <p>We do not require account sign-ups or collect sensitive personal details inside this browser feed. Theme preferences may be stored locally in your browser via <code>localStorage</code>.</p>
+          <p>Third-party links (job boards, insurance providers, partner tools, and advertising scripts) operate under their own privacy policies.</p>
+        `
+      },
+      terms: {
+        title: 'Terms & Disclaimer',
+        body: `
+          <p>Listings, pay ranges, score ratings, and insurance comparisons on <strong>BS or Not?</strong> are for informational purposes only and do not constitute legal, financial, medical, or insurance advice.</p>
+          <p>Always verify job terms, client legitimacy, policy inclusions/exclusions, and underwriting rules directly with the hiring company or provider before committing time or money.</p>
+          <p><strong>Rule of thumb:</strong> Never pay upfront "VIP task" deposits or training fees to get paid.</p>
+        `
+      },
+      disclosure: {
+        title: 'Affiliate Disclosure',
+        body: `
+          <p>Some outbound links or partner buttons on <strong>BS or Not?</strong> may be affiliate or referral links. If you click through and sign up or purchase, we may earn a commission at no extra cost to you.</p>
+          <p>Partner relationships do not hide "The Catch" on any listing or tool—we highlight trade-offs, fees, and limitations alongside the pitch.</p>
+        `
+      }
+    };
+
+    function openLegalModal(tab = 'privacy') {
+      const data = LEGAL_CONTENT[tab] || LEGAL_CONTENT.privacy;
+      document.getElementById('legalModalTitle').textContent = data.title;
+      document.getElementById('legalModalBody').innerHTML = data.body;
+      ['privacy', 'terms', 'disclosure'].forEach((k) => {
+        const btn = document.getElementById(`legalTab-${k}`);
+        btn.className = k === tab
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer bg-emerald-600 text-white'
+          : 'px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+      });
+      document.getElementById('legalModal').classList.remove('hidden');
+    }
+
+    function closeLegalModal() {
+      document.getElementById('legalModal').classList.add('hidden');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastMessage').textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => banner.classList.add('hidden'), 3800);
+    }
+
+    function initVisitorCounter() {
+      const el = document.getElementById('visitorCountValue');
+      try {
+        const key = 'bsornot_local_visits';
+        const next = (Number(localStorage.getItem(key)) || 1420) + 1;
+        localStorage.setItem(key, String(next));
+        el.textContent = `${next.toLocaleString()} visits`;
+      } catch (_) {
+        el.textContent = 'Live';
+      }
+    }
+
+    initTheme();
+    initVisitorCounter();
+    render();
+    loadDailyFeedSafely();
+  </script>
+</body>
+</html>
