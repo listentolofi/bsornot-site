@@ -20,6 +20,7 @@ Uses Google Gemini API (GEMINI_API_KEY) to:
 import hashlib
 import json
 import os
+import random
 import re
 import time
 import urllib.error
@@ -454,6 +455,7 @@ def main():
 
     candidates = parse_sources()
     fresh_candidates = [c for c in candidates if c["id"] not in existing_ids]
+    random.shuffle(fresh_candidates)
     print(f"[INFO] Found {len(candidates)} PH-compatible candidates ({len(fresh_candidates)} new).")
 
     base_order = max([int(i.get("addedOrder", 35)) for i in existing_items] + [35]) + 1
