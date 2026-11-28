@@ -2,7 +2,7 @@
 BS or Not? (bsornot.com) — Automated Legal Opportunity & Consulting Harvester
 =============================================================================
 Pulls strictly from legal public RSS feeds and open ATS JSON endpoints
-(Remotive, We Work Remotely, Himalayas APAC, Working Nomads) — zero scraping
+(Remotive, We Work Remotely, Himalayas APAC, Jobicy) — zero scraping
 behind login walls or paywalled job boards.
 
 Tuned to capture:
@@ -14,7 +14,7 @@ Uses Google Gemini API (GEMINI_API_KEY) to:
 1. Enforce strict Philippine/APAC residency eligibility (rejects US/EU-only roles).
 2. Convert foreign currencies (USD/AUD/SGD/EUR) into realistic PHP rates.
 3. Generate original "What's the gig?" + "The Pitch vs. The Catch" summaries.
-4. Output clean JSON into `daily_feed.json` for automatic Cloudflare Pages updates.
+4. Output clean JSON into `daily_feed.json` for automatic live updates.
 """
 
 import hashlib
@@ -55,11 +55,6 @@ PUBLIC_SOURCES = [
         "name": "We Work Remotely — All Other Remote",
         "type": "rss",
         "url": "https://weworkremotely.com/categories/all-other-remote-jobs.rss",
-    },
-    {
-        "name": "Working Nomads — Management & Consulting",
-        "type": "rss",
-        "url": "https://www.workingnomads.com/jobs?category=management&format=rss",
     },
     {
         "name": "Himalayas — Remote APAC & Global Jobs",
@@ -185,7 +180,6 @@ def is_ph_compatible(title: str, location: str, description: str) -> bool:
     if any(blocked in haystack for blocked in GEO_BLOCKLIST):
         return False
 
-    # Check if location explicitly welcomes global/APAC/PH or matches priority roles
     loc_lower = (location or "").lower()
     good_loc = any(
         k in loc_lower
@@ -315,7 +309,7 @@ def enrich_with_gemini(candidate: dict, api_key: str, order_num: int) -> dict | 
     """
     endpoint = (
         "https://generativelanguage.googleapis.com/v1beta/models/"
-        f"gemini-2.5-flash:generateContent?key={api_key}"
+        f"gemini-flash-latest:generateContent?key={api_key}"
     )
 
     prompt = f"""
@@ -428,7 +422,6 @@ def main():
     existing_items = load_existing_feed()
     existing_ids = {item.get("id") for item in existing_items if item.get("id")}
 
-    # Update `addedToday` flags based on PHT calendar date
     for item in existing_items:
         item["addedToday"] = item.get("scrapedDatePHT") == today_str
 
@@ -460,7 +453,7 @@ def main():
             enriched["scrapedDatePHT"] = today_str
             newly_added.append(enriched)
             print(f"[ADDED] {enriched['title']}")
-        time.sleep(1.2)
+        time.sleep(1.5)
 
     combined = (newly_added + existing_items)[:MAX_ITEMS_TO_KEEP]
 
