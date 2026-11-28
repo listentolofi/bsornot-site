@@ -68,6 +68,43 @@
       border: 2px solid #090d16;
       box-shadow: 0 2px 6px rgba(16, 185, 129, 0.45);
     }
+    /* Hover + Mobile Tap Tooltip for PEC, MBL, and APE */
+    .jargon-tip {
+      position: relative;
+      border-bottom: 1.5px dotted currentColor;
+      cursor: help;
+      font-weight: 700;
+    }
+    .jargon-tip::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: max-content;
+      max-width: 240px;
+      white-space: normal;
+      text-align: left;
+      background: #090d16;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.4;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s ease;
+      z-index: 60;
+    }
+    .jargon-tip:hover::after,
+    .jargon-tip:focus::after,
+    .jargon-tip:focus-visible::after {
+      opacity: 1;
+    }
   </style>
 </head>
 <body class="bg-[#faf9f6] text-slate-800 dark:bg-[#0b101b] dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-emerald-500/20 selection:text-emerald-900 dark:selection:text-emerald-200">
@@ -79,18 +116,19 @@
         <span class="text-[11px] font-medium text-slate-400 dark:text-slate-500 mr-1 hidden sm:inline">
           Explore:
         </span>
-        <!-- Phase 1 Active Vertical -->
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30 font-semibold text-xs">
+        <!-- Active Vertical 1: Jobs and Gigs -->
+        <button id="verticalBtn-JOBS" type="button" onclick="setVertical('JOBS')" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30 font-semibold text-xs transition-colors cursor-pointer">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-          Jobs and Gigs
-        </span>
-        <!-- Phase 2-4 Future Verticals -->
-        <button type="button" onclick="showToast('Phase 2 Vertical: Credit Cards & Loans Pitch-vs-Catch tracker launching Q1 2027.')" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 dark:bg-slate-900/70 text-slate-600 dark:text-slate-400 border border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-600 font-medium text-xs transition-colors cursor-pointer">
-          <span>Cards & Loans</span>
-          <span class="px-1.5 py-0.2 rounded-full text-[10px] font-medium bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Soon</span>
+          <span>Jobs and Gigs</span>
         </button>
-        <button type="button" onclick="showToast('Phase 3 Vertical: Comprehensive Car & Travel Insurance claims tracker coming soon.')" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 dark:bg-slate-900/70 text-slate-600 dark:text-slate-400 border border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-600 font-medium text-xs transition-colors cursor-pointer">
-          <span>Insurance</span>
+        <!-- Active Vertical 2: Insurance & HMOs -->
+        <button id="verticalBtn-INSURANCE" type="button" onclick="setVertical('INSURANCE')" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 dark:bg-slate-900/70 text-slate-600 dark:text-slate-400 border border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-600 font-medium text-xs transition-colors cursor-pointer">
+          <span>🛡️ Insurance &amp; HMOs</span>
+          <span class="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">NEW</span>
+        </button>
+        <!-- Future Verticals -->
+        <button type="button" onclick="showToast('Phase 2 Vertical: Credit Cards & Loans Pitch-vs-Catch tracker launching Q1 2027.')" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 dark:bg-slate-900/70 text-slate-600 dark:text-slate-400 border border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-600 font-medium text-xs transition-colors cursor-pointer">
+          <span>Cards &amp; Loans</span>
           <span class="px-1.5 py-0.2 rounded-full text-[10px] font-medium bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Soon</span>
         </button>
         <button type="button" onclick="showToast('Phase 4 Vertical: Auto Dealership Low-DP vs. Bank P.O. calculator coming soon.')" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 dark:bg-slate-900/70 text-slate-600 dark:text-slate-400 border border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-600 font-medium text-xs transition-colors cursor-pointer">
@@ -162,7 +200,7 @@
             class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-amber-400 shadow-2xs"
           >
             <span>🔥</span>
-            <span>Top Payouts</span>
+            <span id="topPayoutsBtnLabel">Top Payouts</span>
           </button>
 
           <!-- Master Lens Switch: THE PITCH vs THE CATCH -->
@@ -221,10 +259,10 @@
       <div class="flex items-start sm:items-center gap-3">
         <span class="text-2xl">🔥</span>
         <div>
-          <h2 class="text-sm sm:text-base font-extrabold text-slate-950 dark:text-white">
+          <h2 id="topPayoutsBannerTitle" class="text-sm sm:text-base font-extrabold text-slate-950 dark:text-white">
             Today's Top Payouts Leaderboard — Ranked by BS-Meter Score &amp; Net PHP Yield
           </h2>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+          <p id="topPayoutsBannerSub" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
             Showing pure work &amp; gig opportunities with active Philippine cashout rails, ordered #1 to highest catch.
           </p>
         </div>
@@ -244,7 +282,7 @@
     <!-- Single Horizontal High-Volume Filter & Density Bar -->
     <section aria-label="Opportunity Filters" class="mb-5 bg-white dark:bg-[#0f1624] border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 shadow-sm space-y-3">
       
-      <!-- Row 1: Pure Work Category Pills + Feed Density Toggle -->
+      <!-- Row 1: Category Pills + Feed Density Toggle -->
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div id="categoryPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
           <!-- Populated dynamically -->
@@ -282,8 +320,8 @@
         </div>
       </div>
 
-      <!-- Row 2: Search Input + Work Type + Wallet + Skill + Sort Controls -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 pt-2 border-t border-slate-100 dark:border-slate-800/80">
+      <!-- Row 2A: JOBS & GIGS Filter Controls -->
+      <div id="jobsFilterRow" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 pt-2 border-t border-slate-100 dark:border-slate-800/80">
         <!-- Search Input -->
         <div class="relative sm:col-span-2 lg:col-span-4">
           <label for="searchInput" class="sr-only">Search roles, platforms, or keywords</label>
@@ -373,6 +411,82 @@
         </div>
       </div>
 
+      <!-- Row 2B: INSURANCE & HMO Filter Controls -->
+      <div id="insuranceFilterRow" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 pt-2 border-t border-slate-100 dark:border-slate-800/80">
+        <!-- Search Input -->
+        <div class="relative sm:col-span-2 lg:col-span-4">
+          <label for="insSearchInput" class="sr-only">Search HMOs, providers, or coverage</label>
+          <svg class="w-4 h-4 text-slate-400 pointer-events-none absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+          <input
+            id="insSearchInput"
+            type="text"
+            oninput="handleFilterChange()"
+            placeholder="Search MediCard, Maxicare, Pacific Cross, SafetyWing, ER..."
+            class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 pl-9 pr-3 py-2 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none"
+          />
+        </div>
+
+        <!-- Geographic Scope Filter -->
+        <div class="relative lg:col-span-2">
+          <label for="insScopeFilter" class="sr-only">Geographic Scope</label>
+          <select
+            id="insScopeFilter"
+            onchange="handleFilterChange()"
+            class="w-full appearance-none rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 pr-8 text-xs font-bold text-slate-800 dark:text-slate-200 focus:border-emerald-500 focus:outline-none cursor-pointer"
+          >
+            <option value="ALL">🌏 All Scopes (PH &amp; Global)</option>
+            <option value="PH">🇵🇭 Philippines Only</option>
+            <option value="GLOBAL">🌐 Global + PH Honored</option>
+          </select>
+          <svg class="w-4 h-4 text-slate-400 pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
+
+        <!-- Quick Toggle: Covers PEC -->
+        <div class="lg:col-span-2">
+          <button
+            id="pecToggleBtn"
+            type="button"
+            onclick="toggleInsQuickFilter('pec')"
+            class="w-full h-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-200 hover:border-emerald-500 transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+          >
+            <span>✅ Covers <span class="jargon-tip" tabindex="0" data-tip="Pre-Existing Condition: an illness or health issue you already had before your plan started.">PEC</span></span>
+          </button>
+        </div>
+
+        <!-- Quick Toggle: Top 6 Hospitals -->
+        <div class="lg:col-span-2">
+          <button
+            id="top6ToggleBtn"
+            type="button"
+            onclick="toggleInsQuickFilter('top6')"
+            class="w-full h-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-200 hover:border-emerald-500 transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+          >
+            <span>🏥 Top 6 Hospitals</span>
+          </button>
+        </div>
+
+        <!-- Insurance Sort -->
+        <div class="relative sm:col-span-2 lg:col-span-2">
+          <label for="insSortFilter" class="sr-only">Sort Insurance Plans</label>
+          <select
+            id="insSortFilter"
+            onchange="handleFilterChange()"
+            class="w-full appearance-none rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 pr-8 text-xs font-bold text-slate-800 dark:text-slate-200 focus:border-emerald-500 focus:outline-none cursor-pointer"
+          >
+            <option value="SCORE">🏆 Sort: Highest % Legit</option>
+            <option value="PRICE_LOW">💸 Sort: Lowest Starting Price</option>
+            <option value="NEWEST">🕒 Sort: Recently Reviewed</option>
+          </select>
+          <svg class="w-4 h-4 text-slate-400 pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
+      </div>
+
     </section>
 
     <!-- Status Strip: Result Count + Active Master Lens Indicator -->
@@ -381,7 +495,7 @@
         Showing <span class="font-bold text-slate-900 dark:text-white">12</span> of 30 payout-tested opportunities
       </p>
       <div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
-        <span class="hidden sm:inline">Full-Time + Freelance + Gigs (Zero Bank Promos)</span>
+        <span id="feedSubtitleNote" class="hidden sm:inline">Full-Time + Freelance + Gigs (Zero Bank Promos)</span>
         <div class="flex items-center gap-1.5">
           <span>Active lens:</span>
           <span id="activeLensBadge" class="font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30">
@@ -413,10 +527,10 @@
 
     <!-- Empty State -->
     <div id="emptyState" class="hidden rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-white/60 dark:bg-slate-900/50 p-10 text-center my-6">
-      <div class="text-3xl mb-2">🔍</div>
-      <h3 class="text-base font-bold text-slate-900 dark:text-white">No work listings match those filters</h3>
-      <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-md mx-auto">
-        Try clearing your search term or switching back to "All Wallets" and "All Levels".
+      <div id="emptyStateIcon" class="text-3xl mb-2">🔍</div>
+      <h3 id="emptyStateTitle" class="text-base font-bold text-slate-900 dark:text-white">No listings match those filters</h3>
+      <p id="emptyStateDesc" class="text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-md mx-auto">
+        Try clearing your search term or resetting your filters.
       </p>
       <button
         type="button"
@@ -650,7 +764,7 @@
             onclick="closeWalletsModal()"
             class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-slate-800 text-white font-bold text-xs shrink-0 cursor-pointer"
           >
-            Back to Job Feed
+            Back to Feed
           </button>
         </div>
 
@@ -741,729 +855,4 @@
         hourlyEquiv: 890,
         title: 'Tagalog & English AI Response Evaluator / RLHF Trainer (Outlier AI)',
         wallets: ['PayPal', 'Wise'],
-        plainEnglish: 'Grade and rewrite AI chatbot answers in natural Tagalog, Taglish, and English to improve local accuracy. Flexible self-paced task queue with weekly Tuesday payouts.',
-        pitch: 'Earn $12–$19/hr (₱680–₱1,100/hr) working whenever you want with zero voice calls or fixed schedules.',
-        catch: 'Task queues fluctuate ("EQ / Empty Queue" weeks happen between client batches), and unpaid qualification assessments take 60–90 minutes.',
-        payoutRail: 'Weekly Tuesday payout via PayPal or Wise → GCash / PH Bank',
-        requirements: 'Native Tagalog + strong English grammar, desktop/laptop with Chrome, pass onboarding assessment.',
-        directCareers: true,
-        sourceLabel: 'Direct AI Contributor Portal (Outlier AI PH)',
-        sourceUrl: 'https://app.outlier.ai/opportunities?location=Philippines'
-      },
-      {
-        id: 'usertesting-website-feedback',
-        addedOrder: 4,
-        addedToday: true,
-        workType: 'Quick Gigs & Bounties',
-        workSetup: '100% Remote',
-        category: 'Paid User Testing',
-        skill: 'No Experience',
-        score: 92,
-        rate: '₱580 per 15-min test ($10)',
-        hourlyEquiv: 1160,
-        title: 'Paid Website & Mobile App Usability Tester (UserTesting.com)',
-        wallets: ['PayPal'],
-        plainEnglish: 'Record your screen and speak your thoughts aloud for 15–20 minutes while testing prototype apps and websites. Each approved test pays a flat $10 (~₱580) exactly 14 days later.',
-        pitch: 'Flat $10 (~₱580) per 15-minute test (or $30–$60 for live 30-min Zoom interviews) with zero fees to join.',
-        catch: 'You get screened out of ~80% of demographic screeners, and fewer tests target PH IP addresses compared to US/UK profiles.',
-        payoutRail: 'Exact 14-day rolling payout via PayPal → GCash (watch PayPal FX spread)',
-        requirements: 'Quiet room, clear spoken English microphone, Windows/Mac PC or iOS/Android phone.',
-        directCareers: true,
-        sourceLabel: 'Direct Tester Sign-Up Page (UserTesting)',
-        sourceUrl: 'https://www.usertesting.com/get-paid-to-test'
-      },
-      {
-        id: 'dataannotation-bilingual-coding',
-        addedOrder: 3,
-        addedToday: false,
-        workType: 'Part-Time & Freelance',
-        workSetup: '100% Remote',
-        category: 'AI Training & Micro-Tasks',
-        skill: 'Skilled / Portfolio',
-        score: 89,
-        rate: '₱1,160–₱2,320/hr ($20–$40)',
-        hourlyEquiv: 1740,
-        title: 'Bilingual & Coding AI Model Trainer (DataAnnotation.tech)',
-        wallets: ['PayPal'],
-        plainEnglish: 'Write complex prompts, fact-check multi-step reasoning, and debug Python/JS code outputs for frontier AI labs with instant PayPal cashouts every 3 days.',
-        pitch: '$20/hr base for generalist/bilingual tasks and $40/hr for Python/SQL coding tasks with zero interviews — pass the starter test and start earning.',
-        catch: 'Brutal ~15% pass rate on the initial 2-hour unpaid starter assessment, and accounts can be shadow-paused without feedback if quality drops.',
-        payoutRail: 'Every 3 days via PayPal → GCash / PH Bank',
-        requirements: 'Strong analytical writing or Python/JS skills, clean IP (no VPN allowed).',
-        directCareers: true,
-        sourceLabel: 'Direct AI Assessment Portal (DataAnnotation)',
-        sourceUrl: 'https://www.dataannotation.tech'
-      },
-      {
-        id: 'tiktok-shop-ph-affiliate',
-        addedOrder: 2,
-        addedToday: false,
-        workType: 'Quick Gigs & Bounties',
-        workSetup: '100% Remote',
-        category: 'Affiliate & UGC Bounties',
-        skill: 'No Experience',
-        score: 82,
-        rate: '8%–18% commission + free samples',
-        hourlyEquiv: 400,
-        title: 'TikTok Shop Philippines Creator Affiliate & Free Sample Program',
-        wallets: ['GCash', 'Maya', 'Local Bank'],
-        plainEnglish: 'Tag verified Shopee/TikTok Shop products in short demo videos and earn 8%–18% commission on every buyer checkout. Zero upfront capital required.',
-        pitch: 'Zero inventory or capital needed — request free product samples from local brands and cash out commissions straight to GCash.',
-        catch: 'Requires 600+ followers (or linked Seller Center workaround) and strict video originality rules to avoid "unoriginal content" commission freezes.',
-        payoutRail: 'Direct TikTok Creator Wallet → GCash, Maya, or BPI/BDO',
-        requirements: 'Active TikTok PH account, valid government ID + TIN for BIR tax withholding.',
-        directCareers: true,
-        sourceLabel: 'Official TikTok Shop Creator Center PH',
-        sourceUrl: 'https://seller-ph.tiktok.com'
-      },
-      {
-        id: 'telegram-vip-task-trap',
-        addedOrder: 1,
-        addedToday: false,
-        workType: 'Quick Gigs & Bounties',
-        workSetup: '100% Remote',
-        category: 'AI Training & Micro-Tasks',
-        skill: 'No Experience',
-        score: 18,
-        rate: '🚨 SCAM TRAP (Lose ₱5k–₱50k)',
-        hourlyEquiv: 0,
-        title: '[SCAM ALERT] Viber / Telegram "Like YouTube Videos & Merchant Prepaid Task" Groups',
-        wallets: ['GCash', 'Maya'],
-        plainEnglish: 'Scammers send ₱150–₱300 via GCash for liking 3 YouTube videos to earn your trust, then demand ₱3,000 to ₱50,000+ "merchant upgrade deposits" before locking your account.',
-        pitch: '"Earn ₱3,000–₱8,000 daily from your phone just by liking YouTube/TikTok videos and completing merchant orders!"',
-        catch: '100% advance-fee task scam. Once you send your own GCash/Maya money to unlock a "VIP combo order," they freeze your funds and demand triple the deposit.',
-        payoutRail: 'Bait ₱150 GCash payout → Total loss of user deposits',
-        requirements: 'AVOID COMPLETELY — Never send money to receive salary or unlock tasks.',
-        directCareers: true,
-        sourceLabel: 'BS or Not? Scam Receipt #041 (CICC Official Advisory)',
-        sourceUrl: 'https://www.cicc.gov.ph'
-      }
-    ];
-
-    // =========================================================================
-    // 2. APPLICATION STATE & INITIALIZATION
-    // =========================================================================
-    const STORAGE_KEY_THEME = 'bsornot_theme_v1';
-    const PAGE_SIZE = 8;
-
-    let appState = {
-      opportunities: [...BASE_OPPORTUNITIES],
-      activeCategory: 'ALL',
-      masterLens: 'catch', // 'pitch' or 'catch'
-      feedView: 'cards',   // 'cards' or 'rows'
-      topPayoutsOnly: false,
-      visibleLimit: PAGE_SIZE
-    };
-
-    const CATEGORIES = [
-      { id: 'ALL', label: 'All Work & Gigs', icon: '✨' },
-      { id: 'Remote Jobs & VA', label: 'Remote Jobs & VA', icon: '💻' },
-      { id: 'AI Training & Micro-Tasks', label: 'AI Training', icon: '🤖' },
-      { id: 'Paid User Testing', label: 'User Testing', icon: '🎙️' },
-      { id: 'Affiliate & UGC Bounties', label: 'Affiliate & UGC', icon: '🎬' }
-    ];
-
-    function initTheme() {
-      const savedTheme = localStorage.getItem(STORAGE_KEY_THEME);
-      const htmlEl = document.documentElement;
-      if (savedTheme === 'light') {
-        htmlEl.classList.remove('dark');
-      } else {
-        htmlEl.classList.add('dark');
-      }
-    }
-
-    function toggleTheme() {
-      const htmlEl = document.documentElement;
-      const isDark = htmlEl.classList.toggle('dark');
-      localStorage.setItem(STORAGE_KEY_THEME, isDark ? 'dark' : 'light');
-    }
-
-    async function loadLiveDailyFeed() {
-      const feedUrls = [
-        `https://raw.githubusercontent.com/listentolofi/bsornot-site/main/daily_feed.json?t=${Date.now()}`,
-        `./daily_feed.json?t=${Date.now()}`
-      ];
-
-      for (const feedUrl of feedUrls) {
-        try {
-          const res = await fetch(feedUrl, { cache: 'no-store' });
-          if (!res.ok) continue;
-          const data = await res.json();
-          const remoteList = Array.isArray(data) ? data : (Array.isArray(data.listings) ? data.listings : []);
-          if (remoteList.length > 0) {
-            const existingIds = new Set(appState.opportunities.map(o => o.id));
-            const freshItems = remoteList.filter(item => item && item.id && !existingIds.has(item.id));
-            if (freshItems.length > 0) {
-              appState.opportunities = [...freshItems, ...appState.opportunities];
-              updateLiveCounterBadge();
-              renderCategoryPills();
-              renderFeed();
-            }
-            return;
-          }
-        } catch (err) {
-          // Try next fallback URL
-        }
-      }
-    }
-
-    function updateLiveCounterBadge() {
-      const total = appState.opportunities.length;
-      const todayCount = appState.opportunities.filter(o => o.addedToday).length;
-      const badge = document.getElementById('liveCounterBadge');
-      if (badge) {
-        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>${total} Verified Listings · ${todayCount} Added Today</span>`;
-      }
-    }
-
-    // =========================================================================
-    // 3. 4-TIER BS-METER GAUGE HELPER (EXACT USER SPECIFICATION)
-    // =========================================================================
-    function getBsMeterBadge(score) {
-      if (score >= 90) {
-        return {
-          text: `✅ ${score}% · No BS`,
-          classes: 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border-emerald-500/35'
-        };
-      }
-      if (score >= 75) {
-        return {
-          text: `👍 ${score}% · Minimal BS (Read the Catch)`,
-          classes: 'bg-sky-500/15 text-sky-800 dark:text-sky-300 border-sky-500/35'
-        };
-      }
-      if (score >= 55) {
-        return {
-          text: `⚠️ ${score}% · Kinda BS (Read the Catch)`,
-          classes: 'bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/35'
-        };
-      }
-      return {
-        text: `🚨 ${score}% · Pure BS (Avoid)`,
-        classes: 'bg-rose-500/15 text-rose-800 dark:text-rose-300 border-rose-500/40'
-      };
-    }
-
-    // =========================================================================
-    // 4. FILTERING, SORTING & UI CONTROLS
-    // =========================================================================
-    function setCategory(catId) {
-      appState.activeCategory = catId;
-      appState.visibleLimit = PAGE_SIZE;
-      renderCategoryPills();
-      renderFeed();
-    }
-
-    function renderCategoryPills() {
-      const container = document.getElementById('categoryPills');
-      if (!container) return;
-
-      container.innerHTML = CATEGORIES.map(cat => {
-        const count = cat.id === 'ALL'
-          ? appState.opportunities.length
-          : appState.opportunities.filter(o => o.category === cat.id).length;
-        const isActive = appState.activeCategory === cat.id;
-
-        const btnClass = isActive
-          ? 'bg-slate-900 text-white dark:bg-emerald-500 dark:text-slate-950 border-slate-900 dark:border-emerald-500 font-extrabold shadow-xs'
-          : 'bg-slate-100/80 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600 font-semibold';
-
-        return `
-          <button
-            type="button"
-            onclick="setCategory('${cat.id}')"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs border transition-all shrink-0 cursor-pointer ${btnClass}"
-          >
-            <span>${cat.icon}</span>
-            <span>${cat.label}</span>
-            <span class="px-1.5 py-0.2 rounded-full text-[10px] font-mono ${isActive ? 'bg-white/20 dark:bg-slate-950/20' : 'bg-slate-200/80 dark:bg-slate-800'}">${count}</span>
-          </button>
-        `;
-      }).join('');
-    }
-
-    function setMasterLens(lens) {
-      appState.masterLens = lens;
-      updateMasterLensUI();
-      renderFeed();
-    }
-
-    function updateMasterLensUI() {
-      const pitchBtn = document.getElementById('masterPitchBtn');
-      const catchBtn = document.getElementById('masterCatchBtn');
-      const badge = document.getElementById('activeLensBadge');
-
-      if (appState.masterLens === 'pitch') {
-        pitchBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all bg-emerald-500 text-slate-950 shadow-xs cursor-pointer';
-        catchBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer';
-        badge.textContent = 'THE PITCH';
-        badge.className = 'font-mono font-bold uppercase px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30';
-      } else {
-        catchBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all bg-amber-500 text-slate-950 shadow-xs cursor-pointer';
-        pitchBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer';
-        badge.textContent = 'THE CATCH';
-        badge.className = 'font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30';
-      }
-    }
-
-    function setFeedView(view) {
-      appState.feedView = view;
-      updateFeedViewUI();
-      renderFeed();
-    }
-
-    function updateFeedViewUI() {
-      const cardsBtn = document.getElementById('viewCardsBtn');
-      const rowsBtn = document.getElementById('viewRowsBtn');
-
-      if (appState.feedView === 'cards') {
-        cardsBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-2xs';
-        rowsBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
-      } else {
-        rowsBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-2xs';
-        cardsBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
-      }
-    }
-
-    function toggleTopPayouts(forceState) {
-      appState.topPayoutsOnly = typeof forceState === 'boolean' ? forceState : !appState.topPayoutsOnly;
-      const btn = document.getElementById('topPayoutsBtn');
-      const banner = document.getElementById('topPayoutsBanner');
-
-      if (appState.topPayoutsOnly) {
-        btn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold border transition-all cursor-pointer bg-amber-500 text-slate-950 border-amber-500 shadow-sm';
-        banner.classList.remove('hidden');
-        document.getElementById('sortFilter').value = 'SCORE';
-      } else {
-        btn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-amber-400 shadow-2xs';
-        banner.classList.add('hidden');
-      }
-      renderFeed();
-    }
-
-    function handleFilterChange() {
-      appState.visibleLimit = PAGE_SIZE;
-      renderFeed();
-    }
-
-    function resetAllFilters() {
-      appState.activeCategory = 'ALL';
-      appState.topPayoutsOnly = false;
-      appState.visibleLimit = PAGE_SIZE;
-      document.getElementById('searchInput').value = '';
-      document.getElementById('workTypeFilter').value = 'ALL';
-      document.getElementById('walletFilter').value = 'ALL';
-      document.getElementById('skillFilter').value = 'ALL';
-      document.getElementById('sortFilter').value = 'NEWEST';
-      document.getElementById('topPayoutsBanner').classList.add('hidden');
-      document.getElementById('topPayoutsBtn').className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-amber-400 shadow-2xs';
-      renderCategoryPills();
-      renderFeed();
-    }
-
-    function loadMoreListings() {
-      appState.visibleLimit += PAGE_SIZE;
-      renderFeed();
-    }
-
-    function getFilteredOpportunities() {
-      const searchQ = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
-      const workTypeVal = document.getElementById('workTypeFilter')?.value || 'ALL';
-      const walletVal = document.getElementById('walletFilter')?.value || 'ALL';
-      const skillVal = document.getElementById('skillFilter')?.value || 'ALL';
-      const sortVal = document.getElementById('sortFilter')?.value || 'NEWEST';
-
-      let list = appState.opportunities.filter(item => {
-        if (appState.activeCategory !== 'ALL' && item.category !== appState.activeCategory) return false;
-        if (workTypeVal !== 'ALL' && item.workType !== workTypeVal) return false;
-        if (walletVal !== 'ALL' && !(item.wallets || []).includes(walletVal)) return false;
-        if (skillVal !== 'ALL' && item.skill !== skillVal) return false;
-        if (appState.topPayoutsOnly && item.score < 75) return false;
-
-        if (searchQ) {
-          const blob = `${item.title} ${item.plainEnglish} ${item.pitch} ${item.catch} ${item.category} ${item.skill} ${(item.wallets || []).join(' ')}`.toLowerCase();
-          if (!blob.includes(searchQ)) return false;
-        }
-        return true;
-      });
-
-      list.sort((a, b) => {
-        if (a.sponsored && !b.sponsored && !appState.topPayoutsOnly) return -1;
-        if (!a.sponsored && b.sponsored && !appState.topPayoutsOnly) return 1;
-        if (sortVal === 'SCORE') return (b.score || 0) - (a.score || 0);
-        if (sortVal === 'RATE') return (b.hourlyEquiv || 0) - (a.hourlyEquiv || 0);
-        return (b.addedOrder || 0) - (a.addedOrder || 0);
-      });
-
-      return list;
-    }
-
-    // =========================================================================
-    // 5. FEED RENDERER (CARDS + COMPACT LIST WITH 4-TIER BS-METER GAUGE)
-    // =========================================================================
-    function renderFeed() {
-      const container = document.getElementById('feedContainer');
-      const emptyState = document.getElementById('emptyState');
-      const loadMoreWrapper = document.getElementById('loadMoreWrapper');
-      const loadMoreLabel = document.getElementById('loadMoreLabel');
-      const summaryEl = document.getElementById('resultsSummary');
-
-      const filtered = getFilteredOpportunities();
-      const totalFiltered = filtered.length;
-      const visibleItems = filtered.slice(0, appState.visibleLimit);
-
-      summaryEl.innerHTML = `Showing <span class="font-bold text-slate-900 dark:text-white">${visibleItems.length}</span> of ${totalFiltered} payout-tested opportunities`;
-
-      if (totalFiltered === 0) {
-        container.innerHTML = '';
-        emptyState.classList.remove('hidden');
-        loadMoreWrapper.classList.add('hidden');
-        return;
-      }
-
-      emptyState.classList.add('hidden');
-      const remaining = totalFiltered - visibleItems.length;
-      if (remaining > 0) {
-        loadMoreWrapper.classList.remove('hidden');
-        loadMoreLabel.textContent = `Load More Listings (${remaining} remaining)`;
-      } else {
-        loadMoreWrapper.classList.add('hidden');
-      }
-
-      if (appState.feedView === 'rows') {
-        container.className = 'space-y-2.5';
-        container.innerHTML = visibleItems.map((item, idx) => {
-          const gauge = getBsMeterBadge(item.score);
-          const activeLensText = appState.masterLens === 'pitch' ? item.pitch : item.catch;
-          const activeLensTag = appState.masterLens === 'pitch' ? 'THE PITCH:' : 'THE CATCH:';
-          const activeLensColor = appState.masterLens === 'pitch'
-            ? 'text-emerald-700 dark:text-emerald-400'
-            : 'text-amber-700 dark:text-amber-400';
-
-          return `
-            <article class="animate-card-in rounded-2xl border ${item.score < 55 ? 'border-rose-500/40 bg-rose-500/[0.03]' : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0f1624]'} p-4 shadow-2xs hover:border-slate-300 dark:hover:border-slate-700 transition-all">
-              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-                <div class="space-y-1.5 flex-1">
-                  <div class="flex flex-wrap items-center gap-2">
-                    ${appState.topPayoutsOnly ? `<span class="px-2 py-0.5 rounded-md font-mono text-[11px] font-extrabold bg-amber-500 text-slate-950">#${idx + 1}</span>` : ''}
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${gauge.classes}">
-                      ${gauge.text}
-                    </span>
-                    <span class="px-2 py-0.5 rounded-md font-mono text-xs font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white">
-                      ${item.rate}
-                    </span>
-                    <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                      ${item.workType} · ${item.skill}
-                    </span>
-                  </div>
-                  <h3 class="text-sm sm:text-base font-extrabold text-slate-950 dark:text-white">
-                    ${item.title}
-                  </h3>
-                  <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-                    <strong class="${activeLensColor}">${activeLensTag}</strong> ${activeLensText}
-                  </p>
-                </div>
-
-                <div class="flex items-center justify-between lg:justify-end gap-2.5 shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100 dark:border-slate-800">
-                  <div class="flex flex-wrap gap-1">
-                    ${(item.wallets || []).map(w => `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${w}</span>`).join('')}
-                  </div>
-                  <a
-                    href="${item.sourceUrl}"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold ${item.score < 55 ? 'bg-rose-600 hover:bg-rose-500 text-white' : 'bg-slate-900 hover:bg-slate-800 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-slate-950'} transition-colors"
-                  >
-                    <span>${item.score < 55 ? '🚨 Read scam warning' : '👉 Like it? Apply here'}</span>
-                    <span>↗</span>
-                  </a>
-                </div>
-              </div>
-            </article>
-          `;
-        }).join('');
-        return;
-      }
-
-      // Editorial 2-Column Card View
-      container.className = 'grid grid-cols-1 lg:grid-cols-2 gap-4';
-      container.innerHTML = visibleItems.map((item, idx) => {
-        const gauge = getBsMeterBadge(item.score);
-        const isScam = item.score < 55;
-        const cardBorder = item.sponsored
-          ? 'border-2 border-emerald-500/50 bg-white dark:bg-[#0f1624]'
-          : isScam
-            ? 'border-2 border-rose-500/45 bg-rose-500/[0.03] dark:bg-rose-950/15'
-            : 'border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#0f1624]';
-
-        const primaryBox = appState.masterLens === 'pitch'
-          ? {
-              label: '✨ THE PITCH (What They Advertise)',
-              text: item.pitch,
-              boxClass: 'bg-emerald-500/[0.07] dark:bg-emerald-950/25 border-emerald-500/30 text-slate-800 dark:text-slate-200',
-              titleClass: 'text-emerald-800 dark:text-emerald-300'
-            }
-          : {
-              label: '⚠️ THE CATCH (Hidden Fine Print & Realities)',
-              text: item.catch,
-              boxClass: isScam
-                ? 'bg-rose-500/10 border-rose-500/35 text-rose-950 dark:text-rose-200'
-                : 'bg-amber-500/[0.08] dark:bg-amber-950/25 border-amber-500/30 text-slate-800 dark:text-slate-200',
-              titleClass: isScam ? 'text-rose-700 dark:text-rose-300' : 'text-amber-800 dark:text-amber-300'
-            };
-
-        const secondaryBox = appState.masterLens === 'pitch'
-          ? {
-              label: '⚠️ THE CATCH:',
-              text: item.catch,
-              textClass: 'text-amber-800 dark:text-amber-300'
-            }
-          : {
-              label: '✨ THE PITCH:',
-              text: item.pitch,
-              textClass: 'text-emerald-700 dark:text-emerald-400'
-            };
-
-        return `
-          <article class="animate-card-in rounded-2xl ${cardBorder} p-5 shadow-sm flex flex-col justify-between gap-4 hover:border-slate-300 dark:hover:border-slate-700 transition-all">
-            <div class="space-y-3">
-              <!-- Top Badges Row -->
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  ${appState.topPayoutsOnly ? `<span class="px-2 py-0.5 rounded-md font-mono text-[11px] font-extrabold bg-amber-500 text-slate-950">#${idx + 1}</span>` : ''}
-                  ${item.sponsored ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-emerald-500 text-slate-950">★ Verified Hiring</span>` : ''}
-                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${gauge.classes}">
-                    ${gauge.text}
-                  </span>
-                </div>
-                <span class="font-mono text-xs sm:text-sm font-extrabold text-slate-950 dark:text-white bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-lg">
-                  ${item.rate}
-                </span>
-              </div>
-
-              <!-- Title + Metadata Tags -->
-              <div>
-                <h3 class="text-base sm:text-lg font-extrabold text-slate-950 dark:text-white leading-snug">
-                  ${item.title}
-                </h3>
-                <div class="flex flex-wrap items-center gap-1.5 mt-2 text-[11px] font-semibold text-slate-600 dark:text-slate-400">
-                  <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800/90">${item.workType}</span>
-                  ${item.workSetup ? `<span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800/90">${item.workSetup}</span>` : ''}
-                  <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800/90">${item.skill}</span>
-                </div>
-              </div>
-
-              <!-- Plain English Summary -->
-              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                ${item.plainEnglish}
-              </p>
-
-              <!-- Primary Lens Highlight Box (The Catch or The Pitch) -->
-              <div class="rounded-xl border p-3.5 space-y-1 ${primaryBox.boxClass}">
-                <div class="text-[11px] font-mono font-extrabold uppercase tracking-wider ${primaryBox.titleClass}">
-                  ${primaryBox.label}
-                </div>
-                <p class="text-xs sm:text-sm font-medium leading-relaxed">
-                  ${primaryBox.text}
-                </p>
-              </div>
-
-              <!-- Secondary Lens Line -->
-              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed px-0.5">
-                <strong class="${secondaryBox.textClass}">${secondaryBox.label}</strong> ${secondaryBox.text}
-              </p>
-
-              <!-- Payout Rail & Requirements -->
-              <div class="rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-800 p-3 space-y-1.5 text-xs">
-                <div class="text-slate-700 dark:text-slate-300">
-                  <strong class="text-slate-900 dark:text-white">💳 PH Payout Rail:</strong> ${item.payoutRail}
-                </div>
-                <div class="text-slate-600 dark:text-slate-400">
-                  <strong class="text-slate-900 dark:text-white">📋 Requirements:</strong> ${item.requirements}
-                </div>
-              </div>
-            </div>
-
-            <!-- Card Footer: Wallets + Direct Free Link -->
-            <div class="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
-              <div class="flex flex-wrap items-center gap-1.5">
-                ${(item.wallets || []).map(w => `
-                  <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-sky-50 dark:bg-slate-800 text-sky-800 dark:text-cyan-300 border border-sky-200/70 dark:border-slate-700">
-                    ${w}
-                  </span>
-                `).join('')}
-              </div>
-
-              <a
-                href="${item.sourceUrl}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-extrabold transition-all ${isScam ? 'bg-rose-600 hover:bg-rose-500 text-white' : 'bg-slate-900 hover:bg-slate-800 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-slate-950 shadow-2xs'}"
-              >
-                <span>${isScam ? '🚨 Read scam warning' : '👉 Like it? Apply here'}</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    // =========================================================================
-    // 6. CASHOUT WALLETS CALCULATOR & LEGAL MODALS
-    // =========================================================================
-    function syncUsdCalculator(rawUsd) {
-      const usd = Number(rawUsd) || 500;
-      const midMarketRate = 58.0;
-      const grossPhp = usd * midMarketRate;
-
-      const wiseNet = Math.round(grossPhp * 0.991 - 35);
-      const localBankNet = Math.round(grossPhp * 0.9905 - 50);
-      const paypalNet = Math.round(grossPhp * 0.955);
-
-      document.getElementById('usdAmountDisplay').textContent = `$${usd.toLocaleString()} USD`;
-      document.getElementById('wiseNetPhp').textContent = `~₱${wiseNet.toLocaleString()} net`;
-      document.getElementById('localBankNetPhp').textContent = `~₱${localBankNet.toLocaleString()} net`;
-      document.getElementById('paypalNetPhp').textContent = `~₱${paypalNet.toLocaleString()} net`;
-    }
-
-    function openWalletsModal() {
-      syncUsdCalculator(document.getElementById('usdSlider')?.value || 500);
-      document.getElementById('walletsModal').classList.remove('hidden');
-    }
-
-    function closeWalletsModal() {
-      document.getElementById('walletsModal').classList.add('hidden');
-    }
-
-    function handlePartnerClick(label) {
-      showToast(`${label} — Ready for your Phase 3 partner tracking URL!`);
-    }
-
-    const LEGAL_CONTENT = {
-      privacy: {
-        title: 'Privacy Policy (Philippine Data Privacy Act / RA 10173)',
-        html: `
-          <p><strong>Effective Date:</strong> November 2026 · <strong>Controller:</strong> BS or Not? (bsornot.com)</p>
-          <p><strong>1. Minimal Data Collection:</strong> BS or Not? is designed as a free, no-login public directory. We do not require account registration, government IDs, or payment details to browse job and gig listings.</p>
-          <p><strong>2. Local Browser Storage &amp; Analytics:</strong> We use standard browser <code>localStorage</code> solely to remember your dark/light theme preference and a privacy-friendly page-view counter. Third-party analytics or ad networks (such as Google AdSense) may use standard cookies to serve relevant, non-intrusive ads.</p>
-          <p><strong>3. Your Rights Under RA 10173:</strong> Under the Philippine Data Privacy Act of 2012, you have the right to access, correct, or request deletion of any personal correspondence you voluntarily email to <a href="mailto:admin@bsornot.com" class="text-emerald-600 dark:text-emerald-400 underline">admin@bsornot.com</a>.</p>
-        `
-      },
-      terms: {
-        title: 'Terms of Use & Consumer-Advocate Disclaimer',
-        html: `
-          <p><strong>1. Independent Editorial Curation:</strong> BS or Not? aggregates publicly available remote roles, local BPO/corporate openings, AI training platforms, and user-testing opportunities. We are not a recruitment agency and never charge applicants placement or processing fees.</p>
-          <p><strong>2. Verify Before Applying:</strong> While our team and automated filters screen every listing for Philippine residency eligibility and flag known advance-fee scams, compensation rates, FX conversions ($1 ≈ ₱58), and shift schedules may change on the employer's direct careers page.</p>
-          <p><strong>3. Safety Rule:</strong> Never pay upfront "VIP task deposits," training bonds in cash, or crypto transfers to unlock salaries. Report suspicious listings to <a href="mailto:admin@bsornot.com" class="text-emerald-600 dark:text-emerald-400 underline">admin@bsornot.com</a>.</p>
-        `
-      },
-      disclosure: {
-        title: 'Affiliate & Partner Transparency Disclosure',
-        html: `
-          <p><strong>How BS or Not? Stays Free for Filipino Workers:</strong></p>
-          <p><strong>1. Partner Links in Cashout Wallets:</strong> Certain links inside our <em>Cashout Wallets &amp; Fee Savers</em> tool (such as Wise or Involve Asia partner links) are affiliate links. If you open an account or complete a qualifying transfer through those links, BS or Not? may earn a referral commission at <strong>zero extra cost to you</strong>.</p>
-          <p><strong>2. Zero Pay-to-Fake-Score Policy:</strong> Affiliate partnerships never alter our BS-Meter scores or hide downsides. Even our top-rated cashout options openly display their exact transfer caps and fees alongside competitors.</p>
-          <p><strong>3. Sponsored "Verified Hiring" Slots:</strong> Clearly labeled <em>★ Verified Hiring</em> placements are paid employer listings that must still disclose base salary, shift hours, and hidden catches upfront.</p>
-        `
-      }
-    };
-
-    function openLegalModal(tabKey = 'privacy') {
-      const section = LEGAL_CONTENT[tabKey] || LEGAL_CONTENT.privacy;
-      document.getElementById('legalModalTitle').textContent = section.title;
-      document.getElementById('legalModalBody').innerHTML = section.html;
-
-      ['privacy', 'terms', 'disclosure'].forEach(key => {
-        const btn = document.getElementById(`legalTab-${key}`);
-        if (!btn) return;
-        if (key === tabKey) {
-          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer bg-emerald-500 text-slate-950';
-        } else {
-          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
-        }
-      });
-
-      document.getElementById('legalModal').classList.remove('hidden');
-    }
-
-    function closeLegalModal() {
-      document.getElementById('legalModal').classList.add('hidden');
-    }
-
-    // =========================================================================
-    // 7. LIVE SITE VISITOR COUNTER (ZERO-MAINTENANCE COUNTERAPI + FALLBACK)
-    // =========================================================================
-    async function initVisitorCounter() {
-      const displayEl = document.getElementById('visitorCountValue');
-      if (!displayEl) return;
-
-      const sessionKey = 'bsornot_visit_counted_v1';
-      const localCountKey = 'bsornot_fallback_visits_v1';
-      const alreadyCounted = sessionStorage.getItem(sessionKey) === '1';
-
-      // Use CounterAPI public namespace for bsornot.com (up once per browser session, get otherwise)
-      const endpoint = alreadyCounted
-        ? 'https://api.counterapi.dev/v1/bsornot-com/site-visits'
-        : 'https://api.counterapi.dev/v1/bsornot-com/site-visits/up';
-
-      try {
-        const res = await fetch(endpoint, { cache: 'no-store' });
-        if (!res.ok) throw new Error('Counter unavailable');
-        const data = await res.json();
-        const count = Number(data.count);
-        if (!Number.isNaN(count) && count > 0) {
-          sessionStorage.setItem(sessionKey, '1');
-          localStorage.setItem(localCountKey, String(count));
-          displayEl.textContent = `${count.toLocaleString()} Visitors`;
-          return;
-        }
-        throw new Error('Invalid count');
-      } catch (err) {
-        // Graceful offline/adblocker fallback so the pill always looks clean
-        let localCount = parseInt(localStorage.getItem(localCountKey) || '128', 10);
-        if (!alreadyCounted) {
-          localCount += 1;
-          sessionStorage.setItem(sessionKey, '1');
-          localStorage.setItem(localCountKey, String(localCount));
-        }
-        displayEl.textContent = `${localCount.toLocaleString()} Visitors`;
-      }
-    }
-
-    // =========================================================================
-    // 8. TOAST & BOOTSTRAP
-    // =========================================================================
-    let toastTimer = null;
-    function showToast(msg) {
-      const toast = document.getElementById('toastBanner');
-      const toastMsg = document.getElementById('toastMessage');
-      toastMsg.textContent = msg;
-      toast.classList.remove('hidden');
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-      }, 3400);
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeWalletsModal();
-        closeLegalModal();
-      }
-    });
-
-    window.addEventListener('DOMContentLoaded', () => {
-      initTheme();
-      updateLiveCounterBadge();
-      renderCategoryPills();
-      updateMasterLensUI();
-      updateFeedViewUI();
-      renderFeed();
-      loadLiveDailyFeed();
-      initVisitorCounter();
-    });
-  </script>
-</body>
-</html>
+        plainEnglish: 'Grade and rewrite AI chatbot answers in natural Tagalog, Taglish, and English to
