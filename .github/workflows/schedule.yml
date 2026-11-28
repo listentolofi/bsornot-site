@@ -36,3 +36,4 @@ uses: actions/checkout@v4
         git commit -m "chore: refresh PH and consulting feed"
         git push
       fi
+
