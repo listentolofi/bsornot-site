@@ -1,39 +1,45 @@
-name: Refresh BS or Not Daily Feed
+name: Update Daily Feed
 
 on:
   schedule:
-    - cron: '0 22,4,10,15 * * *'
+    # Runs 4x daily (every 6 hours: 00:00, 06:00, 12:00, 18:00 UTC)
+    - cron: "0 */6 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  harvest-and-publish:
+  update-feed:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: Set up Python 3.11
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: "3.11"
 
-      - name: Run legal PH and consulting feed harvester
+      - name: Run feed updater script
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FEED_OUTPUT_PATH: daily_feed.json
+          MAX_FEED_ITEMS: "15"
         run: python update_feed.py
 
       - name: Commit and push updated daily_feed.json
         run: |
-          git config user.name "bsornot-bot"
-          git config user.email "admin@bsornot.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add daily_feed.json
           if git diff --staged --quiet; then
-            echo "No new listings to commit."
-          else
-            git commit -m "chore: refresh PH and consulting feed"
-            git pull --rebase
-            git push
+            echo "No changes to daily_feed.json; skipping commit."
+            exit 0
           fi
+
+          git commit -m "chore: update daily_feed.json [skip ci]"
+          git pull --rebase --autostash origin HEAD
+          git push
