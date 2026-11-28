@@ -68,7 +68,6 @@
       border: 2px solid #090d16;
       box-shadow: 0 2px 6px rgba(16, 185, 129, 0.45);
     }
-    /* Hover + Mobile Tap Tooltip for PEC, MBL, and APE */
     .jargon-tip {
       position: relative;
       border-bottom: 1.5px dotted currentColor;
@@ -116,31 +115,28 @@
         <span class="text-[11px] font-medium text-slate-400 dark:text-slate-500 mr-1 hidden sm:inline">
           Explore:
         </span>
-        <!-- Active Vertical 1: Jobs and Gigs -->
         <button id="verticalBtn-JOBS" type="button" onclick="setVertical('JOBS')" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30 font-semibold text-xs transition-colors cursor-pointer">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
           <span>Jobs and Gigs</span>
         </button>
-        <!-- Active Vertical 2: Insurance & HMOs -->
         <button id="verticalBtn-INSURANCE" type="button" onclick="setVertical('INSURANCE')" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 dark:bg-slate-900/70 text-slate-600 dark:text-slate-400 border border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-600 font-medium text-xs transition-colors cursor-pointer">
           <span>🛡️ Insurance &amp; HMOs</span>
-          <span class="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">NEW</span>
+          <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">NEW</span>
         </button>
-        <!-- Future Verticals -->
         <button type="button" onclick="showToast('Phase 2 Vertical: Credit Cards & Loans Pitch-vs-Catch tracker launching Q1 2027.')" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 dark:bg-slate-900/70 text-slate-600 dark:text-slate-400 border border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-600 font-medium text-xs transition-colors cursor-pointer">
           <span>Cards &amp; Loans</span>
-          <span class="px-1.5 py-0.2 rounded-full text-[10px] font-medium bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Soon</span>
+          <span class="px-1.5 py-0.5 rounded-full text-[10px] font-medium bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Soon</span>
         </button>
         <button type="button" onclick="showToast('Phase 4 Vertical: Auto Dealership Low-DP vs. Bank P.O. calculator coming soon.')" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 dark:bg-slate-900/70 text-slate-600 dark:text-slate-400 border border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-600 font-medium text-xs transition-colors cursor-pointer">
           <span>Auto Deals</span>
-          <span class="px-1.5 py-0.2 rounded-full text-[10px] font-medium bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Soon</span>
+          <span class="px-1.5 py-0.5 rounded-full text-[10px] font-medium bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Soon</span>
         </button>
       </div>
 
       <!-- Live Feed Counter Pill -->
       <div id="liveCounterBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-xs font-medium text-slate-600 dark:text-slate-300 shrink-0">
         <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-        <span>30 Verified Listings · 16 Added Today</span>
+        <span id="liveCounterText">Loading listings...</span>
       </div>
     </div>
   </div>
@@ -149,7 +145,7 @@
   <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-[#faf9f6]/95 dark:bg-[#0b101b]/95 backdrop-blur-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
       <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
-        
+
         <!-- Brand Logo + Catchphrase + PH Badge -->
         <div class="flex items-start sm:items-center justify-between gap-3">
           <div class="flex items-center gap-3.5">
@@ -192,7 +188,6 @@
 
         <!-- Action Toolbar -->
         <div class="flex flex-wrap items-center gap-2.5">
-          <!-- Today's Top Payouts Leaderboard Toggle -->
           <button
             id="topPayoutsBtn"
             type="button"
@@ -223,7 +218,6 @@
             </button>
           </div>
 
-          <!-- Dedicated CPA Resource Modal Trigger: Cashout Wallets -->
           <button
             type="button"
             onclick="openWalletsModal()"
@@ -233,7 +227,6 @@
             <span>Cashout Wallets</span>
           </button>
 
-          <!-- Desktop Theme Toggle -->
           <button
             type="button"
             onclick="toggleTheme()"
@@ -281,14 +274,11 @@
 
     <!-- Single Horizontal High-Volume Filter & Density Bar -->
     <section aria-label="Opportunity Filters" class="mb-5 bg-white dark:bg-[#0f1624] border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 shadow-sm space-y-3">
-      
+
       <!-- Row 1: Category Pills + Feed Density Toggle -->
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div id="categoryPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
-          <!-- Populated dynamically -->
-        </div>
+        <div id="categoryPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0"></div>
 
-        <!-- Feed Density Switcher: Editorial Cards vs Rapid Scan Rows -->
         <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0">
           <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
             View:
@@ -322,7 +312,6 @@
 
       <!-- Row 2A: JOBS & GIGS Filter Controls -->
       <div id="jobsFilterRow" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 pt-2 border-t border-slate-100 dark:border-slate-800/80">
-        <!-- Search Input -->
         <div class="relative sm:col-span-2 lg:col-span-4">
           <label for="searchInput" class="sr-only">Search roles, platforms, or keywords</label>
           <svg class="w-4 h-4 text-slate-400 pointer-events-none absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -337,7 +326,6 @@
           />
         </div>
 
-        <!-- Work Type Filter -->
         <div class="relative lg:col-span-2">
           <label for="workTypeFilter" class="sr-only">Work Type</label>
           <select
@@ -355,7 +343,6 @@
           </svg>
         </div>
 
-        <!-- Wallet Filter -->
         <div class="relative lg:col-span-2">
           <label for="walletFilter" class="sr-only">Philippine Wallet</label>
           <select
@@ -375,7 +362,6 @@
           </svg>
         </div>
 
-        <!-- Skill Filter -->
         <div class="relative lg:col-span-2">
           <label for="skillFilter" class="sr-only">Skill Level</label>
           <select
@@ -393,7 +379,6 @@
           </svg>
         </div>
 
-        <!-- Sort Dropdown -->
         <div class="relative sm:col-span-2 lg:col-span-2">
           <label for="sortFilter" class="sr-only">Sort Listings</label>
           <select
@@ -412,8 +397,7 @@
       </div>
 
       <!-- Row 2B: INSURANCE & HMO Filter Controls -->
-      <div id="insuranceFilterRow" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 pt-2 border-t border-slate-100 dark:border-slate-800/80">
-        <!-- Search Input -->
+      <div id="insuranceFilterRow" class="hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 pt-2 border-t border-slate-100 dark:border-slate-800/80">
         <div class="relative sm:col-span-2 lg:col-span-4">
           <label for="insSearchInput" class="sr-only">Search HMOs, providers, or coverage</label>
           <svg class="w-4 h-4 text-slate-400 pointer-events-none absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -428,7 +412,6 @@
           />
         </div>
 
-        <!-- Geographic Scope Filter -->
         <div class="relative lg:col-span-2">
           <label for="insScopeFilter" class="sr-only">Geographic Scope</label>
           <select
@@ -445,7 +428,6 @@
           </svg>
         </div>
 
-        <!-- Quick Toggle: Covers PEC -->
         <div class="lg:col-span-2">
           <button
             id="pecToggleBtn"
@@ -457,7 +439,6 @@
           </button>
         </div>
 
-        <!-- Quick Toggle: Top 6 Hospitals -->
         <div class="lg:col-span-2">
           <button
             id="top6ToggleBtn"
@@ -469,7 +450,6 @@
           </button>
         </div>
 
-        <!-- Insurance Sort -->
         <div class="relative sm:col-span-2 lg:col-span-2">
           <label for="insSortFilter" class="sr-only">Sort Insurance Plans</label>
           <select
@@ -489,10 +469,10 @@
 
     </section>
 
-    <!-- Status Strip: Result Count + Active Master Lens Indicator -->
+    <!-- Status Strip -->
     <div class="flex flex-wrap items-center justify-between gap-2 mb-4 px-1">
       <p id="resultsSummary" class="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400">
-        Showing <span class="font-bold text-slate-900 dark:text-white">12</span> of 30 payout-tested opportunities
+        Loading listings...
       </p>
       <div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
         <span id="feedSubtitleNote" class="hidden sm:inline">Full-Time + Freelance + Gigs (Zero Bank Promos)</span>
@@ -506,9 +486,7 @@
     </div>
 
     <!-- Feed Container -->
-    <section id="feedContainer" aria-label="Payout-Tested Opportunities">
-      <!-- Rendered dynamically by JS -->
-    </section>
+    <section id="feedContainer" aria-label="Payout-Tested Opportunities"></section>
 
     <!-- Load More Pagination Bar -->
     <div id="loadMoreWrapper" class="mt-6 flex flex-col items-center justify-center gap-2">
@@ -600,7 +578,6 @@
       </div>
 
       <div class="flex flex-wrap items-center justify-center lg:justify-end gap-3">
-        <!-- Site Visitor Counter Pill -->
         <div id="visitorCounterPill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 font-mono text-[11px] font-semibold text-slate-700 dark:text-slate-300" title="Total site visits">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
           <span>👁️</span>
@@ -614,15 +591,11 @@
     </div>
   </footer>
 
-  <!-- ======================================================================= -->
-  <!-- MODAL 1: CASHOUT WALLETS & FEE SAVERS                                   -->
-  <!-- ======================================================================= -->
+  <!-- MODAL 1: CASHOUT WALLETS & FEE SAVERS -->
   <div id="walletsModal" class="hidden fixed inset-0 z-50 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="walletsModalTitle">
     <div class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm transition-opacity" onclick="closeWalletsModal()"></div>
-
     <div class="relative min-h-screen flex items-center justify-center p-4">
       <div class="relative w-full max-w-4xl rounded-2xl bg-white dark:bg-[#0f1624] border border-slate-200 dark:border-slate-700 p-5 sm:p-7 shadow-2xl">
-        
         <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
           <div>
             <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-cyan-500/15 text-cyan-800 dark:text-cyan-300 border border-cyan-500/30 mb-1">
@@ -680,7 +653,6 @@
         </div>
 
         <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3.5">
-          <!-- Wise -->
           <div class="rounded-2xl border-2 border-emerald-500/60 bg-emerald-500/[0.04] dark:bg-emerald-950/20 p-4 flex flex-col justify-between gap-3">
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-2">
@@ -706,7 +678,6 @@
             </button>
           </div>
 
-          <!-- Local Digital Banks -->
           <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131c2e] p-4 flex flex-col justify-between gap-3">
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-2">
@@ -732,7 +703,6 @@
             </button>
           </div>
 
-          <!-- PayPal -> GCash -->
           <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131c2e] p-4 flex flex-col justify-between gap-3">
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-2">
@@ -767,17 +737,13 @@
             Back to Feed
           </button>
         </div>
-
       </div>
     </div>
   </div>
 
-  <!-- ======================================================================= -->
-  <!-- MODAL 2: PRIVACY POLICY, TERMS & AFFILIATE DISCLOSURE                   -->
-  <!-- ======================================================================= -->
+  <!-- MODAL 2: PRIVACY POLICY, TERMS & AFFILIATE DISCLOSURE -->
   <div id="legalModal" class="hidden fixed inset-0 z-50 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
     <div class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm transition-opacity" onclick="closeLegalModal()"></div>
-
     <div class="relative min-h-screen flex items-center justify-center p-4">
       <div class="relative w-full max-w-2xl rounded-2xl bg-white dark:bg-[#0f1624] border border-slate-200 dark:border-slate-700 p-5 sm:p-7 shadow-2xl">
         <div class="flex items-start justify-between gap-4 pb-3 border-b border-slate-200 dark:border-slate-800">
@@ -813,9 +779,7 @@
           </button>
         </div>
 
-        <div id="legalModalBody" class="mt-4 space-y-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed max-h-[60vh] overflow-y-auto pr-1">
-          <!-- Populated dynamically -->
-        </div>
+        <div id="legalModalBody" class="mt-4 space-y-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed max-h-[60vh] overflow-y-auto pr-1"></div>
 
         <div class="mt-5 pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
           <span>Questions? Email <a href="mailto:admin@bsornot.com" class="font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">admin@bsornot.com</a></span>
@@ -831,17 +795,20 @@
     </div>
   </div>
 
-  <!-- Non-Intrusive Toast Notification -->
+  <!-- Toast Banner -->
   <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl border border-slate-700 bg-slate-900 text-white px-4 py-3 shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2.5">
     <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
     <span id="toastMessage">Action completed.</span>
   </div>
 
   <script>
+    // =========================================================================
+    // 1. JOBS & GIGS DATASET + SAFE DAILY_FEED.JSON MERGE
+    // =========================================================================
     const BASE_OPPORTUNITIES = [
       {
         id: 'tagalog-ai-rlhf-trainer',
-        addedOrder: 5,
+        addedOrder: 1,
         addedToday: true,
         workType: 'Part-Time & Freelance',
         workSetup: '100% Remote',
@@ -852,870 +819,262 @@
         hourlyEquiv: 890,
         title: 'Tagalog & English AI Response Evaluator / RLHF Trainer (Outlier AI)',
         wallets: ['PayPal', 'Wise'],
-        plainEnglish: 'Grade and rewrite AI chatbot answers in natural Tagalog, Taglish, and English to improve local accuracy. Flexible self-paced task queue with weekly Tuesday payouts.',
-        pitch: 'Earn $12–$19/hr (₱680–₱1,100/hr) working whenever you want with zero voice calls or fixed schedules.',
-        catch: 'Task queues fluctuate ("EQ / Empty Queue" weeks happen between client batches), and unpaid qualification assessments take 60–90 minutes.',
-        payoutRail: 'Weekly Tuesday payout via PayPal or Wise → GCash / PH Bank',
-        requirements: 'Native Tagalog + strong English grammar, desktop/laptop with Chrome, pass onboarding assessment.',
-        directCareers: true,
-        sourceLabel: 'Direct AI Contributor Portal (Outlier AI PH)',
-        sourceUrl: 'https://app.outlier.ai/opportunities?location=Philippines'
+        plainEnglish: 'Grade and rewrite AI chatbot answers in natural Tagalog, Taglish, and English to improve model accuracy.',
+        pitch: 'Flexible hours with zero required minimum shifts once onboarded, paying weekly or biweekly via PayPal or Wise when tasks are available.',
+        catchText: 'Task availability fluctuates ("empty queue" droughts happen), strict quality rubrics can pause accounts after low ratings, and PayPal FX conversion eats into your net PHP if you do not optimize cashout.',
+        applyUrl: 'https://outlier.ai'
       },
       {
-        id: 'usertesting-website-feedback',
+        id: 'remote-executive-va-bpo',
+        addedOrder: 2,
+        addedToday: true,
+        workType: 'Full-Time Roles',
+        workSetup: '100% Remote',
+        category: 'Remote VA & Operations',
+        skill: 'Skilled / Portfolio',
+        score: 85,
+        rate: '₱55,000–₱85,000/mo',
+        hourlyEquiv: 490,
+        title: 'Remote Executive Virtual Assistant & Operations Coordinator (AU/US Clients)',
+        wallets: ['Wise', 'Local Bank'],
+        plainEnglish: 'Manage calendar scheduling, inbox triage, SOP documentation, and vendor follow-ups for overseas founders.',
+        pitch: 'Direct monthly pay without local office commute costs, steady recurring hours, and clear scope with established remote operators.',
+        catchText: 'Time-zone overlap (often US/AU hours) and client-side budget shifts can end contracts abruptly if you are hired as an independent contractor without local statutory benefits.',
+        applyUrl: 'https://www.onlinejobs.ph'
+      },
+      {
+        id: 'operations-team-lead-offshore',
+        addedOrder: 3,
+        addedToday: true,
+        workType: 'Full-Time Roles',
+        workSetup: '100% Remote',
+        category: 'Operations & Leadership',
+        skill: 'Supervisor / Manager / Exec',
+        score: 86,
+        rate: '₱80,000–₱125,000/mo',
+        hourlyEquiv: 720,
+        title: 'Offshore Service Delivery / Operations Team Lead',
+        wallets: ['Wise', 'Local Bank'],
+        plainEnglish: 'Lead daily queue flow, QA checks, scorecard coaching, and client escalations for a remote back-office team.',
+        pitch: 'Strong leadership compensation with direct exposure to international stakeholders and structured KPI reporting.',
+        catchText: 'High accountability for SLA misses and client escalations, often with variable performance bonuses and contractor terms unless hired through a local entity.',
+        applyUrl: 'https://ph.indeed.com'
+      },
+      {
+        id: 'ugc-shortform-video-creator',
         addedOrder: 4,
         addedToday: true,
         workType: 'Quick Gigs & Bounties',
         workSetup: '100% Remote',
-        category: 'Paid User Testing',
+        category: 'Content & UGC Gigs',
         skill: 'No Experience',
-        score: 92,
-        rate: '₱580 per 15-min test ($10)',
-        hourlyEquiv: 1160,
-        title: 'Paid Website & Mobile App Usability Tester (UserTesting.com)',
-        wallets: ['PayPal'],
-        plainEnglish: 'Record your screen and speak your thoughts aloud for 15–20 minutes while testing prototype apps and websites. Each approved test pays a flat $10 (~₱580) exactly 14 days later.',
-        pitch: 'Flat $10 (~₱580) per 15-minute test (or $30–$60 for live 30-min Zoom interviews) with zero fees to join.',
-        catch: 'You get screened out of ~80% of demographic screeners, and fewer tests target PH IP addresses compared to US/UK profiles.',
-        payoutRail: 'Exact 14-day rolling payout via PayPal → GCash (watch PayPal FX spread)',
-        requirements: 'Quiet room, clear spoken English microphone, Windows/Mac PC or iOS/Android phone.',
-        directCareers: true,
-        sourceLabel: 'Direct Tester Sign-Up Page (UserTesting)',
-        sourceUrl: 'https://www.usertesting.com/get-paid-to-test'
+        score: 76,
+        rate: '₱1,200–₱3,500 per video',
+        hourlyEquiv: 650,
+        title: 'UGC Short-Form Video Creator for TikTok & Reels (Home Setup)',
+        wallets: ['GCash', 'Maya', 'PayPal'],
+        plainEnglish: 'Film natural smartphone product demos, unboxings, or how-to clips at home following a short script brief.',
+        pitch: 'No massive follower count required—brands pay for usable raw or lightly edited clips you can batch on weekends.',
+        catchText: 'Payment can take 7–21 days after brand approval, unpaid revisions happen if briefs are vague, and gig volume is inconsistent month to month.',
+        applyUrl: 'https://www.upwork.com'
       },
       {
-        id: 'dataannotation-bilingual-coding',
-        addedOrder: 3,
-        addedToday: false,
+        id: 'customer-support-chat-specialist',
+        addedOrder: 5,
+        addedToday: true,
+        workType: 'Full-Time Roles',
+        workSetup: 'Hybrid / Office',
+        category: 'Customer Support & Chat',
+        skill: 'No Experience',
+        score: 81,
+        rate: '₱24,000–₱34,000/mo',
+        hourlyEquiv: 195,
+        title: 'Non-Voice Chat & Email Support Specialist',
+        wallets: ['Local Bank', 'GCash'],
+        plainEnglish: 'Handle customer tickets, order lookups, and refund escalations over live chat and email instead of phone calls.',
+        pitch: 'Predictable payroll, structured training, and statutory government contributions (SSS, PhilHealth, Pag-IBIG) when hired directly.',
+        catchText: 'Strict concurrency targets (handling multiple chats at once), rotating shifts/holidays, and traffic/commute time if on-site or hybrid.',
+        applyUrl: 'https://kalibrr.com'
+      },
+      {
+        id: 'bookkeeping-xero-quickbooks-va',
+        addedOrder: 6,
+        addedToday: true,
+        workType: 'Part-Time & Freelance',
+        workSetup: '100% Remote',
+        category: 'Remote VA & Operations',
+        skill: 'Skilled / Portfolio',
+        score: 84,
+        rate: '₱450–₱850/hr',
+        hourlyEquiv: 650,
+        title: 'Junior Bookkeeper & Reconciliation Specialist (Xero / QuickBooks)',
+        wallets: ['Wise', 'Local Bank'],
+        plainEnglish: 'Categorize bank feeds, match invoices and bills, and flag missing receipts for small businesses.',
+        pitch: 'Repeatable weekly or monthly bookkeeping cadence with room to take on 2–3 clients once your speed is dialed in.',
+        catchText: 'Month-end crunch deadlines, messy client books that slow down reconciliation, and responsibility for catching data discrepancies early.',
+        applyUrl: 'https://www.onlinejobs.ph'
+      },
+      {
+        id: 'data-annotation-prompt-writer',
+        addedOrder: 7,
+        addedToday: true,
         workType: 'Part-Time & Freelance',
         workSetup: '100% Remote',
         category: 'AI Training & Micro-Tasks',
         skill: 'Skilled / Portfolio',
-        score: 89,
-        rate: '₱1,160–₱2,320/hr ($20–$40)',
-        hourlyEquiv: 1740,
-        title: 'Bilingual & Coding AI Model Trainer (DataAnnotation.tech)',
-        wallets: ['PayPal'],
-        plainEnglish: 'Write complex prompts, fact-check multi-step reasoning, and debug Python/JS code outputs for frontier AI labs with instant PayPal cashouts every 3 days.',
-        pitch: '$20/hr base for generalist/bilingual tasks and $40/hr for Python/SQL coding tasks with zero interviews — pass the starter test and start earning.',
-        catch: 'Brutal ~15% pass rate on the initial 2-hour unpaid starter assessment, and accounts can be shadow-paused without feedback if quality drops.',
-        payoutRail: 'Every 3 days via PayPal → GCash / PH Bank',
-        requirements: 'Strong analytical writing or Python/JS skills, clean IP (no VPN allowed).',
-        directCareers: true,
-        sourceLabel: 'Direct AI Assessment Portal (DataAnnotation)',
-        sourceUrl: 'https://www.dataannotation.tech'
+        score: 82,
+        rate: '₱600–₱1,050/hr ($10–$18)',
+        hourlyEquiv: 825,
+        title: 'AI Prompt Writer & Fact-Check Specialist (English / Multi-Domain)',
+        wallets: ['PayPal', 'Wise'],
+        plainEnglish: 'Write tricky multi-step prompts and verify whether AI claims hold up against real sources.',
+        pitch: 'Higher hourly ceiling than basic tagging tasks when you pass domain or writing assessments.',
+        catchText: 'Qualification assessments take time with no guarantee of immediate project assignment, and work pauses whenever client batches finish.',
+        applyUrl: 'https://www.dataannotation.tech'
       },
       {
-        id: 'tiktok-shop-ph-affiliate',
-        addedOrder: 2,
-        addedToday: false,
+        id: 'hr-recruitment-coordinator',
+        addedOrder: 8,
+        addedToday: true,
+        workType: 'Full-Time Roles',
+        workSetup: '100% Remote',
+        category: 'Operations & Leadership',
+        skill: 'Skilled / Portfolio',
+        score: 80,
+        rate: '₱35,000–₱52,000/mo',
+        hourlyEquiv: 300,
+        title: 'Remote Talent Sourcing & Interview Coordinator',
+        wallets: ['Wise', 'Local Bank'],
+        plainEnglish: 'Screen applicants, send assessment invites, coordinate interview schedules, and track hiring pipelines.',
+        pitch: 'Steady administrative workflow with clear metrics and remote flexibility.',
+        catchText: 'High volume of no-shows/reschedules and repetitive outreach; hiring freezes can shift priorities quickly.',
+        applyUrl: 'https://ph.indeed.com'
+      },
+      {
+        id: 'canva-social-media-batch-gig',
+        addedOrder: 9,
+        addedToday: true,
         workType: 'Quick Gigs & Bounties',
         workSetup: '100% Remote',
-        category: 'Affiliate & UGC Bounties',
-        skill: 'No Experience',
-        score: 82,
-        rate: '8%–18% commission + free samples',
-        hourlyEquiv: 400,
-        title: 'TikTok Shop Philippines Creator Affiliate & Free Sample Program',
-        wallets: ['GCash', 'Maya', 'Local Bank'],
-        plainEnglish: 'Tag verified Shopee/TikTok Shop products in short demo videos and earn 8%–18% commission on every buyer checkout. Zero upfront capital required.',
-        pitch: 'Zero inventory or capital needed — request free product samples from local brands and cash out commissions straight to GCash.',
-        catch: 'Requires 600+ followers (or linked Seller Center workaround) and strict video originality rules to avoid "unoriginal content" commission freezes.',
-        payoutRail: 'Direct TikTok Creator Wallet → GCash, Maya, or BPI/BDO',
-        requirements: 'Active TikTok PH account, valid government ID + TIN for BIR tax withholding.',
-        directCareers: true,
-        sourceLabel: 'Official TikTok Shop Creator Center PH',
-        sourceUrl: 'https://seller-ph.tiktok.com'
+        category: 'Content & UGC Gigs',
+        skill: 'Skilled / Portfolio',
+        score: 77,
+        rate: '₱3,000–₱7,500 per 10-post pack',
+        hourlyEquiv: 525,
+        title: 'Social Media Carousel & Canva Graphics Pack Designer',
+        wallets: ['GCash', 'Maya', 'Wise'],
+        plainEnglish: 'Turn blog posts or product notes into clean, readable Instagram/LinkedIn carousels using brand templates.',
+        pitch: 'Fixed-price per pack rewards fast execution once you lock in a clean visual system.',
+        catchText: 'Scope creep ("can we try 5 more layouts?") if revisions are not capped upfront, plus delayed payouts on new clients.',
+        applyUrl: 'https://www.upwork.com'
       },
       {
-        id: 'telegram-vip-task-trap',
-        addedOrder: 1,
-        addedToday: false,
+        id: 'technical-helpdesk-tier1',
+        addedOrder: 10,
+        addedToday: true,
+        workType: 'Full-Time Roles',
+        workSetup: 'Hybrid / Office',
+        category: 'Customer Support & Chat',
+        skill: 'Skilled / Portfolio',
+        score: 79,
+        rate: '₱28,000–₱42,000/mo',
+        hourlyEquiv: 240,
+        title: 'Tier 1 IT & SaaS Technical Support Specialist',
+        wallets: ['Local Bank', 'Maya'],
+        plainEnglish: 'Troubleshoot login issues, browser/app errors, and basic account configurations with step-by-step guides.',
+        pitch: 'Great stepping stone into cloud/SaaS operations or engineering support with structured escalation paths.',
+        catchText: 'Night or graveyard shifts are common for US/EU software accounts, and ticket queues spike during product outages.',
+        applyUrl: 'https://kalibrr.com'
+      },
+      {
+        id: 'website-qa-bug-tester',
+        addedOrder: 11,
+        addedToday: true,
         workType: 'Quick Gigs & Bounties',
         workSetup: '100% Remote',
         category: 'AI Training & Micro-Tasks',
         skill: 'No Experience',
-        score: 18,
-        rate: '🚨 SCAM TRAP (Lose ₱5k–₱50k)',
-        hourlyEquiv: 0,
-        title: '[SCAM ALERT] Viber / Telegram "Like YouTube Videos & Merchant Prepaid Task" Groups',
-        wallets: ['GCash', 'Maya'],
-        plainEnglish: 'Scammers send ₱150–₱300 via GCash for liking 3 YouTube videos to earn your trust, then demand ₱3,000 to ₱50,000+ "merchant upgrade deposits" before locking your account.',
-        pitch: '"Earn ₱3,000–₱8,000 daily from your phone just by liking YouTube/TikTok videos and completing merchant orders!"',
-        catch: '100% advance-fee task scam. Once you send your own GCash/Maya money to unlock a "VIP combo order," they freeze your funds and demand triple the deposit.',
-        payoutRail: 'Bait ₱150 GCash payout → Total loss of user deposits',
-        requirements: 'AVOID COMPLETELY — Never send money to receive salary or unlock tasks.',
-        directCareers: true,
-        sourceLabel: 'BS or Not? Scam Receipt #041 (CICC Official Advisory)',
-        sourceUrl: 'https://www.cicc.gov.ph'
-      }
-    ];
-
-    const STORAGE_KEY_THEME = 'bsornot_theme_v1';
-    const PAGE_SIZE = 8;
-
-    let appState = {
-      opportunities: [...BASE_OPPORTUNITIES],
-      activeVertical: 'JOBS',
-      activeCategory: 'ALL',
-      masterLens: 'catch',
-      feedView: 'cards',
-      topPayoutsOnly: false,
-      insPecOnly: false,
-      insTop6Only: false,
-      visibleLimit: PAGE_SIZE
-    };
-
-    const JOB_CATEGORIES = [
-      { id: 'ALL', label: 'All Work & Gigs', icon: '✨' },
-      { id: 'Remote Jobs & VA', label: 'Remote Jobs & VA', icon: '💻' },
-      { id: 'AI Training & Micro-Tasks', label: 'AI Training', icon: '🤖' },
-      { id: 'Paid User Testing', label: 'User Testing', icon: '🎙️' },
-      { id: 'Affiliate & UGC Bounties', label: 'Affiliate & UGC', icon: '🎬' }
-    ];
-
-    const INSURANCE_CATEGORIES = [
-      { id: 'ALL', label: 'All Insurance & HMOs', icon: '🛡️' },
-      { id: 'Prepaid Health / ER', label: 'Prepaid Health / ER', icon: '🚑' },
-      { id: 'Full HMO', label: 'Full HMO', icon: '🏥' },
-      { id: 'Global / Catastrophic', label: 'Global / Catastrophic', icon: '🌐' },
-      { id: 'Life & Critical Illness', label: 'Life & Critical Illness', icon: '💛' },
-      { id: 'Accident & Income', label: 'Accident & Income', icon: '🛵' }
-    ];
-
-    const JARGON_DEFS = {
-      PEC: 'Pre-Existing Condition: an illness or health issue you already had before your plan started.',
-      MBL: 'Maximum Benefit Limit: the maximum amount your HMO pays per illness or per year.',
-      APE: 'Annual Physical Exam: basic yearly checkup (blood test, urinalysis, chest X-ray).'
-    };
-
-    function safeGetStorage(store, key) {
-      try {
-        return store ? store.getItem(key) : null;
-      } catch (_) {
-        return null;
-      }
-    }
-
-    function safeSetStorage(store, key, val) {
-      try {
-        if (store) store.setItem(key, val);
-      } catch (_) {}
-    }
-
-    function escapeHtml(val) {
-      return String(val ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function formatJargon(text) {
-      if (!text) return '';
-      const escaped = escapeHtml(text);
-      return escaped.replace(/\b(PEC|MBL|APE)\b/g, (_, term) => {
-        const tip = escapeHtml(JARGON_DEFS[term]);
-        return `<span class="jargon-tip" tabindex="0" data-tip="${tip}">${term}</span>`;
-      });
-    }
-
-    function initTheme() {
-      const savedTheme = safeGetStorage(window.localStorage, STORAGE_KEY_THEME);
-      document.documentElement.classList.toggle('dark', savedTheme !== 'light');
-    }
-
-    function toggleTheme() {
-      const isDark = document.documentElement.classList.toggle('dark');
-      safeSetStorage(window.localStorage, STORAGE_KEY_THEME, isDark ? 'dark' : 'light');
-    }
-
-    function isInsuranceItem(item) {
-      return Boolean(item && (item.vertical === 'Insurance' || item.category === 'Insurance'));
-    }
-
-    function getVerticalPool() {
-      return appState.activeVertical === 'INSURANCE'
-        ? appState.opportunities.filter(isInsuranceItem)
-        : appState.opportunities.filter(item => !isInsuranceItem(item));
-    }
-
-    function updateLiveCounterBadge() {
-      const pool = getVerticalPool();
-      const total = pool.length;
-      const todayCount = pool.filter(o => o.addedToday).length;
-      const badge = document.getElementById('liveCounterBadge');
-      if (badge) {
-        const label = appState.activeVertical === 'INSURANCE' ? 'Verified Plans' : 'Verified Listings';
-        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>${total} ${label} · ${todayCount} Added Today</span>`;
-      }
-    }
-
-    function getBsMeterBadge(score) {
-      if (score >= 90) {
-        return {
-          text: `✅ ${score}% · No BS`,
-          classes: 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border-emerald-500/35'
-        };
-      }
-      if (score >= 75) {
-        return {
-          text: `👍 ${score}% · Minimal BS (Read the Catch)`,
-          classes: 'bg-sky-500/15 text-sky-800 dark:text-sky-300 border-sky-500/35'
-        };
-      }
-      if (score >= 55) {
-        return {
-          text: `⚠️ ${score}% · Kinda BS (Read the Catch)`,
-          classes: 'bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/35'
-        };
-      }
-      return {
-        text: `🚨 ${score}% · Pure BS (Avoid)`,
-        classes: 'bg-rose-500/15 text-rose-800 dark:text-rose-300 border-rose-500/40'
-      };
-    }
-
-    function setVertical(verticalKey) {
-      appState.activeVertical = verticalKey;
-      appState.activeCategory = 'ALL';
-      appState.topPayoutsOnly = false;
-      appState.insPecOnly = false;
-      appState.insTop6Only = false;
-      appState.visibleLimit = PAGE_SIZE;
-
-      const jobsBtn = document.getElementById('verticalBtn-JOBS');
-      const insBtn = document.getElementById('verticalBtn-INSURANCE');
-      const jobsRow = document.getElementById('jobsFilterRow');
-      const insRow = document.getElementById('insuranceFilterRow');
-      const topLabel = document.getElementById('topPayoutsBtnLabel');
-      const subNote = document.getElementById('feedSubtitleNote');
-
-      const activeClass = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30 font-semibold text-xs transition-colors cursor-pointer';
-      const inactiveClass = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 dark:bg-slate-900/70 text-slate-600 dark:text-slate-400 border border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-600 font-medium text-xs transition-colors cursor-pointer';
-
-      if (verticalKey === 'INSURANCE') {
-        insBtn.className = activeClass;
-        jobsBtn.className = inactiveClass;
-        jobsRow.classList.add('hidden');
-        insRow.classList.remove('hidden');
-        topLabel.textContent = 'Top Rated Plans';
-        subNote.textContent = 'Prepaid Health + Full HMOs + Global Medical (Hover PEC/MBL/APE for definitions)';
-      } else {
-        jobsBtn.className = activeClass;
-        insBtn.className = inactiveClass;
-        insRow.classList.add('hidden');
-        jobsRow.classList.remove('hidden');
-        topLabel.textContent = 'Top Payouts';
-        subNote.textContent = 'Full-Time + Freelance + Gigs (Zero Bank Promos)';
-      }
-
-      document.getElementById('topPayoutsBanner').classList.add('hidden');
-      document.getElementById('topPayoutsBtn').className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-amber-400 shadow-2xs';
-      updateInsToggleButtonsUI();
-      updateLiveCounterBadge();
-      renderCategoryPills();
-      renderFeed();
-    }
-
-    function toggleInsQuickFilter(key) {
-      if (key === 'pec') appState.insPecOnly = !appState.insPecOnly;
-      if (key === 'top6') appState.insTop6Only = !appState.insTop6Only;
-      appState.visibleLimit = PAGE_SIZE;
-      updateInsToggleButtonsUI();
-      renderFeed();
-    }
-
-    function updateInsToggleButtonsUI() {
-      const pecBtn = document.getElementById('pecToggleBtn');
-      const top6Btn = document.getElementById('top6ToggleBtn');
-      const onCls = 'w-full h-full rounded-xl border border-emerald-500 bg-emerald-500/15 px-3 py-2 text-xs font-extrabold text-emerald-800 dark:text-emerald-300 transition-colors cursor-pointer flex items-center justify-center gap-1.5';
-      const offCls = 'w-full h-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-200 hover:border-emerald-500 transition-colors cursor-pointer flex items-center justify-center gap-1.5';
-
-      if (pecBtn) pecBtn.className = appState.insPecOnly ? onCls : offCls;
-      if (top6Btn) top6Btn.className = appState.insTop6Only ? onCls : offCls;
-    }
-
-    function setCategory(catId) {
-      appState.activeCategory = catId;
-      appState.visibleLimit = PAGE_SIZE;
-      renderCategoryPills();
-      renderFeed();
-    }
-
-    function renderCategoryPills() {
-      const container = document.getElementById('categoryPills');
-      if (!container) return;
-
-      const pool = getVerticalPool();
-      const catList = appState.activeVertical === 'INSURANCE' ? INSURANCE_CATEGORIES : JOB_CATEGORIES;
-
-      container.innerHTML = catList.map(cat => {
-        const count = cat.id === 'ALL'
-          ? pool.length
-          : pool.filter(o => (appState.activeVertical === 'INSURANCE' ? (o.subCategory || o.workType) === cat.id : o.category === cat.id)).length;
-        const isActive = appState.activeCategory === cat.id;
-
-        const btnClass = isActive
-          ? 'bg-slate-900 text-white dark:bg-emerald-500 dark:text-slate-950 border-slate-900 dark:border-emerald-500 font-extrabold shadow-xs'
-          : 'bg-slate-100/80 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600 font-semibold';
-
-        return `
-          <button
-            type="button"
-            onclick="setCategory('${escapeHtml(cat.id)}')"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs border transition-all shrink-0 cursor-pointer ${btnClass}"
-          >
-            <span>${cat.icon}</span>
-            <span>${escapeHtml(cat.label)}</span>
-            <span class="px-1.5 py-0.2 rounded-full text-[10px] font-mono ${isActive ? 'bg-white/20 dark:bg-slate-950/20' : 'bg-slate-200/80 dark:bg-slate-800'}">${count}</span>
-          </button>
-        `;
-      }).join('');
-    }
-
-    function setMasterLens(lens) {
-      appState.masterLens = lens;
-      updateMasterLensUI();
-      renderFeed();
-    }
-
-    function updateMasterLensUI() {
-      const pitchBtn = document.getElementById('masterPitchBtn');
-      const catchBtn = document.getElementById('masterCatchBtn');
-      const badge = document.getElementById('activeLensBadge');
-
-      if (appState.masterLens === 'pitch') {
-        pitchBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all bg-emerald-500 text-slate-950 shadow-xs cursor-pointer';
-        catchBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer';
-        badge.textContent = 'THE PITCH';
-        badge.className = 'font-mono font-bold uppercase px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30';
-      } else {
-        catchBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all bg-amber-500 text-slate-950 shadow-xs cursor-pointer';
-        pitchBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer';
-        badge.textContent = 'THE CATCH';
-        badge.className = 'font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30';
-      }
-    }
-
-    function setFeedView(view) {
-      appState.feedView = view;
-      updateFeedViewUI();
-      renderFeed();
-    }
-
-    function updateFeedViewUI() {
-      const cardsBtn = document.getElementById('viewCardsBtn');
-      const rowsBtn = document.getElementById('viewRowsBtn');
-      const activeCls = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-2xs';
-      const inactiveCls = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
-
-      cardsBtn.className = appState.feedView === 'cards' ? activeCls : inactiveCls;
-      rowsBtn.className = appState.feedView === 'rows' ? activeCls : inactiveCls;
-    }
-
-    function toggleTopPayouts(forceState) {
-      appState.topPayoutsOnly = typeof forceState === 'boolean' ? forceState : !appState.topPayoutsOnly;
-      const btn = document.getElementById('topPayoutsBtn');
-      const banner = document.getElementById('topPayoutsBanner');
-      const bTitle = document.getElementById('topPayoutsBannerTitle');
-      const bSub = document.getElementById('topPayoutsBannerSub');
-
-      if (appState.topPayoutsOnly) {
-        btn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold border transition-all cursor-pointer bg-amber-500 text-slate-950 border-amber-500 shadow-sm';
-        banner.classList.remove('hidden');
-        if (appState.activeVertical === 'INSURANCE') {
-          bTitle.textContent = 'Top-Rated PH & Global Health Plans — Ranked by BS-Meter Score';
-          bSub.textContent = 'Showing transparent HMO & medical plans scoring 75%+ Legit, ordered #1 to highest catch.';
-          document.getElementById('insSortFilter').value = 'SCORE';
-        } else {
-          bTitle.textContent = "Today's Top Payouts Leaderboard — Ranked by BS-Meter Score & Net PHP Yield";
-          bSub.textContent = 'Showing pure work & gig opportunities with active Philippine cashout rails, ordered #1 to highest catch.';
-          document.getElementById('sortFilter').value = 'SCORE';
-        }
-      } else {
-        btn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-amber-400 shadow-2xs';
-        banner.classList.add('hidden');
-      }
-      renderFeed();
-    }
-
-    function handleFilterChange() {
-      appState.visibleLimit = PAGE_SIZE;
-      renderFeed();
-    }
-
-    function resetAllFilters() {
-      appState.activeCategory = 'ALL';
-      appState.topPayoutsOnly = false;
-      appState.insPecOnly = false;
-      appState.insTop6Only = false;
-      appState.visibleLimit = PAGE_SIZE;
-
-      document.getElementById('searchInput').value = '';
-      document.getElementById('workTypeFilter').value = 'ALL';
-      document.getElementById('walletFilter').value = 'ALL';
-      document.getElementById('skillFilter').value = 'ALL';
-      document.getElementById('sortFilter').value = 'NEWEST';
-
-      document.getElementById('insSearchInput').value = '';
-      document.getElementById('insScopeFilter').value = 'ALL';
-      document.getElementById('insSortFilter').value = 'SCORE';
-
-      document.getElementById('topPayoutsBanner').classList.add('hidden');
-      document.getElementById('topPayoutsBtn').className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-amber-400 shadow-2xs';
-      updateInsToggleButtonsUI();
-      renderCategoryPills();
-      renderFeed();
-    }
-
-    function loadMoreListings() {
-      appState.visibleLimit += PAGE_SIZE;
-      renderFeed();
-    }
-
-    function getFilteredOpportunities() {
-      const pool = getVerticalPool();
-
-      if (appState.activeVertical === 'INSURANCE') {
-        const searchQ = (document.getElementById('insSearchInput')?.value || '').trim().toLowerCase();
-        const scopeVal = document.getElementById('insScopeFilter')?.value || 'ALL';
-        const sortVal = document.getElementById('insSortFilter')?.value || 'SCORE';
-
-        const list = pool.filter(item => {
-          const itemSub = item.subCategory || item.workType;
-          if (appState.activeCategory !== 'ALL' && itemSub !== appState.activeCategory) return false;
-          if (appState.insPecOnly && !item.pecCovered) return false;
-          if (appState.insTop6Only && !item.top6Hospitals) return false;
-          if (appState.topPayoutsOnly && item.score < 75) return false;
-          if (scopeVal === 'PH' && !(item.workSetup || '').includes('🇵🇭')) return false;
-          if (scopeVal === 'GLOBAL' && !(item.workSetup || '').includes('🌐')) return false;
-
-          if (searchQ) {
-            const specBlob = item.specs ? Object.values(item.specs).join(' ') : '';
-            const blob = `${item.title || ''} ${item.plainEnglish || ''} ${item.pitch || ''} ${item.catch || ''} ${itemSub || ''} ${item.workSetup || ''} ${specBlob}`.toLowerCase();
-            if (!blob.includes(searchQ)) return false;
-          }
-          return true;
-        });
-
-        list.sort((a, b) => {
-          if (sortVal === 'PRICE_LOW') return (a.hourlyEquiv || 999999) - (b.hourlyEquiv || 999999);
-          if (sortVal === 'NEWEST') return (b.addedOrder || 0) - (a.addedOrder || 0);
-          return (b.score || 0) - (a.score || 0);
-        });
-        return list;
-      }
-
-      const searchQ = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
-      const workTypeVal = document.getElementById('workTypeFilter')?.value || 'ALL';
-      const walletVal = document.getElementById('walletFilter')?.value || 'ALL';
-      const skillVal = document.getElementById('skillFilter')?.value || 'ALL';
-      const sortVal = document.getElementById('sortFilter')?.value || 'NEWEST';
-
-      const list = pool.filter(item => {
-        if (appState.activeCategory !== 'ALL' && item.category !== appState.activeCategory) return false;
-        if (workTypeVal !== 'ALL' && item.workType !== workTypeVal) return false;
-        if (walletVal !== 'ALL' && !(item.wallets || []).includes(walletVal)) return false;
-        if (skillVal !== 'ALL' && item.skill !== skillVal) return false;
-        if (appState.topPayoutsOnly && item.score < 75) return false;
-
-        if (searchQ) {
-          const blob = `${item.title || ''} ${item.plainEnglish || ''} ${item.pitch || ''} ${item.catch || ''} ${item.category || ''} ${item.skill || ''} ${(item.wallets || []).join(' ')}`.toLowerCase();
-          if (!blob.includes(searchQ)) return false;
-        }
-        return true;
-      });
-
-      list.sort((a, b) => {
-        if (a.sponsored && !b.sponsored && !appState.topPayoutsOnly) return -1;
-        if (!a.sponsored && b.sponsored && !appState.topPayoutsOnly) return 1;
-        if (sortVal === 'SCORE') return (b.score || 0) - (a.score || 0);
-        if (sortVal === 'RATE') return (b.hourlyEquiv || 0) - (a.hourlyEquiv || 0);
-        return (b.addedOrder || 0) - (a.addedOrder || 0);
-      });
-      return list;
-    }
-
-    function toggleSpecsDrawer(btn) {
-      const panel = btn.nextElementSibling;
-      if (!panel) return;
-      const isHidden = panel.classList.toggle('hidden');
-      const chev = btn.querySelector('.chev');
-      if (chev) chev.textContent = isHidden ? '▾' : '▴';
-    }
-
-    function renderFeed() {
-      const container = document.getElementById('feedContainer');
-      const emptyState = document.getElementById('emptyState');
-      const emptyTitle = document.getElementById('emptyStateTitle');
-      const emptyDesc = document.getElementById('emptyStateDesc');
-      const loadMoreWrapper = document.getElementById('loadMoreWrapper');
-      const loadMoreLabel = document.getElementById('loadMoreLabel');
-      const summaryEl = document.getElementById('resultsSummary');
-
-      const filtered = getFilteredOpportunities();
-      const totalFiltered = filtered.length;
-      const visibleItems = filtered.slice(0, appState.visibleLimit);
-      const noun = appState.activeVertical === 'INSURANCE' ? 'reviewed insurance & HMO plans' : 'payout-tested opportunities';
-
-      summaryEl.innerHTML = `Showing <span class="font-bold text-slate-900 dark:text-white">${visibleItems.length}</span> of ${totalFiltered} ${noun}`;
-
-      if (totalFiltered === 0) {
-        container.innerHTML = '';
-        emptyState.classList.remove('hidden');
-        loadMoreWrapper.classList.add('hidden');
-        if (appState.activeVertical === 'INSURANCE' && (appState.activeCategory === 'Life & Critical Illness' || appState.activeCategory === 'Accident & Income')) {
-          emptyTitle.textContent = `${appState.activeCategory} reviews coming in our next batch`;
-          emptyDesc.textContent = 'We are currently auditing pure Term Life vs. VUL fee traps and personal accident policies. Switch back to All Insurance & HMOs to compare all 16 reviewed plans.';
-        } else {
-          emptyTitle.textContent = 'No listings match those filters';
-          emptyDesc.textContent = 'Try clearing your search term or resetting your filters.';
-        }
-        return;
-      }
-
-      emptyState.classList.add('hidden');
-      const remaining = totalFiltered - visibleItems.length;
-      if (remaining > 0) {
-        loadMoreWrapper.classList.remove('hidden');
-        loadMoreLabel.textContent = `Load More Listings (${remaining} remaining)`;
-      } else {
-        loadMoreWrapper.classList.add('hidden');
-      }
-
-      if (appState.feedView === 'rows') {
-        container.className = 'space-y-2.5';
-        container.innerHTML = visibleItems.map((item, idx) => {
-          const gauge = getBsMeterBadge(item.score);
-          const activeLensText = formatJargon(appState.masterLens === 'pitch' ? item.pitch : item.catch);
-          const activeLensTag = appState.masterLens === 'pitch' ? 'THE PITCH:' : 'THE CATCH:';
-          const activeLensColor = appState.masterLens === 'pitch'
-            ? 'text-emerald-700 dark:text-emerald-400'
-            : 'text-amber-700 dark:text-amber-400';
-
-          return `
-            <article class="rounded-2xl border ${item.score < 55 ? 'border-rose-500/40 bg-rose-500/[0.03]' : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0f1624]'} p-4 shadow-2xs transition-colors">
-              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-                <div class="space-y-1.5 flex-1">
-                  <div class="flex flex-wrap items-center gap-2">
-                    ${appState.topPayoutsOnly ? `<span class="px-2 py-0.5 rounded-md font-mono text-[11px] font-extrabold bg-amber-500 text-slate-950">#${idx + 1}</span>` : ''}
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${gauge.classes}">${gauge.text}</span>
-                    <span class="px-2 py-0.5 rounded-md font-mono text-xs font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white">${escapeHtml(item.rate)}</span>
-                    <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">${escapeHtml(item.subCategory || item.workType)} · ${escapeHtml(item.workSetup || item.skill)}</span>
-                  </div>
-                  <h3 class="text-sm sm:text-base font-extrabold text-slate-950 dark:text-white">${escapeHtml(item.title)}</h3>
-                  <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-                    <strong class="${activeLensColor}">${activeLensTag}</strong> ${activeLensText}
-                  </p>
-                </div>
-                <div class="flex items-center justify-between lg:justify-end gap-2.5 shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100 dark:border-slate-800">
-                  <div class="flex flex-wrap gap-1">
-                    ${(item.wallets || []).map(w => `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${escapeHtml(w)}</span>`).join('')}
-                  </div>
-                  <a href="${escapeHtml(item.sourceUrl || '#')}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold ${item.score < 55 ? 'bg-rose-600 hover:bg-rose-500 text-white' : 'bg-slate-900 hover:bg-slate-800 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-slate-950'} transition-colors">
-                    <span>${item.score < 55 ? '🚨 Read scam warning' : '👉 Like it? Apply here'}</span>
-                    <span>↗</span>
-                  </a>
-                </div>
-              </div>
-            </article>
-          `;
-        }).join('');
-        return;
-      }
-
-      container.className = 'grid grid-cols-1 lg:grid-cols-2 gap-4';
-      container.innerHTML = visibleItems.map((item, idx) => {
-        const gauge = getBsMeterBadge(item.score);
-        const isScam = item.score < 55;
-        const isIns = isInsuranceItem(item);
-        const cardBorder = item.sponsored
-          ? 'border-2 border-emerald-500/50 bg-white dark:bg-[#0f1624]'
-          : isScam
-            ? 'border-2 border-rose-500/45 bg-rose-500/[0.03] dark:bg-rose-950/15'
-            : 'border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#0f1624]';
-
-        const primaryBox = appState.masterLens === 'pitch'
-          ? {
-              label: '✨ THE PITCH (What They Advertise)',
-              text: formatJargon(item.pitch),
-              boxClass: 'bg-emerald-500/[0.07] dark:bg-emerald-950/25 border-emerald-500/30 text-slate-800 dark:text-slate-200',
-              titleClass: 'text-emerald-800 dark:text-emerald-300'
-            }
-          : {
-              label: '⚠️ THE CATCH (Hidden Fine Print & Realities)',
-              text: formatJargon(item.catch),
-              boxClass: isScam
-                ? 'bg-rose-500/10 border-rose-500/35 text-rose-950 dark:text-rose-200'
-                : 'bg-amber-500/[0.08] dark:bg-amber-950/25 border-amber-500/30 text-slate-800 dark:text-slate-200',
-              titleClass: isScam ? 'text-rose-700 dark:text-rose-300' : 'text-amber-800 dark:text-amber-300'
-            };
-
-        const secondaryBox = appState.masterLens === 'pitch'
-          ? { label: '⚠️ THE CATCH:', text: formatJargon(item.catch), textClass: 'text-amber-800 dark:text-amber-300' }
-          : { label: '✨ THE PITCH:', text: formatJargon(item.pitch), textClass: 'text-emerald-700 dark:text-emerald-400' };
-
-        const insQuickBadges = isIns ? `
-          <span class="px-2 py-0.5 rounded-md ${item.pecCovered ? 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300' : 'bg-slate-100 dark:bg-slate-800/90'}">
-            ${item.pecCovered ? '✅' : '⏳'} ${formatJargon('PEC')}: ${item.pecCovered ? 'Covered' : 'Wait / Excl.'}
-          </span>
-          <span class="px-2 py-0.5 rounded-md ${item.top6Hospitals ? 'bg-sky-500/15 text-sky-800 dark:text-sky-300' : 'bg-slate-100 dark:bg-slate-800/90'}">
-            🏥 Top 6: ${item.top6Hospitals ? 'Included' : 'Excluded'}
-          </span>
-        ` : '';
-
-        const insSpecsDrawer = isIns && item.specs ? `
-          <div>
-            <button type="button" onclick="toggleSpecsDrawer(this)" class="w-full flex items-center justify-between px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/90 hover:border-emerald-500 text-xs font-extrabold text-slate-800 dark:text-slate-200 transition-colors cursor-pointer">
-              <span>📋 Full HMO Coverage Checklist (6 Key Specs)</span>
-              <span class="chev font-mono">▾</span>
-            </button>
-            <div class="hidden mt-2 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 p-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[11px] leading-relaxed">
-              <div><strong class="text-slate-900 dark:text-white">${formatJargon('PEC')}:</strong> <span class="text-slate-700 dark:text-slate-300">${formatJargon(item.specs.pec)}</span></div>
-              <div><strong class="text-slate-900 dark:text-white">Inpatient &amp; ER:</strong> <span class="text-slate-700 dark:text-slate-300">${formatJargon(item.specs.inpatientEr)}</span></div>
-              <div><strong class="text-slate-900 dark:text-white">Top 6 Hospitals:</strong> <span class="text-slate-700 dark:text-slate-300">${formatJargon(item.specs.top6)}</span></div>
-              <div><strong class="text-slate-900 dark:text-white">Outpatient &amp; Labs:</strong> <span class="text-slate-700 dark:text-slate-300">${formatJargon(item.specs.outpatientLabs)}</span></div>
-              <div><strong class="text-slate-900 dark:text-white">Dental &amp; ${formatJargon('APE')}:</strong> <span class="text-slate-700 dark:text-slate-300">${formatJargon(item.specs.dentalApe)}</span></div>
-              <div><strong class="text-slate-900 dark:text-white">Room &amp; ${formatJargon('MBL')}:</strong> <span class="text-slate-700 dark:text-slate-300">${formatJargon(item.specs.roomMbl)}</span></div>
-            </div>
-          </div>
-        ` : '';
-
-        return `
-          <article class="rounded-2xl ${cardBorder} p-5 shadow-sm flex flex-col justify-between gap-4 transition-colors">
-            <div class="space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  ${appState.topPayoutsOnly ? `<span class="px-2 py-0.5 rounded-md font-mono text-[11px] font-extrabold bg-amber-500 text-slate-950">#${idx + 1}</span>` : ''}
-                  ${item.sponsored ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-emerald-500 text-slate-950">★ Verified Hiring</span>` : ''}
-                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${gauge.classes}">${gauge.text}</span>
-                </div>
-                <span class="font-mono text-xs sm:text-sm font-extrabold text-slate-950 dark:text-white bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-lg">${escapeHtml(item.rate)}</span>
-              </div>
-
-              <div>
-                <h3 class="text-base sm:text-lg font-extrabold text-slate-950 dark:text-white leading-snug">${escapeHtml(item.title)}</h3>
-                <div class="flex flex-wrap items-center gap-1.5 mt-2 text-[11px] font-semibold text-slate-600 dark:text-slate-400">
-                  <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800/90">${escapeHtml(item.subCategory || item.workType)}</span>
-                  ${item.workSetup ? `<span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800/90">${escapeHtml(item.workSetup)}</span>` : ''}
-                  ${isIns ? insQuickBadges : `<span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800/90">${escapeHtml(item.skill)}</span>`}
-                </div>
-              </div>
-
-              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${formatJargon(item.plainEnglish)}</p>
-
-              <div class="rounded-xl border p-3.5 space-y-1 ${primaryBox.boxClass}">
-                <div class="text-[11px] font-mono font-extrabold uppercase tracking-wider ${primaryBox.titleClass}">${primaryBox.label}</div>
-                <p class="text-xs sm:text-sm font-medium leading-relaxed">${primaryBox.text}</p>
-              </div>
-
-              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed px-0.5">
-                <strong class="${secondaryBox.textClass}">${secondaryBox.label}</strong> ${secondaryBox.text}
-              </p>
-
-              ${insSpecsDrawer}
-
-              <div class="rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-800 p-3 space-y-1.5 text-xs">
-                <div class="text-slate-700 dark:text-slate-300">
-                  <strong class="text-slate-900 dark:text-white">${isIns ? '🏥 Claims & LOA Rail:' : '💳 PH Payout Rail:'}</strong> ${formatJargon(item.payoutRail)}
-                </div>
-                <div class="text-slate-600 dark:text-slate-400">
-                  <strong class="text-slate-900 dark:text-white">📋 Requirements:</strong> ${formatJargon(item.requirements)}
-                </div>
-              </div>
-            </div>
-
-            <div class="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
-              <div class="flex flex-wrap items-center gap-1.5">
-                ${(item.wallets || []).map(w => `
-                  <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-sky-50 dark:bg-slate-800 text-sky-800 dark:text-cyan-300 border border-sky-200/70 dark:border-slate-700">${escapeHtml(w)}</span>
-                `).join('')}
-              </div>
-
-              <a href="${escapeHtml(item.sourceUrl || '#')}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-extrabold transition-all ${isScam ? 'bg-rose-600 hover:bg-rose-500 text-white' : 'bg-slate-900 hover:bg-slate-800 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-slate-950 shadow-2xs'}">
-                <span>${isScam ? '🚨 Read scam warning' : '👉 Like it? Apply here'}</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    async function loadLiveDailyFeed() {
-      const feedUrls = [
-        `./daily_feed.json?t=${Date.now()}`,
-        `https://raw.githubusercontent.com/listentolofi/bsornot-site/main/daily_feed.json?t=${Date.now()}`
-      ];
-
-      for (const feedUrl of feedUrls) {
-        try {
-          const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-          const timeoutId = controller ? setTimeout(() => controller.abort(), 3500) : null;
-          const res = await fetch(feedUrl, { cache: 'no-store', signal: controller?.signal });
-          if (timeoutId) clearTimeout(timeoutId);
-          if (!res.ok) continue;
-          const data = await res.json();
-          const remoteList = Array.isArray(data) ? data : (Array.isArray(data.listings) ? data.listings : []);
-          const validList = remoteList.filter(item => item && item.id && item.title);
-          if (validList.length > 0) {
-            const existingIds = new Set(appState.opportunities.map(o => o.id));
-            const freshItems = validList.filter(item => !existingIds.has(item.id));
-            if (freshItems.length > 0) {
-              appState.opportunities = [...freshItems, ...appState.opportunities];
-              updateLiveCounterBadge();
-              renderCategoryPills();
-              renderFeed();
-            }
-            return;
-          }
-        } catch (_) {}
-      }
-    }
-
-    async function initVisitorCounter() {
-      const displayEl = document.getElementById('visitorCountValue');
-      if (!displayEl) return;
-
-      const sessionKey = 'bsornot_visit_counted_v1';
-      const localCountKey = 'bsornot_fallback_visits_v1';
-      const alreadyCounted = safeGetStorage(window.sessionStorage, sessionKey) === '1';
-      const endpoint = alreadyCounted
-        ? 'https://api.counterapi.dev/v1/bsornot-com/site-visits'
-        : 'https://api.counterapi.dev/v1/bsornot-com/site-visits/up';
-
-      try {
-        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        const timeoutId = controller ? setTimeout(() => controller.abort(), 3000) : null;
-        const res = await fetch(endpoint, { cache: 'no-store', signal: controller?.signal });
-        if (timeoutId) clearTimeout(timeoutId);
-        if (!res.ok) throw new Error('Counter error');
-        const data = await res.json();
-        const count = Number(data.count);
-        if (!Number.isNaN(count) && count > 0) {
-          safeSetStorage(window.sessionStorage, sessionKey, '1');
-          safeSetStorage(window.localStorage, localCountKey, String(count));
-          displayEl.textContent = `${count.toLocaleString()} Visitors`;
-          return;
-        }
-        throw new Error('Bad count');
-      } catch (_) {
-        let localCount = parseInt(safeGetStorage(window.localStorage, localCountKey) || '128', 10);
-        if (Number.isNaN(localCount)) localCount = 128;
-        if (!alreadyCounted) {
-          localCount += 1;
-          safeSetStorage(window.sessionStorage, sessionKey, '1');
-          safeSetStorage(window.localStorage, localCountKey, String(localCount));
-        }
-        displayEl.textContent = `${localCount.toLocaleString()} Visitors`;
-      }
-    }
-
-    function syncUsdCalculator(rawUsd) {
-      const usd = Number(rawUsd) || 500;
-      const grossPhp = usd * 58.0;
-      const wiseNet = Math.round(grossPhp * 0.991 - 35);
-      const localBankNet = Math.round(grossPhp * 0.9905 - 50);
-      const paypalNet = Math.round(grossPhp * 0.955);
-
-      document.getElementById('usdAmountDisplay').textContent = `$${usd.toLocaleString()} USD`;
-      document.getElementById('wiseNetPhp').textContent = `~₱${wiseNet.toLocaleString()} net`;
-      document.getElementById('localBankNetPhp').textContent = `~₱${localBankNet.toLocaleString()} net`;
-      document.getElementById('paypalNetPhp').textContent = `~₱${paypalNet.toLocaleString()} net`;
-    }
-
-    function openWalletsModal() {
-      syncUsdCalculator(document.getElementById('usdSlider')?.value || 500);
-      document.getElementById('walletsModal').classList.remove('hidden');
-    }
-
-    function closeWalletsModal() {
-      document.getElementById('walletsModal').classList.add('hidden');
-    }
-
-    function handlePartnerClick(label) {
-      showToast(`${label} — Ready for your Phase 3 partner tracking URL!`);
-    }
-
-    const LEGAL_CONTENT = {
-      privacy: {
-        title: 'Privacy Policy (Philippine Data Privacy Act / RA 10173)',
-        html: `
-          <p><strong>Effective Date:</strong> November 2026 · <strong>Controller:</strong> BS or Not? (bsornot.com)</p>
-          <p><strong>1. Minimal Data Collection:</strong> BS or Not? is designed as a free, no-login public directory. We do not require account registration, government IDs, or payment details to browse job, gig, or insurance listings.</p>
-          <p><strong>2. Local Browser Storage &amp; Analytics:</strong> We use standard browser <code>localStorage</code> solely to remember your dark/light theme preference and a privacy-friendly page-view counter. Third-party analytics or ad networks (such as Google AdSense) may use standard cookies to serve relevant, non-intrusive ads.</p>
-          <p><strong>3. Your Rights Under RA 10173:</strong> Under the Philippine Data Privacy Act of 2012, you have the right to access, correct, or request deletion of any personal correspondence you voluntarily email to <a href="mailto:admin@bsornot.com" class="text-emerald-600 dark:text-emerald-400 underline">admin@bsornot.com</a>.</p>
-        `
+        score: 75,
+        rate: '₱400–₱900 per test ($7–$15)',
+        hourlyEquiv: 550,
+        title: 'Website & Mobile App Usability / Bug Tester',
+        wallets: ['PayPal'],
+        plainEnglish: 'Record your screen and voice while testing checkout flows, forms, or sign-up steps on a real website or app.',
+        pitch: 'Short 10–20 minute sessions you can do between other tasks whenever a screener matches your profile.',
+        catchText: 'Most screeners disqualify you after a few questions, payout thresholds apply, and test invites are sporadic.',
+        applyUrl: 'https://www.usertesting.com'
       },
-      terms: {
-        title: 'Terms of Use & Consumer-Advocate Disclaimer',
-        html: `
-          <p><strong>1. Independent Editorial Curation:</strong> BS or Not? aggregates publicly available remote roles, local BPO/corporate openings, AI training platforms, user-testing opportunities, and Philippine/global health plans. We are not a recruitment agency or insurance broker and never charge applicants placement or consultation fees.</p>
-          <p><strong>2. Verify Before Applying:</strong> While our team screens every listing for Philippine eligibility and summarizes key policy terms, compensation rates, premiums, FX conversions ($1 ≈ ₱58), and policy riders may change on the provider's official page.</p>
-          <p><strong>3. Safety Rule:</strong> Never pay upfront "VIP task deposits," training bonds in cash, or crypto transfers to unlock salaries. Report suspicious listings to <a href="mailto:admin@bsornot.com" class="text-emerald-600 dark:text-emerald-400 underline">admin@bsornot.com</a>.</p>
-        `
+      {
+        id: 'program-manager-remote-ops',
+        addedOrder: 12,
+        addedToday: true,
+        workType: 'Full-Time Roles',
+        workSetup: '100% Remote',
+        category: 'Operations & Leadership',
+        skill: 'Supervisor / Manager / Exec',
+        score: 87,
+        rate: '₱95,000–₱145,000/mo',
+        hourlyEquiv: 835,
+        title: 'Remote Operations / Account Program Manager',
+        wallets: ['Wise', 'Local Bank'],
+        plainEnglish: 'Own cross-functional delivery timelines, workflow SOPs, reporting cadence, and client retention across accounts.',
+        pitch: 'High compensation ceiling for experienced managers who can run processes without micromanagement.',
+        catchText: 'Longer interview loops, high stakes on deliverables, and potential time-zone/on-call expectations during launches.',
+        applyUrl: 'https://www.linkedin.com/jobs'
+      }
+    ];
+
+    // =========================================================================
+    // 2. INSURANCE & HMO COMPARISON DATASET
+    // =========================================================================
+    const INSURANCE_PLANS = [
+      {
+        id: 'medicard-rxer-ph',
+        addedOrder: 1,
+        provider: 'MediCard Philippines',
+        planName: 'RxER + Outpatient / Prepaid Health Card',
+        scope: 'PH',
+        coversPEC: false,
+        top6Hospitals: true,
+        startingPriceLabel: '₱2,500–₱9,800/yr',
+        priceSortValue: 2500,
+        score: 86,
+        highlights: ['ER & Outpatient Access', 'Wide PH Clinic Network', 'Fast Approval'],
+        plainEnglish: 'Covers emergency room care and/or outpatient consultations in the Philippines without buying a full multi-hundred-thousand-peso medical policy.',
+        pitch: 'Affordable entry point for emergency room visits, lab tests, and doctor checkups across major Philippine cities and accredited clinics.',
+        catchText: 'Low per-illness or per-event limits, no coverage for pre-existing conditions (PEC) on standard prepaid tiers, and room-rate/hospital tier caps if admitted.',
+        applyUrl: 'https://www.medicardphils.com'
       },
-      disclosure: {
-        title: 'Affiliate & Partner Transparency Disclosure',
-        html: `
-          <p><strong>How BS or Not? Stays Free for Filipino Workers:</strong></p>
-          <p><strong>1. Partner Links:</strong> Certain links inside our <em>Cashout Wallets &amp; Fee Savers</em> tool or product reviews (such as Wise, Involve Asia, or partner health plans) may be affiliate links. If you sign up or purchase through those links, BS or Not? may earn a referral commission at <strong>zero extra cost to you</strong>.</p>
-          <p><strong>2. Zero Pay-to-Fake-Score Policy:</strong> Affiliate partnerships never alter our BS-Meter scores or hide downsides. Every card openly displays its real catch, waiting period, or fee alongside competitors.</p>
-          <p><strong>3. Sponsored "Verified Hiring" Slots:</strong> Clearly labeled <em>★ Verified Hiring</em> placements are paid employer listings that must still disclose base salary, shift hours, and hidden catches upfront.</p>
-        `
-      }
-    };
-
-    function openLegalModal(tabKey = 'privacy') {
-      const section = LEGAL_CONTENT[tabKey] || LEGAL_CONTENT.privacy;
-      document.getElementById('legalModalTitle').textContent = section.title;
-      document.getElementById('legalModalBody').innerHTML = section.html;
-
-      ['privacy', 'terms', 'disclosure'].forEach(key => {
-        const btn = document.getElementById(`legalTab-${key}`);
-        if (!btn) return;
-        btn.className = key === tabKey
-          ? 'px-3 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer bg-emerald-500 text-slate-950'
-          : 'px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
-      });
-
-      document.getElementById('legalModal').classList.remove('hidden');
-    }
-
-    function closeLegalModal() {
-      document.getElementById('legalModal').classList.add('hidden');
-    }
-
-    let toastTimer = null;
-    function showToast(msg) {
-      const toast = document.getElementById('toastBanner');
-      const toastMsg = document.getElementById('toastMessage');
-      toastMsg.textContent = msg;
-      toast.classList.remove('hidden');
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-      }, 3400);
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeWalletsModal();
-        closeLegalModal();
-      }
-    });
-
-    window.addEventListener('DOMContentLoaded', () => {
-      initTheme();
-      updateLiveCounterBadge();
-      renderCategoryPills();
-      updateMasterLensUI();
-      updateFeedViewUI();
-      renderFeed();
-      setTimeout(() => {
-        loadLiveDailyFeed();
-        initVisitorCounter();
-      }, 150);
-    });
-  </script>
+      {
+        id: 'maxicare-prima-eride',
+        addedOrder: 2,
+        provider: 'Maxicare',
+        planName: 'PRIMA / EReady Health Plans',
+        scope: 'PH',
+        coversPEC: false,
+        top6Hospitals: true,
+        startingPriceLabel: '₱1,499–₱11,500/yr',
+        priceSortValue: 1499,
+        score: 84,
+        highlights: ['Maxicare Primary Care Clinics', 'ER Coverage', 'Easy Digital Buy'],
+        plainEnglish: 'Budget-friendly emergency and primary care plans focused on accredited clinics and hospital ERs in the Philippines.',
+        pitch: 'Low starting price with straightforward online purchase and broad recognition across Philippine hospitals.',
+        catchText: 'Primary care clinics have specific rules/locations, room-and-board limits apply on ER/confinement tiers, and PEC is generally excluded.',
+        applyUrl: 'https://www.maxicare.com.ph'
+      },
+      {
+        id: 'pacific-cross-select-ph',
+        addedOrder: 3,
+        provider: 'Pacific Cross Philippines',
+        planName: 'Select / Blue Royale Medical Plan',
+        scope: 'PH',
+        coversPEC: true,
+        top6Hospitals: true,
+        startingPriceLabel: '₱18,000+/yr (age-based)',
+        priceSortValue: 18000,
+        score: 89,
+        highlights: ['High Annual Benefit Limit', 'Top PH Hospitals', 'PEC Underwriting Option'],
+        plainEnglish: 'Comprehensive medical insurance built for serious hospitalizations, surgeries, and high medical bills—not just minor checkups.',
+        pitch: 'Much higher coverage limits for major inpatient confinement than basic prepaid HMOs, with clear policy schedules and hospital access.',
+        catchText: 'Premiums rise with age, pre-existing conditions (PEC) may face waiting periods, loadings, or exclusions after underwriting, and reimbursement vs. direct LOA rules matter.',
+        applyUrl: 'https
