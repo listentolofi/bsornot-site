@@ -32,7 +32,7 @@ PHT = timezone(timedelta(hours=8))
 
 OUTPUT_FILE = "daily_feed.json"
 MAX_ITEMS_TO_KEEP = 65
-MAX_NEW_PER_RUN = 25
+MAX_NEW_PER_RUN = 10
 
 # Legal, public RSS feeds & open APIs (No login walls, no paywalls)
 PUBLIC_SOURCES = [
@@ -304,13 +304,10 @@ def parse_sources() -> list[dict]:
 
 def enrich_with_gemini(candidate: dict, api_key: str, order_num: int) -> dict | None:
     """
-    Calls Gemini API to verify PH eligibility and generate an original
-    'What's the gig?' + 'The Pitch vs. The Catch' JSON card.
+    Calls Gemini API with automatic retry and fallback model to verify PH eligibility
+    and generate an original 'What's the gig?' + 'The Pitch vs. The Catch' JSON card.
     """
-    endpoint = (
-        "https://generativelanguage.googleapis.com/v1beta/models/"
-        f"gemini-flash-latest:generateContent?key={api_key}"
-    )
+    models_to_try = ["gemini-flash-latest", "gemini-2.5-flash-lite"]
 
     prompt = f"""
 You are the lead consumer-advocate editor for BS or Not? (bsornot.com), a Philippine career & gig transparency platform.
@@ -356,46 +353,61 @@ Raw Posting Data:
         }
     ).encode("utf-8")
 
-    req = urllib.request.Request(
-        endpoint,
-        data=payload,
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
+    for model_name in models_to_try:
+        endpoint = (
+            "https://generativelanguage.googleapis.com/v1beta/models/"
+            f"{model_name}:generateContent?key={api_key}"
+        )
+        req = urllib.request.Request(
+            endpoint,
+            data=payload,
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=45) as resp:
+                body = json.loads(resp.read().decode("utf-8"))
+                text = body["candidates"][0]["content"]["parts"][0]["text"].strip()
+                parsed = json.loads(text)
+                if not parsed.get("eligible_ph"):
+                    return None
 
-    try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            body = json.loads(resp.read().decode("utf-8"))
-            text = body["candidates"][0]["content"]["parts"][0]["text"].strip()
-            parsed = json.loads(text)
-            if not parsed.get("eligible_ph"):
-                return None
+                return {
+                    "id": candidate["id"],
+                    "addedOrder": order_num,
+                    "addedToday": True,
+                    "workType": parsed.get("workType", "Full-Time Roles"),
+                    "workSetup": parsed.get("workSetup", "100% Remote"),
+                    "category": parsed.get("category", "Remote Jobs & VA"),
+                    "skill": parsed.get("skill", "Skilled / Portfolio"),
+                    "score": int(parsed.get("score", 85)),
+                    "rate": parsed.get("rate", "Competitive USD/PHP Rate"),
+                    "hourlyEquiv": int(parsed.get("hourlyEquiv", 450)),
+                    "title": parsed.get("title", candidate["raw_title"]),
+                    "wallets": parsed.get("wallets") or ["Wise", "Local Bank"],
+                    "plainEnglish": parsed.get("plainEnglish", ""),
+                    "pitch": parsed.get("pitch", ""),
+                    "catch": parsed.get("catch", ""),
+                    "payoutRail": parsed.get("payoutRail", "Wise / Local Bank PHP transfer"),
+                    "requirements": parsed.get("requirements", "Relevant experience & reliable fiber internet."),
+                    "directCareers": True,
+                    "sourceLabel": f"Public Feed ({candidate['source']} — Direct Link)",
+                    "sourceUrl": candidate["url"],
+                }
+        except urllib.error.HTTPError as exc:
+            if exc.code in (429, 503):
+                print(f"[INFO] {model_name} busy ({exc.code}), waiting 8s before fallback...")
+                time.sleep(8)
+                continue
+            print(f"[WARN] Gemini enrichment failed for '{candidate['raw_title']}': {exc}")
+            return None
+        except Exception as exc:
+            print(f"[INFO] {model_name} timeout/error ({exc}), trying fallback...")
+            time.sleep(4)
+            continue
 
-            return {
-                "id": candidate["id"],
-                "addedOrder": order_num,
-                "addedToday": True,
-                "workType": parsed.get("workType", "Full-Time Roles"),
-                "workSetup": parsed.get("workSetup", "100% Remote"),
-                "category": parsed.get("category", "Remote Jobs & VA"),
-                "skill": parsed.get("skill", "Skilled / Portfolio"),
-                "score": int(parsed.get("score", 85)),
-                "rate": parsed.get("rate", "Competitive USD/PHP Rate"),
-                "hourlyEquiv": int(parsed.get("hourlyEquiv", 450)),
-                "title": parsed.get("title", candidate["raw_title"]),
-                "wallets": parsed.get("wallets") or ["Wise", "Local Bank"],
-                "plainEnglish": parsed.get("plainEnglish", ""),
-                "pitch": parsed.get("pitch", ""),
-                "catch": parsed.get("catch", ""),
-                "payoutRail": parsed.get("payoutRail", "Wise / Local Bank PHP transfer"),
-                "requirements": parsed.get("requirements", "Relevant experience & reliable fiber internet."),
-                "directCareers": True,
-                "sourceLabel": f"Public Feed ({candidate['source']} — Direct Link)",
-                "sourceUrl": candidate["url"],
-            }
-    except Exception as exc:
-        print(f"[WARN] Gemini enrichment failed for '{candidate['raw_title']}': {exc}")
-        return None
+    print(f"[WARN] All models busy for '{candidate['raw_title']}' — will retry next run.")
+    return None
 
 
 def load_existing_feed() -> list[dict]:
@@ -453,7 +465,7 @@ def main():
             enriched["scrapedDatePHT"] = today_str
             newly_added.append(enriched)
             print(f"[ADDED] {enriched['title']}")
-        time.sleep(1.5)
+        time.sleep(6.5)
 
     combined = (newly_added + existing_items)[:MAX_ITEMS_TO_KEEP]
 
