@@ -1,9 +1,53 @@
 {
-  "updatedAt": "2026-11-29T12:45:13.264892+00:00",
+  "updatedAt": "2026-11-29T18:35:23.609802+00:00",
   "items": [
     {
-      "id": "rss-1189cb9f26",
+      "id": "rss-777d21fe35",
       "addedOrder": 1,
+      "addedToday": true,
+      "workType": "Part-Time & Freelance",
+      "workSetup": "100% Remote",
+      "category": "AI Training & Micro-Tasks",
+      "skill": "Supervisor / Manager / Exec",
+      "score": 81,
+      "rate": "₱550–₱1,000/hr ($9–$17)",
+      "hourlyEquiv": 775,
+      "title": "GitLab: Customer Experience Enablement Lead",
+      "wallets": [
+        "Wise",
+        "PayPal",
+        "Local Bank"
+      ],
+      "plainEnglish": "Headquarters: Remote, United States GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce securi...",
+      "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
+      "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
+      "applyUrl": "https://weworkremotely.com/remote-jobs/gitlab-customer-experience-enablement-lead"
+    },
+    {
+      "id": "rss-b39f59eed4",
+      "addedOrder": 2,
+      "addedToday": true,
+      "workType": "Part-Time & Freelance",
+      "workSetup": "100% Remote",
+      "category": "AI Training & Micro-Tasks",
+      "skill": "Supervisor / Manager / Exec",
+      "score": 81,
+      "rate": "₱550–₱1,000/hr ($9–$17)",
+      "hourlyEquiv": 775,
+      "title": "Zscaler: Director, Sales Engineering - SLED",
+      "wallets": [
+        "Wise",
+        "PayPal",
+        "Local Bank"
+      ],
+      "plainEnglish": "Headquarters: Remote - USA Zscaler (NASDAQ: ZS) accelerates digital transformation so customers can be more agile, efficient, resilient, and secure. The Zscaler Zero Trust Exchange platform protects thousands o...",
+      "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
+      "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
+      "applyUrl": "https://weworkremotely.com/remote-jobs/zscaler-director-sales-engineering-sled"
+    },
+    {
+      "id": "rss-1189cb9f26",
+      "addedOrder": 3,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -25,7 +69,7 @@
     },
     {
       "id": "rss-19bde1c2a1",
-      "addedOrder": 2,
+      "addedOrder": 4,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -47,7 +91,7 @@
     },
     {
       "id": "rss-68c86b8990",
-      "addedOrder": 3,
+      "addedOrder": 5,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -69,7 +113,7 @@
     },
     {
       "id": "rss-a42996498a",
-      "addedOrder": 4,
+      "addedOrder": 6,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -91,7 +135,7 @@
     },
     {
       "id": "rss-82db657f6f",
-      "addedOrder": 5,
+      "addedOrder": 7,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -113,7 +157,7 @@
     },
     {
       "id": "rss-3a7e283082",
-      "addedOrder": 6,
+      "addedOrder": 8,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -135,7 +179,7 @@
     },
     {
       "id": "rss-9d04eb64c7",
-      "addedOrder": 7,
+      "addedOrder": 9,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -157,7 +201,7 @@
     },
     {
       "id": "rss-eb24a9a6b6",
-      "addedOrder": 8,
+      "addedOrder": 10,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -179,7 +223,7 @@
     },
     {
       "id": "rss-e7bfaf91d3",
-      "addedOrder": 9,
+      "addedOrder": 11,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -201,7 +245,7 @@
     },
     {
       "id": "rss-af6a1aa476",
-      "addedOrder": 10,
+      "addedOrder": 12,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -223,7 +267,7 @@
     },
     {
       "id": "rss-564ededefb",
-      "addedOrder": 11,
+      "addedOrder": 13,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -245,7 +289,7 @@
     },
     {
       "id": "rss-7eabb73c29",
-      "addedOrder": 12,
+      "addedOrder": 14,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -267,7 +311,7 @@
     },
     {
       "id": "rss-bd8b2dc9df",
-      "addedOrder": 13,
+      "addedOrder": 15,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -286,50 +330,6 @@
       "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
       "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
       "applyUrl": "https://weworkremotely.com/remote-jobs/braze-email-deliverability-consultant"
-    },
-    {
-      "id": "rss-bfc25392da",
-      "addedOrder": 14,
-      "addedToday": true,
-      "workType": "Part-Time & Freelance",
-      "workSetup": "100% Remote",
-      "category": "AI Training & Micro-Tasks",
-      "skill": "Skilled / Portfolio",
-      "score": 81,
-      "rate": "₱550–₱1,000/hr ($9–$17)",
-      "hourlyEquiv": 775,
-      "title": "Volkswagen AG: Middle Contact Center Agent (Roadside Assistance)",
-      "wallets": [
-        "Wise",
-        "PayPal",
-        "Local Bank"
-      ],
-      "plainEnglish": "Headquarters: Portugal URL: https://www.volkswagenag.com/en.html Annual&nbsp;gross&nbsp;salary&nbsp;range:&nbsp; Min. 16,534 - Max. 18,893€ (depending on experience). Volkswagen Group Services is a Volkswagen G...",
-      "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
-      "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
-      "applyUrl": "https://weworkremotely.com/remote-jobs/volkswagen-ag-middle-contact-center-agent-roadside-assistance"
-    },
-    {
-      "id": "rss-7e7c39a977",
-      "addedOrder": 15,
-      "addedToday": true,
-      "workType": "Part-Time & Freelance",
-      "workSetup": "100% Remote",
-      "category": "AI Training & Micro-Tasks",
-      "skill": "Supervisor / Manager / Exec",
-      "score": 81,
-      "rate": "₱550–₱1,000/hr ($9–$17)",
-      "hourlyEquiv": 775,
-      "title": "Bare Funeral Group Pty Ltd: Customer Care <> Pet End of Life Arranger",
-      "wallets": [
-        "Wise",
-        "PayPal",
-        "Local Bank"
-      ],
-      "plainEnglish": "Headquarters: Australia URL: https://www.goodbyegoodboy.com.au At Goodbye Good Boy, we provide compassionate end of life services, supporting veterinary clinics and the families they care for during one of life...",
-      "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
-      "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
-      "applyUrl": "https://weworkremotely.com/remote-jobs/bare-funeral-group-pty-ltd-customer-care-pet-end-of-life-arranger"
     }
   ]
 }
