@@ -1,9 +1,75 @@
 {
-  "updatedAt": "2026-11-29T00:38:07.399990+00:00",
+  "updatedAt": "2026-11-29T06:49:18.980536+00:00",
   "items": [
     {
-      "id": "rss-82db657f6f",
+      "id": "rss-19bde1c2a1",
       "addedOrder": 1,
+      "addedToday": true,
+      "workType": "Part-Time & Freelance",
+      "workSetup": "100% Remote",
+      "category": "AI Training & Micro-Tasks",
+      "skill": "Supervisor / Manager / Exec",
+      "score": 81,
+      "rate": "₱550–₱1,000/hr ($9–$17)",
+      "hourlyEquiv": 775,
+      "title": "Glean: Resident Solutions Architect",
+      "wallets": [
+        "Wise",
+        "PayPal",
+        "Local Bank"
+      ],
+      "plainEnglish": "Headquarters: Remote - US About Glean: &nbsp; Glean is the Work AI platform that helps everyone work smarter with AI. What began as the industry’s most advanced enterprise search has evolved into a full-scale W...",
+      "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
+      "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
+      "applyUrl": "https://weworkremotely.com/remote-jobs/glean-resident-solutions-architect"
+    },
+    {
+      "id": "rss-68c86b8990",
+      "addedOrder": 2,
+      "addedToday": true,
+      "workType": "Part-Time & Freelance",
+      "workSetup": "100% Remote",
+      "category": "AI Training & Micro-Tasks",
+      "skill": "Supervisor / Manager / Exec",
+      "score": 81,
+      "rate": "₱550–₱1,000/hr ($9–$17)",
+      "hourlyEquiv": 775,
+      "title": "Stripe: Executive Advisory Programs Manager",
+      "wallets": [
+        "Wise",
+        "PayPal",
+        "Local Bank"
+      ],
+      "plainEnglish": "Headquarters: South San Francisco HQ, New York, Remote US Who we are About Stripe Stripe is a financial infrastructure platform for businesses. Millions of companies - from the world’s largest enterprises to th...",
+      "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
+      "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
+      "applyUrl": "https://weworkremotely.com/remote-jobs/stripe-executive-advisory-programs-manager"
+    },
+    {
+      "id": "rss-a42996498a",
+      "addedOrder": 3,
+      "addedToday": true,
+      "workType": "Part-Time & Freelance",
+      "workSetup": "100% Remote",
+      "category": "AI Training & Micro-Tasks",
+      "skill": "Supervisor / Manager / Exec",
+      "score": 81,
+      "rate": "₱550–₱1,000/hr ($9–$17)",
+      "hourlyEquiv": 775,
+      "title": "Smartsheet: Sr. Customer Success Manager - East",
+      "wallets": [
+        "Wise",
+        "PayPal",
+        "Local Bank"
+      ],
+      "plainEnglish": "Headquarters: -REMOTE, USA- For over 20 years, Smartsheet has empowered teams to manage work seamlessly and scale solutions smarter. Now, in our most ambitious chapter yet, we are uniting human teams with AI ag...",
+      "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
+      "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
+      "applyUrl": "https://weworkremotely.com/remote-jobs/smartsheet-sr-customer-success-manager-east"
+    },
+    {
+      "id": "rss-82db657f6f",
+      "addedOrder": 4,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -25,7 +91,7 @@
     },
     {
       "id": "rss-3a7e283082",
-      "addedOrder": 2,
+      "addedOrder": 5,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -47,7 +113,7 @@
     },
     {
       "id": "rss-9d04eb64c7",
-      "addedOrder": 3,
+      "addedOrder": 6,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -69,7 +135,7 @@
     },
     {
       "id": "rss-eb24a9a6b6",
-      "addedOrder": 4,
+      "addedOrder": 7,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -91,7 +157,7 @@
     },
     {
       "id": "rss-e7bfaf91d3",
-      "addedOrder": 5,
+      "addedOrder": 8,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -113,7 +179,7 @@
     },
     {
       "id": "rss-af6a1aa476",
-      "addedOrder": 6,
+      "addedOrder": 9,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -135,7 +201,7 @@
     },
     {
       "id": "rss-564ededefb",
-      "addedOrder": 7,
+      "addedOrder": 10,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -157,7 +223,7 @@
     },
     {
       "id": "rss-7eabb73c29",
-      "addedOrder": 8,
+      "addedOrder": 11,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -179,7 +245,7 @@
     },
     {
       "id": "rss-bd8b2dc9df",
-      "addedOrder": 9,
+      "addedOrder": 12,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -201,7 +267,7 @@
     },
     {
       "id": "rss-bfc25392da",
-      "addedOrder": 10,
+      "addedOrder": 13,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -223,7 +289,7 @@
     },
     {
       "id": "rss-7e7c39a977",
-      "addedOrder": 11,
+      "addedOrder": 14,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -245,7 +311,7 @@
     },
     {
       "id": "rss-07bae2ad24",
-      "addedOrder": 12,
+      "addedOrder": 15,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -264,72 +330,6 @@
       "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
       "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
       "applyUrl": "https://weworkremotely.com/remote-jobs/one-world-global-services-greek-wolof"
-    },
-    {
-      "id": "rss-dd904b907a",
-      "addedOrder": 13,
-      "addedToday": true,
-      "workType": "Part-Time & Freelance",
-      "workSetup": "100% Remote",
-      "category": "AI Training & Micro-Tasks",
-      "skill": "Supervisor / Manager / Exec",
-      "score": 81,
-      "rate": "₱550–₱1,000/hr ($9–$17)",
-      "hourlyEquiv": 775,
-      "title": "Cypress Global Services, Inc: Customer Support Rep (CSR) US Night shift - Work from home",
-      "wallets": [
-        "Wise",
-        "PayPal",
-        "Local Bank"
-      ],
-      "plainEnglish": "Headquarters: Navi Mumbai, Maharashtra, India URL: http://www.cypressgs.com Company Description Cypress Global Services (CGS) is a growing Information Technology&nbsp;(IT) Services firm based in North Houston, ...",
-      "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
-      "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
-      "applyUrl": "https://weworkremotely.com/remote-jobs/cypress-global-services-inc-customer-support-rep-csr-us-night-shift-work-from-home"
-    },
-    {
-      "id": "rss-ded8e45ae3",
-      "addedOrder": 14,
-      "addedToday": true,
-      "workType": "Part-Time & Freelance",
-      "workSetup": "100% Remote",
-      "category": "AI Training & Micro-Tasks",
-      "skill": "Supervisor / Manager / Exec",
-      "score": 81,
-      "rate": "₱550–₱1,000/hr ($9–$17)",
-      "hourlyEquiv": 775,
-      "title": "Abnormal: Director, Customer Success - Public Sector",
-      "wallets": [
-        "Wise",
-        "PayPal",
-        "Local Bank"
-      ],
-      "plainEnglish": "Headquarters: Remote - USA About the Role Abnormal AI is looking for a Director of Customer Success, Public Sector to lead the team that drives adoption, retention, and expansion across our federal, state, loca...",
-      "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
-      "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
-      "applyUrl": "https://weworkremotely.com/remote-jobs/abnormal-director-customer-success-public-sector"
-    },
-    {
-      "id": "rss-ad8b098382",
-      "addedOrder": 15,
-      "addedToday": true,
-      "workType": "Part-Time & Freelance",
-      "workSetup": "100% Remote",
-      "category": "AI Training & Micro-Tasks",
-      "skill": "Supervisor / Manager / Exec",
-      "score": 81,
-      "rate": "₱550–₱1,000/hr ($9–$17)",
-      "hourlyEquiv": 775,
-      "title": "Fivetran : Regional Director",
-      "wallets": [
-        "Wise",
-        "PayPal",
-        "Local Bank"
-      ],
-      "plainEnglish": "Headquarters: Remote, Washington, United States, AMER From Fivetran’s founding until now, our mission has remained the same: to make access to data as simple and reliable as electricity. With Fivetran, customer...",
-      "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
-      "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
-      "applyUrl": "https://weworkremotely.com/remote-jobs/fivetran-regional-director"
     }
   ]
 }
