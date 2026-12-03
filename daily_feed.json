@@ -1,31 +1,119 @@
 {
-  "updatedAt": "2026-12-03T13:50:40.708153+00:00",
+  "updatedAt": "2026-12-03T19:38:37.735314+00:00",
   "items": [
     {
-      "id": "rss-bd49166cc1",
+      "id": "rss-9960d34604",
       "addedOrder": 1,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
       "category": "AI Training & Micro-Tasks",
-      "skill": "Skilled / Portfolio",
+      "skill": "Supervisor / Manager / Exec",
       "score": 81,
       "rate": "₱550–₱1,000/hr ($9–$17)",
       "hourlyEquiv": 775,
-      "title": "BCA Financial Services: Remote Account Representative",
+      "title": "Samsara: Customer Success Manager - French Speaker",
       "wallets": [
         "Wise",
         "PayPal",
         "Local Bank"
       ],
-      "plainEnglish": "Headquarters: Orlando, Florida, United States URL: http://www.bcafs.com Description $17 - $21/hour Based on Experience + Monthly Bonus | Full-Time | Monday–Friday Make an impact—while working from home. Join BC...",
+      "plainEnglish": "Headquarters: Remote - Canada Who we are Samsara (NYSE: IOT) is the pioneer of the Connected Operations™ Cloud, which is a platform that enables organizations that depend on physical operations to harness Inter...",
       "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
       "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
-      "applyUrl": "https://weworkremotely.com/remote-jobs/bca-financial-services-remote-account-representative"
+      "applyUrl": "https://weworkremotely.com/remote-jobs/samsara-customer-success-manager-french-speaker"
+    },
+    {
+      "id": "rss-b81fe56df9",
+      "addedOrder": 2,
+      "addedToday": true,
+      "workType": "Part-Time & Freelance",
+      "workSetup": "100% Remote",
+      "category": "AI Training & Micro-Tasks",
+      "skill": "Supervisor / Manager / Exec",
+      "score": 81,
+      "rate": "₱550–₱1,000/hr ($9–$17)",
+      "hourlyEquiv": 775,
+      "title": "Samsara: Customer Success Adoption Specialist",
+      "wallets": [
+        "Wise",
+        "PayPal",
+        "Local Bank"
+      ],
+      "plainEnglish": "Headquarters: Remote - CA; Remote - Chicago; Remote - Houston Who we are Samsara (NYSE: IOT) is the pioneer of the Connected Operations™ Cloud, which is a platform that enables organizations that depend on phys...",
+      "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
+      "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
+      "applyUrl": "https://weworkremotely.com/remote-jobs/samsara-customer-success-adoption-specialist"
+    },
+    {
+      "id": "rss-cd5bf4248c",
+      "addedOrder": 3,
+      "addedToday": true,
+      "workType": "Part-Time & Freelance",
+      "workSetup": "100% Remote",
+      "category": "AI Training & Micro-Tasks",
+      "skill": "Supervisor / Manager / Exec",
+      "score": 81,
+      "rate": "₱550–₱1,000/hr ($9–$17)",
+      "hourlyEquiv": 775,
+      "title": "Salesloft: Customer Success Manager",
+      "wallets": [
+        "Wise",
+        "PayPal",
+        "Local Bank"
+      ],
+      "plainEnglish": "Headquarters: United States, Remote Role: Customer Success Manager&nbsp; Location: United States, Remote&nbsp; This is a fully remote opportunity and can be worked from any location in the United States. ABOUT ...",
+      "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
+      "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
+      "applyUrl": "https://weworkremotely.com/remote-jobs/salesloft-customer-success-manager"
+    },
+    {
+      "id": "rss-498b310a60",
+      "addedOrder": 4,
+      "addedToday": true,
+      "workType": "Part-Time & Freelance",
+      "workSetup": "100% Remote",
+      "category": "AI Training & Micro-Tasks",
+      "skill": "Supervisor / Manager / Exec",
+      "score": 81,
+      "rate": "₱550–₱1,000/hr ($9–$17)",
+      "hourlyEquiv": 775,
+      "title": "Abnormal: L1 Technical Support Engineer (Spanish-Speaking)",
+      "wallets": [
+        "Wise",
+        "PayPal",
+        "Local Bank"
+      ],
+      "plainEnglish": "Headquarters: Remote - USA About the Role You're a motivated, customer-obsessed technical support professional with a passion for solving complex problems in high-stakes environments. With 4+ years of experienc...",
+      "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
+      "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
+      "applyUrl": "https://weworkremotely.com/remote-jobs/abnormal-l1-technical-support-engineer-spanish-speaking"
+    },
+    {
+      "id": "rss-753302bc1b",
+      "addedOrder": 5,
+      "addedToday": true,
+      "workType": "Part-Time & Freelance",
+      "workSetup": "100% Remote",
+      "category": "AI Training & Micro-Tasks",
+      "skill": "Supervisor / Manager / Exec",
+      "score": 81,
+      "rate": "₱550–₱1,000/hr ($9–$17)",
+      "hourlyEquiv": 775,
+      "title": "Sonatype: Customer Success Manager",
+      "wallets": [
+        "Wise",
+        "PayPal",
+        "Local Bank"
+      ],
+      "plainEnglish": "Headquarters: UK - Remote Sonatype is the company helping enterprises build with confidence in the AI era. Trusted by thousands of enterprises and millions of developers, Sonatype gives organizations the intell...",
+      "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
+      "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
+      "applyUrl": "https://weworkremotely.com/remote-jobs/sonatype-customer-success-manager"
     },
     {
       "id": "rss-85d5b38c41",
-      "addedOrder": 2,
+      "addedOrder": 6,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -47,7 +135,7 @@
     },
     {
       "id": "rss-73fb4f5b96",
-      "addedOrder": 3,
+      "addedOrder": 7,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -69,7 +157,7 @@
     },
     {
       "id": "rss-1ef4b8c20a",
-      "addedOrder": 4,
+      "addedOrder": 8,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -91,7 +179,7 @@
     },
     {
       "id": "rss-5f06f0b761",
-      "addedOrder": 5,
+      "addedOrder": 9,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -113,7 +201,7 @@
     },
     {
       "id": "rss-e92000f079",
-      "addedOrder": 6,
+      "addedOrder": 10,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -135,7 +223,7 @@
     },
     {
       "id": "rss-7756e8b95a",
-      "addedOrder": 7,
+      "addedOrder": 11,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -157,7 +245,7 @@
     },
     {
       "id": "rss-4de83848ae",
-      "addedOrder": 8,
+      "addedOrder": 12,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -179,7 +267,7 @@
     },
     {
       "id": "rss-7e5bfa92e2",
-      "addedOrder": 9,
+      "addedOrder": 13,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -201,7 +289,7 @@
     },
     {
       "id": "rss-029fa57d3c",
-      "addedOrder": 10,
+      "addedOrder": 14,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -223,7 +311,7 @@
     },
     {
       "id": "rss-f27e510766",
-      "addedOrder": 11,
+      "addedOrder": 15,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -242,94 +330,6 @@
       "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
       "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
       "applyUrl": "https://weworkremotely.com/remote-jobs/ttec-digital-microsoft-business-applications-support-engineer"
-    },
-    {
-      "id": "rss-69bbc3c9ca",
-      "addedOrder": 12,
-      "addedToday": true,
-      "workType": "Part-Time & Freelance",
-      "workSetup": "100% Remote",
-      "category": "AI Training & Micro-Tasks",
-      "skill": "Supervisor / Manager / Exec",
-      "score": 81,
-      "rate": "₱550–₱1,000/hr ($9–$17)",
-      "hourlyEquiv": 775,
-      "title": "Veeva Systems: Consultant - Master Data Management",
-      "wallets": [
-        "Wise",
-        "PayPal",
-        "Local Bank"
-      ],
-      "plainEnglish": "Headquarters: New Jersey - Princeton Veeva Systems is a mission-driven organization and pioneer in industry cloud, helping life sciences companies bring therapies to patients faster. As one of the fastest-growi...",
-      "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
-      "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
-      "applyUrl": "https://weworkremotely.com/remote-jobs/veeva-systems-consultant-master-data-management"
-    },
-    {
-      "id": "rss-15eab18523",
-      "addedOrder": 13,
-      "addedToday": true,
-      "workType": "Part-Time & Freelance",
-      "workSetup": "100% Remote",
-      "category": "AI Training & Micro-Tasks",
-      "skill": "Supervisor / Manager / Exec",
-      "score": 81,
-      "rate": "₱550–₱1,000/hr ($9–$17)",
-      "hourlyEquiv": 775,
-      "title": "GitLab: Customer Success Engineer, Singapore",
-      "wallets": [
-        "Wise",
-        "PayPal",
-        "Local Bank"
-      ],
-      "plainEnglish": "Headquarters: Remote, Singapore GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security a...",
-      "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
-      "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
-      "applyUrl": "https://weworkremotely.com/remote-jobs/gitlab-customer-success-engineer-singapore"
-    },
-    {
-      "id": "rss-21137340b4",
-      "addedOrder": 14,
-      "addedToday": true,
-      "workType": "Part-Time & Freelance",
-      "workSetup": "100% Remote",
-      "category": "AI Training & Micro-Tasks",
-      "skill": "Supervisor / Manager / Exec",
-      "score": 81,
-      "rate": "₱550–₱1,000/hr ($9–$17)",
-      "hourlyEquiv": 775,
-      "title": "GitLab: Customer Success Engineer, India",
-      "wallets": [
-        "Wise",
-        "PayPal",
-        "Local Bank"
-      ],
-      "plainEnglish": "Headquarters: Remote, India GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and c...",
-      "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
-      "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
-      "applyUrl": "https://weworkremotely.com/remote-jobs/gitlab-customer-success-engineer-india"
-    },
-    {
-      "id": "rss-d62e173912",
-      "addedOrder": 15,
-      "addedToday": true,
-      "workType": "Part-Time & Freelance",
-      "workSetup": "100% Remote",
-      "category": "AI Training & Micro-Tasks",
-      "skill": "Supervisor / Manager / Exec",
-      "score": 81,
-      "rate": "₱550–₱1,000/hr ($9–$17)",
-      "hourlyEquiv": 775,
-      "title": "Ping Identity: Senior Customer Success Manager",
-      "wallets": [
-        "Wise",
-        "PayPal",
-        "Local Bank"
-      ],
-      "plainEnglish": "Headquarters: USA - Remote About Ping Identity:&nbsp; At Ping Identity, we believe in making digital experiences both secure and seamless for all users, without compromise. We call this digital freedom. And it'...",
-      "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
-      "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
-      "applyUrl": "https://weworkremotely.com/remote-jobs/ping-identity-senior-customer-success-manager"
     }
   ]
 }
