@@ -1,9 +1,97 @@
 {
-  "updatedAt": "2026-12-03T19:38:37.735314+00:00",
+  "updatedAt": "2026-12-04T01:54:05.716440+00:00",
   "items": [
     {
-      "id": "rss-9960d34604",
+      "id": "rss-87959b8cdc",
       "addedOrder": 1,
+      "addedToday": true,
+      "workType": "Part-Time & Freelance",
+      "workSetup": "100% Remote",
+      "category": "AI Training & Micro-Tasks",
+      "skill": "Skilled / Portfolio",
+      "score": 81,
+      "rate": "₱550–₱1,000/hr ($9–$17)",
+      "hourlyEquiv": 775,
+      "title": "Manara: Technical Support Specialist",
+      "wallets": [
+        "Wise",
+        "PayPal",
+        "Local Bank"
+      ],
+      "plainEnglish": "Headquarters: Egypt Type: Full-time, 8 hours/day · Location: Remote (Egypt) About the role Manara is launching a dedicated support operation for a new program in partnership with Google. As our Egypt Support Sp...",
+      "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
+      "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
+      "applyUrl": "https://weworkremotely.com/remote-jobs/manara-technical-support-specialist"
+    },
+    {
+      "id": "rss-fc72a6f176",
+      "addedOrder": 2,
+      "addedToday": true,
+      "workType": "Part-Time & Freelance",
+      "workSetup": "100% Remote",
+      "category": "AI Training & Micro-Tasks",
+      "skill": "Skilled / Portfolio",
+      "score": 81,
+      "rate": "₱550–₱1,000/hr ($9–$17)",
+      "hourlyEquiv": 775,
+      "title": "Netrix Global: Service Desk Analyst, I",
+      "wallets": [
+        "Wise",
+        "PayPal",
+        "Local Bank"
+      ],
+      "plainEnglish": "Headquarters: Manila, PH About The Opportunity At Netrix Global, the Service Desk Analyst will provide timely and accurate tier one technical support to all clients generated from calls and emails, as well as t...",
+      "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
+      "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
+      "applyUrl": "https://weworkremotely.com/remote-jobs/netrix-global-service-desk-analyst-i"
+    },
+    {
+      "id": "rss-554431cb3f",
+      "addedOrder": 3,
+      "addedToday": true,
+      "workType": "Part-Time & Freelance",
+      "workSetup": "100% Remote",
+      "category": "AI Training & Micro-Tasks",
+      "skill": "Supervisor / Manager / Exec",
+      "score": 81,
+      "rate": "₱550–₱1,000/hr ($9–$17)",
+      "hourlyEquiv": 775,
+      "title": "Assignar: Customer Solutions Manager",
+      "wallets": [
+        "Wise",
+        "PayPal",
+        "Local Bank"
+      ],
+      "plainEnglish": "Headquarters: Sydney, NSW Customer Solutions Manager Full time Location: Remote in Australia (Sydney, Brisbane or Gold Coast preferred) Mid/Senior role Regular travel to customer sites, mostly east coast day tr...",
+      "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
+      "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
+      "applyUrl": "https://weworkremotely.com/remote-jobs/assignar-customer-solutions-manager"
+    },
+    {
+      "id": "rss-991e39a3f5",
+      "addedOrder": 4,
+      "addedToday": true,
+      "workType": "Part-Time & Freelance",
+      "workSetup": "100% Remote",
+      "category": "AI Training & Micro-Tasks",
+      "skill": "Supervisor / Manager / Exec",
+      "score": 81,
+      "rate": "₱550–₱1,000/hr ($9–$17)",
+      "hourlyEquiv": 775,
+      "title": "Ruvixx: BRA - Anti-Piracy Associate",
+      "wallets": [
+        "Wise",
+        "PayPal",
+        "Local Bank"
+      ],
+      "plainEnglish": "Headquarters: Brazil Anti-Piracy Associate Location: Remote (Must be based in Brazil; Rio de Janeiro or São Paulo is a plus Type: Full-Time Contractor (starts with a 3-month trial period) Pay: $800 USD/month ba...",
+      "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
+      "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
+      "applyUrl": "https://weworkremotely.com/remote-jobs/ruvixx-bra-anti-piracy-associate"
+    },
+    {
+      "id": "rss-9960d34604",
+      "addedOrder": 5,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -25,7 +113,7 @@
     },
     {
       "id": "rss-b81fe56df9",
-      "addedOrder": 2,
+      "addedOrder": 6,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -47,7 +135,7 @@
     },
     {
       "id": "rss-cd5bf4248c",
-      "addedOrder": 3,
+      "addedOrder": 7,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -69,7 +157,7 @@
     },
     {
       "id": "rss-498b310a60",
-      "addedOrder": 4,
+      "addedOrder": 8,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -91,7 +179,7 @@
     },
     {
       "id": "rss-753302bc1b",
-      "addedOrder": 5,
+      "addedOrder": 9,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -113,7 +201,7 @@
     },
     {
       "id": "rss-85d5b38c41",
-      "addedOrder": 6,
+      "addedOrder": 10,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -135,7 +223,7 @@
     },
     {
       "id": "rss-73fb4f5b96",
-      "addedOrder": 7,
+      "addedOrder": 11,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -157,7 +245,7 @@
     },
     {
       "id": "rss-1ef4b8c20a",
-      "addedOrder": 8,
+      "addedOrder": 12,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -179,7 +267,7 @@
     },
     {
       "id": "rss-5f06f0b761",
-      "addedOrder": 9,
+      "addedOrder": 13,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -201,7 +289,7 @@
     },
     {
       "id": "rss-e92000f079",
-      "addedOrder": 10,
+      "addedOrder": 14,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -223,7 +311,7 @@
     },
     {
       "id": "rss-7756e8b95a",
-      "addedOrder": 11,
+      "addedOrder": 15,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -242,94 +330,6 @@
       "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
       "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
       "applyUrl": "https://weworkremotely.com/remote-jobs/twilio-phone-numbers-operations-specialist-2"
-    },
-    {
-      "id": "rss-4de83848ae",
-      "addedOrder": 12,
-      "addedToday": true,
-      "workType": "Part-Time & Freelance",
-      "workSetup": "100% Remote",
-      "category": "AI Training & Micro-Tasks",
-      "skill": "Supervisor / Manager / Exec",
-      "score": 81,
-      "rate": "₱550–₱1,000/hr ($9–$17)",
-      "hourlyEquiv": 775,
-      "title": "Collibra: Director, Professional Services",
-      "wallets": [
-        "Wise",
-        "PayPal",
-        "Local Bank"
-      ],
-      "plainEnglish": "Headquarters: Remote, Australia Joining Collibra’s Professional Services team As Director, Professional Services, you will play an integral role within Collibra, comprehensively aligned with Regional Sales coun...",
-      "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
-      "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
-      "applyUrl": "https://weworkremotely.com/remote-jobs/collibra-director-professional-services"
-    },
-    {
-      "id": "rss-7e5bfa92e2",
-      "addedOrder": 13,
-      "addedToday": true,
-      "workType": "Part-Time & Freelance",
-      "workSetup": "100% Remote",
-      "category": "AI Training & Micro-Tasks",
-      "skill": "Supervisor / Manager / Exec",
-      "score": 81,
-      "rate": "₱550–₱1,000/hr ($9–$17)",
-      "hourlyEquiv": 775,
-      "title": "Samsara: Customer Success Account Manager, Mid-Market - German",
-      "wallets": [
-        "Wise",
-        "PayPal",
-        "Local Bank"
-      ],
-      "plainEnglish": "Headquarters: Remote - UK Who we are Samsara (NYSE: IOT) is the pioneer of the Connected Operations™ Cloud, which is a platform that enables organizations that depend on physical operations to harness Internet ...",
-      "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
-      "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
-      "applyUrl": "https://weworkremotely.com/remote-jobs/samsara-customer-success-account-manager-mid-market-german"
-    },
-    {
-      "id": "rss-029fa57d3c",
-      "addedOrder": 14,
-      "addedToday": true,
-      "workType": "Part-Time & Freelance",
-      "workSetup": "100% Remote",
-      "category": "AI Training & Micro-Tasks",
-      "skill": "Supervisor / Manager / Exec",
-      "score": 81,
-      "rate": "₱550–₱1,000/hr ($9–$17)",
-      "hourlyEquiv": 775,
-      "title": "Twilio: Personalized Support Manager",
-      "wallets": [
-        "Wise",
-        "PayPal",
-        "Local Bank"
-      ],
-      "plainEnglish": "Headquarters: Remote - Colombia Who we are&nbsp; At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to &nbsp;hundreds of thousands of busin...",
-      "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
-      "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
-      "applyUrl": "https://weworkremotely.com/remote-jobs/twilio-personalized-support-manager"
-    },
-    {
-      "id": "rss-f27e510766",
-      "addedOrder": 15,
-      "addedToday": true,
-      "workType": "Part-Time & Freelance",
-      "workSetup": "100% Remote",
-      "category": "AI Training & Micro-Tasks",
-      "skill": "Supervisor / Manager / Exec",
-      "score": 81,
-      "rate": "₱550–₱1,000/hr ($9–$17)",
-      "hourlyEquiv": 775,
-      "title": "TTEC Digital: Microsoft Business Applications Support Engineer",
-      "wallets": [
-        "Wise",
-        "PayPal",
-        "Local Bank"
-      ],
-      "plainEnglish": "Headquarters: Austin, TX At TTEC Digital, we coach clients to ensure their employees feel valued, and fully supported, because an amazing customer experience is an employee first process. Our vision is the same...",
-      "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
-      "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
-      "applyUrl": "https://weworkremotely.com/remote-jobs/ttec-digital-microsoft-business-applications-support-engineer"
     }
   ]
 }
