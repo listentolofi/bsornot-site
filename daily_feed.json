@@ -1,9 +1,31 @@
 {
-  "updatedAt": "2026-12-04T18:51:35.605094+00:00",
+  "updatedAt": "2026-12-05T00:56:19.027382+00:00",
   "items": [
     {
-      "id": "rss-764e84af81",
+      "id": "rss-b6a48a92a5",
       "addedOrder": 1,
+      "addedToday": true,
+      "workType": "Part-Time & Freelance",
+      "workSetup": "100% Remote",
+      "category": "AI Training & Micro-Tasks",
+      "skill": "Supervisor / Manager / Exec",
+      "score": 81,
+      "rate": "₱550–₱1,000/hr ($9–$17)",
+      "hourlyEquiv": 775,
+      "title": "Sonatype: Customer Success Manager - German Speaking",
+      "wallets": [
+        "Wise",
+        "PayPal",
+        "Local Bank"
+      ],
+      "plainEnglish": "Headquarters: UK - Remote Sonatype is the company helping enterprises build with confidence in the AI era. Trusted by thousands of enterprises and millions of developers, Sonatype gives organizations the intell...",
+      "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
+      "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
+      "applyUrl": "https://weworkremotely.com/remote-jobs/sonatype-customer-success-manager-german-speaking"
+    },
+    {
+      "id": "rss-764e84af81",
+      "addedOrder": 2,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -25,7 +47,7 @@
     },
     {
       "id": "rss-480bc21be7",
-      "addedOrder": 2,
+      "addedOrder": 3,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -47,7 +69,7 @@
     },
     {
       "id": "rss-903e87a802",
-      "addedOrder": 3,
+      "addedOrder": 4,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -69,7 +91,7 @@
     },
     {
       "id": "rss-0a738795c6",
-      "addedOrder": 4,
+      "addedOrder": 5,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -91,7 +113,7 @@
     },
     {
       "id": "rss-c7519328bf",
-      "addedOrder": 5,
+      "addedOrder": 6,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -113,7 +135,7 @@
     },
     {
       "id": "rss-293678f2a5",
-      "addedOrder": 6,
+      "addedOrder": 7,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -135,7 +157,7 @@
     },
     {
       "id": "rss-b8f3245029",
-      "addedOrder": 7,
+      "addedOrder": 8,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -157,7 +179,7 @@
     },
     {
       "id": "rss-87959b8cdc",
-      "addedOrder": 8,
+      "addedOrder": 9,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -179,7 +201,7 @@
     },
     {
       "id": "rss-fc72a6f176",
-      "addedOrder": 9,
+      "addedOrder": 10,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -201,7 +223,7 @@
     },
     {
       "id": "rss-554431cb3f",
-      "addedOrder": 10,
+      "addedOrder": 11,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -223,7 +245,7 @@
     },
     {
       "id": "rss-991e39a3f5",
-      "addedOrder": 11,
+      "addedOrder": 12,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -245,7 +267,7 @@
     },
     {
       "id": "rss-9960d34604",
-      "addedOrder": 12,
+      "addedOrder": 13,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -267,7 +289,7 @@
     },
     {
       "id": "rss-b81fe56df9",
-      "addedOrder": 13,
+      "addedOrder": 14,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -289,7 +311,7 @@
     },
     {
       "id": "rss-cd5bf4248c",
-      "addedOrder": 14,
+      "addedOrder": 15,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -308,28 +330,6 @@
       "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
       "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
       "applyUrl": "https://weworkremotely.com/remote-jobs/salesloft-customer-success-manager"
-    },
-    {
-      "id": "rss-498b310a60",
-      "addedOrder": 15,
-      "addedToday": true,
-      "workType": "Part-Time & Freelance",
-      "workSetup": "100% Remote",
-      "category": "AI Training & Micro-Tasks",
-      "skill": "Supervisor / Manager / Exec",
-      "score": 81,
-      "rate": "₱550–₱1,000/hr ($9–$17)",
-      "hourlyEquiv": 775,
-      "title": "Abnormal: L1 Technical Support Engineer (Spanish-Speaking)",
-      "wallets": [
-        "Wise",
-        "PayPal",
-        "Local Bank"
-      ],
-      "plainEnglish": "Headquarters: Remote - USA About the Role You're a motivated, customer-obsessed technical support professional with a passion for solving complex problems in high-stakes environments. With 4+ years of experienc...",
-      "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
-      "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
-      "applyUrl": "https://weworkremotely.com/remote-jobs/abnormal-l1-technical-support-engineer-spanish-speaking"
     }
   ]
 }
