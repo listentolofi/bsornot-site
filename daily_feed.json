@@ -1,9 +1,31 @@
 {
-  "updatedAt": "2026-12-05T12:46:35.936789+00:00",
+  "updatedAt": "2026-12-05T18:38:09.267320+00:00",
   "items": [
     {
-      "id": "rss-accb5495fc",
+      "id": "rss-bec9b16b89",
       "addedOrder": 1,
+      "addedToday": true,
+      "workType": "Part-Time & Freelance",
+      "workSetup": "100% Remote",
+      "category": "AI Training & Micro-Tasks",
+      "skill": "Supervisor / Manager / Exec",
+      "score": 81,
+      "rate": "₱550–₱1,000/hr ($9–$17)",
+      "hourlyEquiv": 775,
+      "title": "Samsara: Director, GTM AI Engineering",
+      "wallets": [
+        "Wise",
+        "PayPal",
+        "Local Bank"
+      ],
+      "plainEnglish": "Headquarters: Remote - US Who we are Samsara (NYSE: IOT) is the pioneer of the Connected Operations™ Cloud, which is a platform that enables organizations that depend on physical operations to harness Internet ...",
+      "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
+      "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
+      "applyUrl": "https://weworkremotely.com/remote-jobs/samsara-director-gtm-ai-engineering?utm_source=rss&utm_medium=feed&utm_campaign=remote-customer-support-jobs"
+    },
+    {
+      "id": "rss-accb5495fc",
+      "addedOrder": 2,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -25,7 +47,7 @@
     },
     {
       "id": "rss-552e4bc13b",
-      "addedOrder": 2,
+      "addedOrder": 3,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -47,7 +69,7 @@
     },
     {
       "id": "rss-fe2c51a878",
-      "addedOrder": 3,
+      "addedOrder": 4,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -69,7 +91,7 @@
     },
     {
       "id": "rss-08d32e04f1",
-      "addedOrder": 4,
+      "addedOrder": 5,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -91,7 +113,7 @@
     },
     {
       "id": "rss-c35a4a31fa",
-      "addedOrder": 5,
+      "addedOrder": 6,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -113,7 +135,7 @@
     },
     {
       "id": "rss-d3ff23438e",
-      "addedOrder": 6,
+      "addedOrder": 7,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -135,7 +157,7 @@
     },
     {
       "id": "rss-6162cf35f4",
-      "addedOrder": 7,
+      "addedOrder": 8,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -157,7 +179,7 @@
     },
     {
       "id": "rss-09387c7677",
-      "addedOrder": 8,
+      "addedOrder": 9,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -179,7 +201,7 @@
     },
     {
       "id": "rss-28f98fd67b",
-      "addedOrder": 9,
+      "addedOrder": 10,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -201,7 +223,7 @@
     },
     {
       "id": "rss-c5fe812324",
-      "addedOrder": 10,
+      "addedOrder": 11,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -223,7 +245,7 @@
     },
     {
       "id": "rss-0825ea5810",
-      "addedOrder": 11,
+      "addedOrder": 12,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -245,7 +267,7 @@
     },
     {
       "id": "rss-723b867a9c",
-      "addedOrder": 12,
+      "addedOrder": 13,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -267,7 +289,7 @@
     },
     {
       "id": "rss-2da852d430",
-      "addedOrder": 13,
+      "addedOrder": 14,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -289,7 +311,7 @@
     },
     {
       "id": "rss-06e956f0d9",
-      "addedOrder": 14,
+      "addedOrder": 15,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -308,28 +330,6 @@
       "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
       "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
       "applyUrl": "https://weworkremotely.com/remote-jobs/assignar-customer-solutions-manager?utm_source=rss&utm_medium=feed&utm_campaign=remote-customer-support-jobs"
-    },
-    {
-      "id": "rss-61674e01e1",
-      "addedOrder": 15,
-      "addedToday": true,
-      "workType": "Part-Time & Freelance",
-      "workSetup": "100% Remote",
-      "category": "AI Training & Micro-Tasks",
-      "skill": "Supervisor / Manager / Exec",
-      "score": 81,
-      "rate": "₱550–₱1,000/hr ($9–$17)",
-      "hourlyEquiv": 775,
-      "title": "Ruvixx: BRA - Anti-Piracy Associate",
-      "wallets": [
-        "Wise",
-        "PayPal",
-        "Local Bank"
-      ],
-      "plainEnglish": "Headquarters: Brazil Anti-Piracy Associate Location: Remote (Must be based in Brazil; Rio de Janeiro or São Paulo is a plus Type: Full-Time Contractor (starts with a 3-month trial period) Pay: $800 USD/month ba...",
-      "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
-      "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
-      "applyUrl": "https://weworkremotely.com/remote-jobs/ruvixx-bra-anti-piracy-associate?utm_source=rss&utm_medium=feed&utm_campaign=remote-customer-support-jobs"
     }
   ]
 }
