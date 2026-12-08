@@ -1,9 +1,97 @@
 {
-  "updatedAt": "2026-12-08T00:49:30.899434+00:00",
+  "updatedAt": "2026-12-08T06:57:42.405606+00:00",
   "items": [
     {
-      "id": "rss-78a7f16e15",
+      "id": "rss-5a266edbc0",
       "addedOrder": 1,
+      "addedToday": true,
+      "workType": "Part-Time & Freelance",
+      "workSetup": "100% Remote",
+      "category": "AI Training & Micro-Tasks",
+      "skill": "Supervisor / Manager / Exec",
+      "score": 81,
+      "rate": "₱550–₱1,000/hr ($9–$17)",
+      "hourlyEquiv": 775,
+      "title": "Anthropic: Applied AI Architect, Public Sector (State & Local Government)",
+      "wallets": [
+        "Wise",
+        "PayPal",
+        "Local Bank"
+      ],
+      "plainEnglish": "Headquarters: Boston, MA; New York City, NY; Remote-Friendly (Travel Required), United States; San Francisco, CA; Seattle, WA; Washington, DC About Anthropic Anthropic’s mission is to create reliable, interpret...",
+      "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
+      "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
+      "applyUrl": "https://weworkremotely.com/remote-jobs/anthropic-applied-ai-architect-public-sector-state-local-government?utm_source=rss&utm_medium=feed&utm_campaign=remote-customer-support-jobs"
+    },
+    {
+      "id": "rss-5a888c71fb",
+      "addedOrder": 2,
+      "addedToday": true,
+      "workType": "Part-Time & Freelance",
+      "workSetup": "100% Remote",
+      "category": "AI Training & Micro-Tasks",
+      "skill": "Supervisor / Manager / Exec",
+      "score": 81,
+      "rate": "₱550–₱1,000/hr ($9–$17)",
+      "hourlyEquiv": 775,
+      "title": "Anthropic: Applied AI Architect, Public Sector (GovTech)",
+      "wallets": [
+        "Wise",
+        "PayPal",
+        "Local Bank"
+      ],
+      "plainEnglish": "Headquarters: Boston, MA; New York City, NY; Remote-Friendly, United States; San Francisco, CA; Seattle, WA; Washington, DC About Anthropic Anthropic’s mission is to create reliable, interpretable, and steerabl...",
+      "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
+      "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
+      "applyUrl": "https://weworkremotely.com/remote-jobs/anthropic-applied-ai-architect-public-sector-govtech?utm_source=rss&utm_medium=feed&utm_campaign=remote-customer-support-jobs"
+    },
+    {
+      "id": "rss-8afd9e5c2b",
+      "addedOrder": 3,
+      "addedToday": true,
+      "workType": "Part-Time & Freelance",
+      "workSetup": "100% Remote",
+      "category": "AI Training & Micro-Tasks",
+      "skill": "Supervisor / Manager / Exec",
+      "score": 81,
+      "rate": "₱550–₱1,000/hr ($9–$17)",
+      "hourlyEquiv": 775,
+      "title": "Glean: Strategic Solutions Engineer, East",
+      "wallets": [
+        "Wise",
+        "PayPal",
+        "Local Bank"
+      ],
+      "plainEnglish": "Headquarters: Remote - US About Glean: &nbsp; Glean is the Work AI platform that helps everyone work smarter with AI. What began as the industry’s most advanced enterprise search has evolved into a full-scale W...",
+      "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
+      "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
+      "applyUrl": "https://weworkremotely.com/remote-jobs/glean-strategic-solutions-engineer-east?utm_source=rss&utm_medium=feed&utm_campaign=remote-customer-support-jobs"
+    },
+    {
+      "id": "rss-ef53538929",
+      "addedOrder": 4,
+      "addedToday": true,
+      "workType": "Part-Time & Freelance",
+      "workSetup": "100% Remote",
+      "category": "AI Training & Micro-Tasks",
+      "skill": "Supervisor / Manager / Exec",
+      "score": 81,
+      "rate": "₱550–₱1,000/hr ($9–$17)",
+      "hourlyEquiv": 775,
+      "title": "Upstart: Associate, Regulatory Reporting & Data Specialist",
+      "wallets": [
+        "Wise",
+        "PayPal",
+        "Local Bank"
+      ],
+      "plainEnglish": "Headquarters: United States | Remote About Upstart At Upstart, we’re united by a mission that matters: to radically reduce the cost and complexity of borrowing for all Americans. Every day, we bring creativity,...",
+      "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
+      "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
+      "applyUrl": "https://weworkremotely.com/remote-jobs/upstart-associate-regulatory-reporting-data-specialist?utm_source=rss&utm_medium=feed&utm_campaign=remote-customer-support-jobs"
+    },
+    {
+      "id": "rss-78a7f16e15",
+      "addedOrder": 5,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -25,7 +113,7 @@
     },
     {
       "id": "rss-08b8640bf7",
-      "addedOrder": 2,
+      "addedOrder": 6,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -47,7 +135,7 @@
     },
     {
       "id": "rss-e7dc7b4257",
-      "addedOrder": 3,
+      "addedOrder": 7,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -69,7 +157,7 @@
     },
     {
       "id": "rss-0326cd0448",
-      "addedOrder": 4,
+      "addedOrder": 8,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -91,7 +179,7 @@
     },
     {
       "id": "rss-a9bae36836",
-      "addedOrder": 5,
+      "addedOrder": 9,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -113,7 +201,7 @@
     },
     {
       "id": "rss-66c3b75384",
-      "addedOrder": 6,
+      "addedOrder": 10,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -135,7 +223,7 @@
     },
     {
       "id": "rss-6d42711277",
-      "addedOrder": 7,
+      "addedOrder": 11,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -157,7 +245,7 @@
     },
     {
       "id": "rss-706fe62c4b",
-      "addedOrder": 8,
+      "addedOrder": 12,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -179,7 +267,7 @@
     },
     {
       "id": "rss-354f4b7516",
-      "addedOrder": 9,
+      "addedOrder": 13,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -201,7 +289,7 @@
     },
     {
       "id": "rss-34a6300ffb",
-      "addedOrder": 10,
+      "addedOrder": 14,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -223,7 +311,7 @@
     },
     {
       "id": "rss-9a3f7ca731",
-      "addedOrder": 11,
+      "addedOrder": 15,
       "addedToday": true,
       "workType": "Part-Time & Freelance",
       "workSetup": "100% Remote",
@@ -242,94 +330,6 @@
       "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
       "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
       "applyUrl": "https://weworkremotely.com/remote-jobs/samsara-enablement-consultant?utm_source=rss&utm_medium=feed&utm_campaign=remote-customer-support-jobs"
-    },
-    {
-      "id": "rss-bec9b16b89",
-      "addedOrder": 12,
-      "addedToday": true,
-      "workType": "Part-Time & Freelance",
-      "workSetup": "100% Remote",
-      "category": "AI Training & Micro-Tasks",
-      "skill": "Supervisor / Manager / Exec",
-      "score": 81,
-      "rate": "₱550–₱1,000/hr ($9–$17)",
-      "hourlyEquiv": 775,
-      "title": "Samsara: Director, GTM AI Engineering",
-      "wallets": [
-        "Wise",
-        "PayPal",
-        "Local Bank"
-      ],
-      "plainEnglish": "Headquarters: Remote - US Who we are Samsara (NYSE: IOT) is the pioneer of the Connected Operations™ Cloud, which is a platform that enables organizations that depend on physical operations to harness Internet ...",
-      "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
-      "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
-      "applyUrl": "https://weworkremotely.com/remote-jobs/samsara-director-gtm-ai-engineering?utm_source=rss&utm_medium=feed&utm_campaign=remote-customer-support-jobs"
-    },
-    {
-      "id": "rss-accb5495fc",
-      "addedOrder": 13,
-      "addedToday": true,
-      "workType": "Part-Time & Freelance",
-      "workSetup": "100% Remote",
-      "category": "AI Training & Micro-Tasks",
-      "skill": "Supervisor / Manager / Exec",
-      "score": 81,
-      "rate": "₱550–₱1,000/hr ($9–$17)",
-      "hourlyEquiv": 775,
-      "title": "BetterNight: Client Service Representative - Inbound Phones",
-      "wallets": [
-        "Wise",
-        "PayPal",
-        "Local Bank"
-      ],
-      "plainEnglish": "Headquarters: United States URL: https://www.betternight.com Description We’re on the lookout for driven, patient-focused Client Service Representatives to join our REMOTE Call Center - seeking candidates for a...",
-      "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
-      "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
-      "applyUrl": "https://weworkremotely.com/remote-jobs/betternight-client-service-representative-inbound-phones?utm_source=rss&utm_medium=feed&utm_campaign=remote-customer-support-jobs"
-    },
-    {
-      "id": "rss-552e4bc13b",
-      "addedOrder": 14,
-      "addedToday": true,
-      "workType": "Part-Time & Freelance",
-      "workSetup": "100% Remote",
-      "category": "AI Training & Micro-Tasks",
-      "skill": "Supervisor / Manager / Exec",
-      "score": 81,
-      "rate": "₱550–₱1,000/hr ($9–$17)",
-      "hourlyEquiv": 775,
-      "title": "Carrot: IT Support Specialist",
-      "wallets": [
-        "Wise",
-        "PayPal",
-        "Local Bank"
-      ],
-      "plainEnglish": "Headquarters: Remote About Carrot: Carrot is the leading global fertility and family care platform, built on intelligent care orchestration: the right clinical guidance, at the right moment, in the context of e...",
-      "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
-      "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
-      "applyUrl": "https://weworkremotely.com/remote-jobs/carrot-it-support-specialist?utm_source=rss&utm_medium=feed&utm_campaign=remote-customer-support-jobs"
-    },
-    {
-      "id": "rss-fe2c51a878",
-      "addedOrder": 15,
-      "addedToday": true,
-      "workType": "Part-Time & Freelance",
-      "workSetup": "100% Remote",
-      "category": "AI Training & Micro-Tasks",
-      "skill": "Supervisor / Manager / Exec",
-      "score": 81,
-      "rate": "₱550–₱1,000/hr ($9–$17)",
-      "hourlyEquiv": 775,
-      "title": "Ping Identity: Senior Technical Support Engineer",
-      "wallets": [
-        "Wise",
-        "PayPal",
-        "Local Bank"
-      ],
-      "plainEnglish": "Headquarters: USA - Remote About Ping Identity:&nbsp; At Ping Identity, we believe in making digital experiences both secure and seamless for all users, without compromise. We call this digital freedom. And it'...",
-      "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
-      "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
-      "applyUrl": "https://weworkremotely.com/remote-jobs/ping-identity-senior-technical-support-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-customer-support-jobs"
     }
   ]
 }
