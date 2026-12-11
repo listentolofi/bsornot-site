@@ -1,288 +1,548 @@
-import datetime
+"""
+BS or Not? (bsornot.com) — Automated Legal Opportunity & Consulting Harvester
+Pulls from legal public RSS feeds and open JSON job endpoints (Remotive,
+We Work Remotely, Himalayas, Jobicy), filters for PH/APAC/Worldwide
+eligibility, enriches with Gemini (with rate-limit retry + fallback), and
+writes clean JSON to daily_feed.json.
+"""
+
 import hashlib
 import json
 import os
+import random
 import re
+import time
 import urllib.error
-import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from pathlib import Path
-from typing import Any
+from datetime import datetime, timedelta, timezone
 
-OUTPUT_PATH = Path(os.environ.get("FEED_OUTPUT_PATH", "daily_feed.json"))
-MAX_ITEMS = int(os.environ.get("MAX_FEED_ITEMS", "15"))
+PHT = timezone(timedelta(hours=8))
 
-# Public job RSS feeds (PH/remote focus) — non-blocking if any endpoint is slow or unreachable
-RSS_FEEDS = [
-    "https://weworkremotely.com/categories/remote-customer-support-jobs.rss",
-    "https://weworkremotely.com/categories/remote-back-office-support-jobs.rss",
-    "https://weworkremotely.com/remote-jobs.rss",
-]
+OUTPUT_FILE = os.environ.get("FEED_OUTPUT_PATH", "daily_feed.json")
+MAX_ITEMS_TO_KEEP = int(os.environ.get("MAX_FEED_ITEMS", "65"))
+MAX_NEW_PER_RUN = int(os.environ.get("MAX_NEW_PER_RUN", "10"))
 
-# Strictly excluded spam/promo terms so fintech/loan/scam pitches never pollute the job feed
-BLOCKED_TERMS = [
-    "payday loan",
-    "instant loan",
-    "credit card promo",
-    "vip task",
-    "pay a fee",
-    "upfront fee",
-    "crypto signal",
-    "mlm",
-    "pyramid",
-]
-
-FALLBACK_ITEMS: list[dict[str, Any]] = [
+PUBLIC_SOURCES = [
     {
-        "id": "bpo-wfm-real-time-analyst",
-        "addedOrder": 101,
-        "addedToday": True,
-        "workType": "Full-Time Roles",
-        "workSetup": "100% Remote",
-        "category": "Operations & Leadership",
-        "skill": "Skilled / Portfolio",
-        "score": 86,
-        "rate": "₱48,000–₱72,000/mo",
-        "hourlyEquiv": 345,
-        "title": "Real-Time Workforce Management (RTM / WFM) Analyst — Remote",
-        "wallets": ["Wise", "Local Bank"],
-        "plainEnglish": "Monitor live call, chat, and back-office queues, adjust staffing intervals, and flag SLA dips before they snowball.",
-        "pitch": "Structured WFM rhythm with clear daily metrics, remote setup, and strong pay for analysts who read interval data fast.",
-        "catchText": "Requires shifting schedules to cover peak client hours, fast decision-making during queue spikes, and strict adherence to reporting cutoffs.",
-        "applyUrl": "https://www.linkedin.com/jobs",
+        "name": "Remotive All Remote Jobs",
+        "type": "json_remotive",
+        "url": "https://remotive.com/api/remote-jobs?limit=50",
     },
     {
-        "id": "executive-assistant-founder-ops",
-        "addedOrder": 102,
-        "addedToday": True,
-        "workType": "Full-Time Roles",
-        "workSetup": "100% Remote",
-        "category": "Remote VA & Operations",
-        "skill": "Supervisor / Manager / Exec",
-        "score": 85,
-        "rate": "₱65,000–₱95,000/mo",
-        "hourlyEquiv": 460,
-        "title": "Senior Executive Assistant & Process Documentation Lead (Remote)",
-        "wallets": ["Wise", "Local Bank"],
-        "plainEnglish": "Turn founder notes and recurring workflows into clean SOPs, manage travel/calendars, and track weekly deliverables.",
-        "pitch": "High-trust remote role with direct executive visibility and solid monthly compensation.",
-        "catchText": "Priorities shift quickly when client goals change, and after-hours escalations can pop up around launches or travel.",
-        "applyUrl": "https://www.onlinejobs.ph",
+        "name": "We Work Remotely — Management & Finance",
+        "type": "rss",
+        "url": "https://weworkremotely.com/categories/remote-management-and-finance-jobs.rss",
     },
     {
-        "id": "qa-audit-specialist-support",
-        "addedOrder": 103,
-        "addedToday": True,
-        "workType": "Part-Time & Freelance",
-        "workSetup": "100% Remote",
-        "category": "Customer Support & Chat",
-        "skill": "Skilled / Portfolio",
-        "score": 83,
-        "rate": "₱420–₱700/hr",
-        "hourlyEquiv": 560,
-        "title": "Customer Support Quality Assurance (QA) & Calibration Reviewer",
-        "wallets": ["Wise", "PayPal"],
-        "plainEnglish": "Score support tickets and chat transcripts against quality rubrics and write short coaching notes for agents.",
-        "pitch": "No live customer calls and flexible hours once weekly calibration and audit quotas are understood.",
-        "catchText": "Calibration debates with team leads happen often, and audit volume can dip if client ticket counts slow down.",
-        "applyUrl": "https://www.upwork.com",
+        "name": "We Work Remotely — Customer Support",
+        "type": "rss",
+        "url": "https://weworkremotely.com/categories/remote-customer-support-jobs.rss",
     },
     {
-        "id": "ai-red-teaming-taglish-safety",
-        "addedOrder": 104,
-        "addedToday": True,
-        "workType": "Part-Time & Freelance",
-        "workSetup": "100% Remote",
-        "category": "AI Training & Micro-Tasks",
-        "skill": "No Experience",
-        "score": 81,
-        "rate": "₱650–₱1,050/hr ($11–$18)",
-        "hourlyEquiv": 850,
-        "title": "AI Safety & Edge-Case Prompt Tester (English / Taglish)",
-        "wallets": ["PayPal", "Wise"],
-        "plainEnglish": "Test how AI models handle tricky edge cases, ambiguous instructions, and policy boundaries, then log clear ratings.",
-        "pitch": "Competitive hourly pay when active projects are open, with zero commute.",
-        "catchText": "Project batches come and go without warning, strict guideline updates require re-testing, and cashout fees vary by wallet.",
-        "applyUrl": "https://outlier.ai",
+        "name": "We Work Remotely — All Other Remote",
+        "type": "rss",
+        "url": "https://weworkremotely.com/categories/all-other-remote-jobs.rss",
     },
     {
-        "id": "short-form-hook-scriptwriter",
-        "addedOrder": 105,
-        "addedToday": True,
-        "workType": "Quick Gigs & Bounties",
-        "workSetup": "100% Remote",
-        "category": "Content & UGC Gigs",
-        "skill": "Skilled / Portfolio",
-        "score": 78,
-        "rate": "₱1,500–₱4,000 per 5-script pack",
-        "hourlyEquiv": 550,
-        "title": "Short-Form Video Hook & Script Writer (TikTok / YouTube Shorts)",
-        "wallets": ["GCash", "Maya", "Wise"],
-        "plainEnglish": "Write punchy 30-to-60-second video scripts with clear opening hooks and callouts for creators or small brands.",
-        "pitch": "Fast turnaround per batch and easy to stack alongside a primary job.",
-        "catchText": "Clients sometimes ask for rewrites to match their personal voice, and per-pack pay is only worth it if you draft quickly.",
-        "applyUrl": "https://www.upwork.com",
+        "name": "Himalayas — Remote APAC & Global Jobs",
+        "type": "json_himalayas",
+        "url": "https://himalayas.app/jobs/api?limit=50",
+    },
+    {
+        "name": "Jobicy — Worldwide & APAC Remote Jobs",
+        "type": "json_jobicy",
+        "url": "https://jobicy.com/api/v2/remote-jobs?count=50",
     },
 ]
 
+GEO_BLOCKLIST = [
+    "us only",
+    "usa only",
+    "united states only",
+    "u.s. only",
+    "us citizens only",
+    "must reside in the us",
+    "must be located in the us",
+    "us residents only",
+    "north america only",
+    "uk only",
+    "united kingdom only",
+    "eu only",
+    "europe only",
+    "european union only",
+    "canada only",
+    "australia only",
+    "must be authorized to work in the united states",
+    "w2 only",
+    "w-2 only",
+]
 
-def clean_text(raw: str | None) -> str:
-    if not raw:
-        return ""
-    no_tags = re.sub(r"<[^>]+>", " ", raw)
-    return re.sub(r"\s+", " ", no_tags).strip()
+PRIORITY_ROLE_KEYWORDS = [
+    "supervisor",
+    "team lead",
+    "team leader",
+    "manager",
+    "senior manager",
+    "general manager",
+    "country manager",
+    "director",
+    "associate director",
+    "managing director",
+    "head of",
+    "vp",
+    "vice president",
+    "chief",
+    "executive",
+    "consultant",
+    "consulting",
+    "advisory",
+    "fractional",
+    "strategist",
+    "operations",
+    "project manager",
+    "program manager",
+    "product manager",
+    "account manager",
+    "sales manager",
+    "hr manager",
+    "finance manager",
+    "supply chain",
+    "logistics",
+    "healthcare",
+    "engineering",
+    "construction",
+    "hospitality",
+    "retail",
+    "real estate",
+    "executive assistant",
+    "bookkeeper",
+    "xero",
+    "customer success",
+    "support",
+    "ai trainer",
+    "annotator",
+    "evaluator",
+    "editor",
+    "marketing",
+    "seo",
+    "philippines",
+    "apac",
+    "asia",
+    "worldwide",
+    "anywhere",
+]
 
 
-def is_blocked(text: str) -> bool:
-    low = text.lower()
-    return any(term in low for term in BLOCKED_TERMS)
+def fetch_url(url: str, timeout: int = 20) -> str:
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "BSorNot-PH-FeedCurator/1.1 (+https://bsornot.com; contact: admin@bsornot.com)",
+            "Accept": "application/json, application/rss+xml, application/xml, text/xml",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return resp.read().decode("utf-8", errors="replace")
 
 
-def classify_item(title: str, summary: str) -> dict[str, Any]:
-    blob = f"{title} {summary}".lower()
+def strip_html(raw_html: str) -> str:
+    clean = re.sub(r"<[^>]+>", " ", raw_html or "")
+    clean = re.sub(r"\s+", " ", clean).strip()
+    return clean[:2200]
 
-    if any(k in blob for k in ["ai", "rlhf", "prompt", "annotation", "data label", "llm"]):
-        category = "AI Training & Micro-Tasks"
-        work_type = "Part-Time & Freelance"
-        rate = "₱550–₱1,000/hr ($9–$17)"
-        hourly_equiv = 775
-        score = 81
-    elif any(k in blob for k in ["manager", "director", "lead", "head of", "operations", "wfm", "compliance"]):
-        category = "Operations & Leadership"
-        work_type = "Full-Time Roles"
-        rate = "₱65,000–₱120,000/mo"
-        hourly_equiv = 530
-        score = 84
-    elif any(k in blob for k in ["virtual assistant", "va", "executive assistant", "admin", "bookkeep", "back office"]):
-        category = "Remote VA & Operations"
-        work_type = "Full-Time Roles"
-        rate = "₱45,000–₱80,000/mo"
-        hourly_equiv = 360
-        score = 82
-    elif any(k in blob for k in ["video", "ugc", "tiktok", "content", "copywriter", "script", "design", "social media"]):
-        category = "Content & UGC Gigs"
-        work_type = "Quick Gigs & Bounties"
-        rate = "₱1,500–₱5,000 per deliverable"
-        hourly_equiv = 500
-        score = 76
-    else:
-        category = "Customer Support & Chat"
-        work_type = "Full-Time Roles"
-        rate = "₱28,000–₱48,000/mo"
-        hourly_equiv = 220
-        score = 80
 
-    if any(k in blob for k in ["director", "manager", "head of", "lead", "senior"]):
+def normalize_url(url: str) -> str:
+    return (url or "").strip().split("?")[0].rstrip("/").lower()
+
+
+def make_stable_id(url: str, title: str) -> str:
+    norm_url = normalize_url(url)
+    digest = hashlib.sha256(f"{norm_url}|{title.strip().lower()}".encode("utf-8")).hexdigest()[:12]
+    return f"auto-{digest}"
+
+
+def is_ph_compatible(title: str, location: str, description: str) -> bool:
+    haystack = f"{title} {location} {description[:800]}".lower()
+    if any(blocked in haystack for blocked in GEO_BLOCKLIST):
+        return False
+
+    loc_lower = (location or "").lower()
+    good_loc = any(
+        k in loc_lower
+        for k in ["anywhere", "worldwide", "global", "philippines", "apac", "asia", "remote", ""]
+    )
+    good_role = any(k in haystack for k in PRIORITY_ROLE_KEYWORDS)
+    return good_loc and good_role
+
+
+def parse_sources() -> list[dict]:
+    candidates = []
+    raw_count = 0
+
+    for src in PUBLIC_SOURCES:
+        try:
+            raw = fetch_url(src["url"])
+            src_items = 0
+
+            if src["type"] == "json_remotive":
+                data = json.loads(raw)
+                for job in data.get("jobs", []):
+                    src_items += 1
+                    title = (job.get("title") or "").strip()
+                    company = (job.get("company_name") or "").strip()
+                    url = (job.get("url") or "").strip()
+                    loc = job.get("candidate_required_location") or "Worldwide"
+                    salary = job.get("salary") or ""
+                    desc = strip_html(job.get("description") or "")
+                    if title and url and is_ph_compatible(title, loc, desc):
+                        candidates.append(
+                            {
+                                "id": make_stable_id(url, title),
+                                "raw_title": f"{title} ({company})" if company else title,
+                                "company": company,
+                                "location": loc,
+                                "salary_hint": salary,
+                                "description": desc,
+                                "url": url,
+                                "norm_url": normalize_url(url),
+                                "source": src["name"],
+                            }
+                        )
+
+            elif src["type"] == "json_himalayas":
+                data = json.loads(raw)
+                for job in data.get("jobs", []):
+                    src_items += 1
+                    title = (job.get("title") or "").strip()
+                    company = (job.get("companyName") or "").strip()
+                    url = (job.get("applicationLink") or job.get("guid") or "").strip()
+                    restrictions = ", ".join(job.get("locationRestrictions") or []) or "Worldwide"
+                    min_sal = job.get("minSalary")
+                    max_sal = job.get("maxSalary")
+                    currency = job.get("currency") or "USD"
+                    salary = f"{currency} {min_sal}-{max_sal}" if min_sal else ""
+                    desc = strip_html(job.get("description") or job.get("excerpt") or "")
+                    if title and url and is_ph_compatible(title, restrictions, desc):
+                        candidates.append(
+                            {
+                                "id": make_stable_id(url, title),
+                                "raw_title": f"{title} ({company})" if company else title,
+                                "company": company,
+                                "location": restrictions,
+                                "salary_hint": salary,
+                                "description": desc,
+                                "url": url,
+                                "norm_url": normalize_url(url),
+                                "source": src["name"],
+                            }
+                        )
+
+            elif src["type"] == "rss":
+                root = ET.fromstring(raw)
+                for item in root.findall(".//item")[:30]:
+                    src_items += 1
+                    title = (item.findtext("title") or "").strip()
+                    link = (item.findtext("link") or "").strip()
+                    region = (item.findtext("region") or "Worldwide").strip()
+                    desc = strip_html(item.findtext("description") or "")
+                    if title and link and is_ph_compatible(title, region, desc):
+                        candidates.append(
+                            {
+                                "id": make_stable_id(link, title),
+                                "raw_title": title,
+                                "company": "",
+                                "location": region,
+                                "salary_hint": "",
+                                "description": desc,
+                                "url": link,
+                                "norm_url": normalize_url(link),
+                                "source": src["name"],
+                            }
+                        )
+
+            elif src["type"] == "json_jobicy":
+                data = json.loads(raw)
+                for job in data.get("jobs", []):
+                    src_items += 1
+                    title = (job.get("jobTitle") or "").strip()
+                    company = (job.get("companyName") or "").strip()
+                    url = (job.get("url") or "").strip()
+                    loc = (job.get("jobGeo") or "Anywhere").strip()
+                    min_sal = job.get("annualSalaryMin")
+                    max_sal = job.get("annualSalaryMax")
+                    curr = job.get("salaryCurrency") or "USD"
+                    salary = f"{curr} {min_sal}-{max_sal}/yr" if min_sal else ""
+                    desc = strip_html(job.get("jobDescription") or job.get("jobExcerpt") or "")
+                    if title and url and is_ph_compatible(title, loc, desc):
+                        candidates.append(
+                            {
+                                "id": make_stable_id(url, title),
+                                "raw_title": f"{title} ({company})" if company else title,
+                                "company": company,
+                                "location": loc,
+                                "salary_hint": salary,
+                                "description": desc,
+                                "url": url,
+                                "norm_url": normalize_url(url),
+                                "source": src["name"],
+                            }
+                        )
+
+            raw_count += src_items
+            print(f"[SOURCE] {src['name']}: fetched {src_items} raw items.")
+        except Exception as exc:
+            print(f"[WARN] Skipped source '{src['name']}': {exc}")
+
+    unique_by_id: dict[str, dict] = {}
+    unique_by_url: set[str] = set()
+    for c in candidates:
+        if c["id"] in unique_by_id:
+            continue
+        if c["norm_url"] and c["norm_url"] in unique_by_url:
+            continue
+        unique_by_id[c["id"]] = c
+        if c["norm_url"]:
+            unique_by_url.add(c["norm_url"])
+
+    print(f"[SUMMARY] Raw fetched: {raw_count} | PH-compatible unique: {len(unique_by_id)}")
+    return list(unique_by_id.values())
+
+
+def build_fallback_card(candidate: dict, order_num: int) -> dict:
+    """Fallback card when Gemini is rate-limited/busy so valid listings still rotate in."""
+    low = f"{candidate['raw_title']} {candidate['description'][:400]}".lower()
+    if any(k in low for k in ["director", "manager", "head of", "lead", "senior", "vp", "executive"]):
         skill = "Supervisor / Manager / Exec"
-    elif any(k in blob for k in ["entry", "junior", "no experience", "trainee", "assistant"]):
+    elif any(k in low for k in ["entry", "junior", "assistant", "intern"]):
         skill = "No Experience"
     else:
         skill = "Skilled / Portfolio"
 
     return {
-        "category": category,
-        "workType": work_type,
-        "rate": rate,
-        "hourlyEquiv": hourly_equiv,
+        "id": candidate["id"],
+        "addedOrder": order_num,
+        "addedToday": True,
+        "workType": "Full-Time Roles",
+        "workSetup": "100% Remote",
+        "category": "Remote Jobs & VA",
         "skill": skill,
-        "score": score,
+        "score": 80,
+        "rate": candidate["salary_hint"] or "See listing for rate (PHP/USD)",
+        "hourlyEquiv": 450,
+        "title": candidate["raw_title"][:150],
+        "wallets": ["Wise", "Local Bank"],
+        "plainEnglish": (
+            f"Remote role sourced via {candidate['source']} ({candidate['location']}). "
+            "Check the linked posting for full scope, schedule, and payout details."
+        ),
+        "pitch": "Publicly listed remote opening with direct application link and no job-board middleman.",
+        "catch": "Verify time-zone overlap, independent contractor vs. employee status, and compensation directly on the job ad.",
+        "payoutRail": "Wise / International wire or local bank transfer",
+        "requirements": "Relevant experience for role scope & reliable home internet.",
+        "directCareers": True,
+        "sourceLabel": f"Public Feed ({candidate['source']} — Direct Link)",
+        "sourceUrl": candidate["url"],
     }
 
 
-def fetch_rss_items(url: str, timeout: int = 12) -> list[dict[str, Any]]:
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": "BSorNotFeedBot/1.0 (+https://bsornot.com)",
-            "Accept": "application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
-        },
-    )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        xml_bytes = resp.read()
+def enrich_with_gemini(candidate: dict, api_key: str, order_num: int) -> dict | None:
+    models_to_try = ["gemini-flash-latest", "gemini-2.5-flash-lite"]
 
-    root = ET.fromstring(xml_bytes)
-    entries: list[dict[str, Any]] = []
+    prompt = f"""
+You are the lead consumer-advocate editor for BS or Not? (bsornot.com), a Philippine career & gig transparency platform.
+Analyze this public job/consulting posting and return ONLY valid JSON (no markdown fences).
 
-    # Handle standard RSS <item> elements
-    for idx, item in enumerate(root.findall(".//item")):
-        title = clean_text(item.findtext("title"))
-        link = clean_text(item.findtext("link"))
-        desc = clean_text(item.findtext("description"))
+If this role strictly excludes applicants living in the Philippines (e.g. requires US/UK/EU/Canada residency or work authorization), return:
+{{"eligible_ph": false}}
 
-        if not title or not link or not link.startswith("http"):
-            continue
-        if is_blocked(f"{title} {desc}"):
-            continue
+Otherwise, return a single JSON object with these exact keys:
+{{
+  "eligible_ph": true,
+  "title": "Clean, plain-English headline including seniority (e.g., Supervisor, Manager, Director, Executive, Consultant, or Entry-Level) and industry/region",
+  "workType": "Full-Time Roles" OR "Part-Time & Freelance" OR "Quick Gigs & Bounties",
+  "workSetup": "100% Remote" OR "Hybrid (Metro Manila)" OR "On-Site",
+  "category": "Remote Jobs & VA" OR "AI Training & Micro-Tasks" OR "Paid User Testing" OR "Affiliate & UGC Bounties",
+  "skill": "No Experience" OR "Skilled / Portfolio" OR "Supervisor / Manager / Exec",
+  "score": integer 65 to 96 (honest legitimacy/value score),
+  "rate": "Realistic PHP conversion string (use $1 = ₱58, e.g. '₱85,000–₱115,000/mo' or '₱1,200/hr consulting')",
+  "hourlyEquiv": integer estimated PHP per hour for sorting,
+  "wallets": array chosen from ["Wise", "Local Bank", "GCash", "Maya", "PayPal"],
+  "plainEnglish": "2 original sentences explaining what the worker/consultant actually does day-to-day and how payout works in PH.",
+  "pitch": "1-2 sentences summarizing the employer's main selling point.",
+  "catch": "1-2 sentences exposing real fine print for Filipino workers (e.g. independent contractor BIR 8% tax/SSS self-filing, night shift hours, unstated salary range, or multi-stage consulting case test).",
+  "payoutRail": "Expected PH cashout rail (e.g., 'Wise USD/AUD transfer → Direct BPI/BDO/SeaBank deposit')",
+  "requirements": "Concise PH applicant requirements (experience, tools, internet)."
+}}
 
-        meta = classify_item(title, desc)
-        slug_hash = hashlib.sha256(f"{title}|{link}".encode("utf-8")).hexdigest()[:10]
-        short_desc = desc[:210] + ("..." if len(desc) > 210 else "")
+Raw Posting Data:
+- Title: {candidate['raw_title']}
+- Location Restriction: {candidate['location']}
+- Salary Hint: {candidate['salary_hint'] or 'Not explicitly listed'}
+- Source: {candidate['source']}
+- Excerpt: {candidate['description'][:1500]}
+""".strip()
 
-        entries.append(
-            {
-                "id": f"rss-{slug_hash}",
-                "addedOrder": idx + 1,
-                "addedToday": True,
-                "workType": meta["workType"],
-                "workSetup": "100% Remote",
-                "category": meta["category"],
-                "skill": meta["skill"],
-                "score": meta["score"],
-                "rate": meta["rate"],
-                "hourlyEquiv": meta["hourlyEquiv"],
-                "title": title[:140],
-                "wallets": ["Wise", "PayPal", "Local Bank"],
-                "plainEnglish": short_desc or f"Remote role listed via feed: {title[:120]}.",
-                "pitch": "Direct listing from a public remote job feed with clear role scope and remote work setup.",
-                "catchText": "Confirm exact compensation, time-zone overlap, contract vs. employee status, and payout terms directly in the job posting before applying.",
-                "applyUrl": link,
-            }
+    payload = json.dumps(
+        {
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {
+                "temperature": 0.25,
+                "responseMimeType": "application/json",
+            },
+        }
+    ).encode("utf-8")
+
+    saw_transient_error = False
+
+    for model_name in models_to_try:
+        endpoint = (
+            "https://generativelanguage.googleapis.com/v1beta/models/"
+            f"{model_name}:generateContent?key={api_key}"
         )
-
-    return entries
-
-
-def build_feed() -> dict[str, Any]:
-    collected: list[dict[str, Any]] = []
-    seen_ids: set[str] = set()
-
-    for feed_url in RSS_FEEDS:
+        req = urllib.request.Request(
+            endpoint,
+            data=payload,
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
         try:
-            fetched = fetch_rss_items(feed_url)
-            for item in fetched:
-                if item["id"] not in seen_ids:
-                    seen_ids.add(item["id"])
-                    collected.append(item)
-                if len(collected) >= MAX_ITEMS:
-                    break
-        except (urllib.error.URLError, urllib.error.HTTPError, ET.ParseError, TimeoutError, OSError):
+            with urllib.request.urlopen(req, timeout=35) as resp:
+                body = json.loads(resp.read().decode("utf-8"))
+                text = body["candidates"][0]["content"]["parts"][0]["text"].strip()
+                parsed = json.loads(text)
+                if not parsed.get("eligible_ph"):
+                    return None
+
+                return {
+                    "id": candidate["id"],
+                    "addedOrder": order_num,
+                    "addedToday": True,
+                    "workType": parsed.get("workType", "Full-Time Roles"),
+                    "workSetup": parsed.get("workSetup", "100% Remote"),
+                    "category": parsed.get("category", "Remote Jobs & VA"),
+                    "skill": parsed.get("skill", "Skilled / Portfolio"),
+                    "score": int(parsed.get("score", 85)),
+                    "rate": parsed.get("rate", "Competitive USD/PHP Rate"),
+                    "hourlyEquiv": int(parsed.get("hourlyEquiv", 450)),
+                    "title": parsed.get("title", candidate["raw_title"]),
+                    "wallets": parsed.get("wallets") or ["Wise", "Local Bank"],
+                    "plainEnglish": parsed.get("plainEnglish", ""),
+                    "pitch": parsed.get("pitch", ""),
+                    "catch": parsed.get("catch", ""),
+                    "payoutRail": parsed.get("payoutRail", "Wise / Local Bank PHP transfer"),
+                    "requirements": parsed.get("requirements", "Relevant experience & reliable fiber internet."),
+                    "directCareers": True,
+                    "sourceLabel": f"Public Feed ({candidate['source']} — Direct Link)",
+                    "sourceUrl": candidate["url"],
+                }
+        except urllib.error.HTTPError as exc:
+            if exc.code in (429, 503):
+                saw_transient_error = True
+                print(f"[INFO] {model_name} busy ({exc.code}), waiting 8s before fallback...")
+                time.sleep(8)
+                continue
+            print(f"[WARN] Gemini enrichment failed for '{candidate['raw_title']}': {exc}")
+            return None
+        except Exception as exc:
+            saw_transient_error = True
+            print(f"[INFO] {model_name} timeout/error ({exc}), trying fallback...")
+            time.sleep(4)
             continue
-        if len(collected) >= MAX_ITEMS:
-            break
 
-    # Always guarantee at least the curated fallback items so daily_feed.json is never sparse or empty
-    for fb in FALLBACK_ITEMS:
-        if len(collected) >= MAX_ITEMS:
-            break
-        if fb["id"] not in seen_ids:
-            seen_ids.add(fb["id"])
-            collected.append(fb)
+    if saw_transient_error:
+        print(f"[FALLBACK] Using structured fallback card for '{candidate['raw_title']}'.")
+        return build_fallback_card(candidate, order_num)
 
-    for order_idx, entry in enumerate(collected, start=1):
-        entry["addedOrder"] = order_idx
+    return None
 
-    now_utc = datetime.datetime.now(datetime.timezone.utc).isoformat()
-    return {
-        "updatedAt": now_utc,
-        "items": collected[:MAX_ITEMS],
-    }
+
+def load_existing_feed() -> list[dict]:
+    if not os.path.exists(OUTPUT_FILE):
+        return []
+    try:
+        with open(OUTPUT_FILE, "r", encoding="utf-8") as f:
+            data = json.load(f)
+            if isinstance(data, list):
+                return data
+            if isinstance(data, dict) and isinstance(data.get("listings"), list):
+                return data["listings"]
+    except Exception as exc:
+        print(f"[WARN] Could not parse existing {OUTPUT_FILE}: {exc}")
+    return []
 
 
 def main() -> None:
-    payload = build_feed()
-    OUTPUT_PATH.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Wrote {len(payload['items'])} items to {OUTPUT_PATH}")
+    now_pht = datetime.now(PHT)
+    today_str = now_pht.strftime("%Y-%m-%d")
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+
+    existing_items = load_existing_feed()
+    curated_insurance = [item for item in existing_items if item.get("category") == "Insurance"]
+    existing_jobs = [item for item in existing_items if item.get("category") != "Insurance"]
+
+    existing_ids = {item.get("id") for item in existing_jobs if item.get("id")}
+    existing_urls = {
+        normalize_url(item.get("sourceUrl") or item.get("applyUrl") or "")
+        for item in existing_jobs
+        if (item.get("sourceUrl") or item.get("applyUrl"))
+    }
+
+    for item in existing_jobs:
+        item["addedToday"] = item.get("scrapedDatePHT") == today_str
+
+    if not api_key:
+        print("[INFO] GEMINI_API_KEY not set — preserving existing daily_feed.json safely.")
+        if not os.path.exists(OUTPUT_FILE):
+            with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
+                json.dump(
+                    {
+                        "updatedAtPHT": now_pht.strftime("%Y-%m-%d %I:%M %p PHT"),
+                        "count": len(existing_jobs + curated_insurance),
+                        "listings": existing_jobs + curated_insurance,
+                    },
+                    f,
+                    indent=2,
+                    ensure_ascii=False,
+                )
+        return
+
+    candidates = parse_sources()
+    fresh_candidates = [
+        c
+        for c in candidates
+        if c["id"] not in existing_ids and (not c["norm_url"] or c["norm_url"] not in existing_urls)
+    ]
+    random.shuffle(fresh_candidates)
+    print(f"[INFO] New unseen candidates available: {len(fresh_candidates)}")
+
+    base_order = max([int(i.get("addedOrder", 35)) for i in existing_jobs] + [35]) + 1
+    newly_added = []
+
+    for idx, cand in enumerate(fresh_candidates[:MAX_NEW_PER_RUN]):
+        enriched = enrich_with_gemini(cand, api_key, base_order + idx)
+        if enriched:
+            enriched["scrapedDatePHT"] = today_str
+            newly_added.append(enriched)
+            print(f"[ADDED] {enriched['title']}")
+        time.sleep(6.5)
+
+    trimmed_jobs = (newly_added + existing_jobs)[:MAX_ITEMS_TO_KEEP]
+    combined = trimmed_jobs + curated_insurance
+
+    output_payload = {
+        "updatedAtPHT": now_pht.strftime("%Y-%m-%d %I:%M %p PHT"),
+        "count": len(combined),
+        "listings": combined,
+    }
+
+    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
+        json.dump(output_payload, f, indent=2, ensure_ascii=False)
+
+    print(
+        f"[DONE] Added {len(newly_added)} new jobs; saved {len(combined)} total "
+        f"({len(trimmed_jobs)} jobs + {len(curated_insurance)} insurance) to {OUTPUT_FILE}."
+    )
 
 
 if __name__ == "__main__":
